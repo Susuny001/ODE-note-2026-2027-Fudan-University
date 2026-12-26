@@ -109,8 +109,8 @@ def render(chapters,data,graph_js):
         tag='作业 '+key[1:] if hw else b['source']
         record(b,kind,tag)
         statement,solution=b['body'].split('### 解答')
-        target=b['related'][0]
-        back=link(target,icon('back')+' 回到 '+topic_nos[target]+' '+esc(data[target]['title']))
+        back=''.join(link(k,icon('back')+' '+('回到 ' if not i else '另见 ')+topic_nos[k]+' '+esc(data[k]['title']))
+                     for i,k in enumerate(b['related']))
         return f'''<section class="problem {'hw' if hw else 'exam'}" id="{key}">
           <div class="meta"><b>{'期末例题 · ' if not hw else ''}{tag}</b>
           {esc(b['source']) if hw else ''}{jump(key)}</div>
@@ -137,7 +137,7 @@ def render(chapters,data,graph_js):
             number=topic_nos[tid]
             record(t,'讲义',number)
             related=''.join(link(k,topic_nos[k]+' '+esc(data[k]['title'])) for k in t['related'])
-            practice=[b for b in hw if tid in b['related']]
+            practice=[b for b in hw if tid==b['related'][0]]
             questions=''.join(link(b['id'],'作业 '+b['id'][1:]+' · '+esc(b['title'])) for b in practice)
             exams=''.join(link(b['id'],esc(b['source'])+' · '+esc(b['title'])) for b in t['examples'])
             source=esc(t['source'])
@@ -147,6 +147,9 @@ def render(chapters,data,graph_js):
               {graph(t)}<div class="related"><b>关联阅读</b><div>{related}</div></div>''')
             if questions or exams:
                 pages.append(f'<div class="related"><b>对应题目</b><div>{exams}{questions}</div></div>')
+            if t['applications']:
+                apps=''.join(link(k,('作业 '+k[1:] if k.startswith('h') else esc(data[k]['source']))+' · '+esc(data[k]['title'])) for k in t['applications'])
+                pages.append(f'<div class="related"><b>跨节应用</b><div>{apps}</div></div>')
             pages.append('</section>')
             pages.extend(exercise(b,'期末') for b in t['examples'])
         if hw:

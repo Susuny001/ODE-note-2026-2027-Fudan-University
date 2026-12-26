@@ -88,7 +88,7 @@ function renderList(){
   }
   if(mode==='目录'){
     for(const article of $$('article')){
-      const title=$('.chapter',article).textContent;
+      const title=$('.chapter small',article).textContent+'　'+$('h2',article).textContent;
       const items=$$('.topic,.hwtitle',article).map(t=>[t.id,ids.get(t.id)]);
       const all=matches(title);
       const filtered=items.filter(([id,b])=>all||matches(b?b[2]+b[3]:'章末作业'));
@@ -127,8 +127,7 @@ for(const b of $$('[data-mode]'))b.onclick=()=>openIndex(b.dataset.mode);
 for(const b of $$('.filters button'))b.onclick=()=>setMode(b.textContent);
 for(const b of $$('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 for(const d of $$('dialog'))d.addEventListener('click',e=>{
-  if(e.target===d && !d.getBoundingClientRect().toJSON().width)return;
-  if(e.target===d && !document.elementFromPoint(e.clientX,e.clientY)?.closest('.dialog-head')){
+  if(e.target===d){
     const r=d.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
   }

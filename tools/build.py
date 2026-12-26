@@ -34,7 +34,7 @@ def read_blocks():
             key, refs, title, src = head.split('|')
             assert key not in data and re.fullmatch('[a-z][a-z0-9-]+',key), key
             data[key] = dict(id=key,title=title,source=src,body=body.strip(),
-                             related=refs.split(','),examples=[],figure=None)
+                             related=refs.split(','),examples=[],applications=[],figure=None)
     return data
 
 
@@ -58,8 +58,11 @@ def assemble():
         if key in parents:
             continue
         assert re.fullmatch(r'h\d\d|e(20|22)-\d+[abc]?',key), key
-        assert block['body'].count('### 解答')==1 and len(block['related'])==1, key
-        topic, = block['related']
+        assert block['body'].count('### 解答')==1, key
+        topic,*others = block['related']
+        for k in others:
+            assert k in parents, k
+            data[k]['applications'].append(key)
         if key.startswith('h'):
             parents[topic]['homework'].append(block)
         else:

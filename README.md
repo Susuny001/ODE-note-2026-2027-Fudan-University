@@ -1,8 +1,53 @@
-# ODE-note-2026-2027-Fudan-University
-智能科学的数学基础
+# 智能科学的数学基础
 
-把上课笔记和作业转成电子笔记
+复旦大学 · INFO130357.01 · 2026–2027 学年课程复习笔记
 
-使用elegant book开源的latex模板，每部分必须把可视化做好，尤其相图，相图用每条线连续画到底的那种，做出来可视化的讲解和html，你做一个总的大的html出来，我将部署到到ode-fudan.traesite.cn。在文内索引一份做个本地索引html的，一个索引我即将建的这个网站
+[下载单文件 HTML](https://github.com/Susuny001/ODE-note-2026-2027-Fudan-University/raw/refs/heads/main/index.html)　·　[阅读 PDF](book.pdf)　·　[ElegantBook 源码](book.tex)　·　[预设网站索引](https://ode-fudan.traesite.cn/#index)
 
-然后文中有关联的地方，需要手动打上双向链接。每一章为一个单位划分。作业题每一章的放后面。如果题目的技巧正文没说，需要在正文里面先用其他题目讲解技巧。
+## 阅读与部署
+
+- 离线阅读时下载 `index.html` 并用浏览器打开。全文、数学公式、KaTeX 字体和图形计算都在文件内。GitHub 的代码浏览页不能执行交互。
+- 将 `index.html` 和 `book.pdf` 放在同一目录。PDF 的「本地 HTML 索引」链接到同目录的对应锚点，「网站索引」链接到拟部署的域名。部分 PDF 阅读器限制打开本地 HTML，遇到这种情况可直接打开 HTML，按题号或标题搜索。
+- 部署只需将 `index.html` 上传为站点根目录的首页。保留 UTF-8 编码、行内样式和脚本。站点无需访问原始照片或 npm 依赖。网站链接待域名部署后生效。
+- 按 `/` 搜索题名、年份、知识点、来源编号或公式源码。图解集可直接跳到图形，在带选点提示的相图中点击可添加金色轨线。拖动滑块比较参数变化，点击放大按钮看细节。
+- 相图用解析式或四阶 Runge–Kutta 数值积分生成。每条相轨按时间顺序连续连线，箭头标出方向。视窗边界、停止阈值和有限积分时间限制了显示范围。数学结论以推导为准。
+
+## 内容
+
+8 章共 26 节，每节均配图。24 道作业放在各自章节的末尾。2020 年卷 10 题、2022 年 A 卷 6 题均随知识点讲解，后者的第 1 题和第 6 题按小题拆成多组，全书共 19 个期末例题。每份题解都可回到主知识点，跨节题还可跳到相关方法。
+
+| 章 | 主题 | 内容源 |
+| --- | --- | --- |
+| 01 | 初值问题与解的性质 | [迭代、估计与自治流](content/linear.md) |
+| 02 | 线性微分方程 | [基本解矩阵、Jordan 链与周期系数](content/linear.md) |
+| 03 | 相平面与奇点 | [极坐标、分类、一次近似与单摆](content/plane.md) |
+| 04 | 稳定性与能量方法 | [谱判据、首次积分、Lyapunov 方法](content/stability.md) |
+| 05 | 闭轨、极限环与分叉 | [环域与散度](content/cycles.md) · [Hopf 分叉](content/extra.md) |
+| 06 | 种群与神经网络 | [捕食模型、网络与同步](content/cycles.md) · [SIR](content/extra.md) |
+| 07 | 差分方程与迭代 | [矩阵幂、特征根、Logistic 映射](content/extra.md) |
+| 08 | 复变函数与留数 | [Laurent 展开与积分](content/extra.md) |
+
+[作业本](content/hw.md)　·　[课堂作业](content/class-hw.md)　·　[真题及解答](content/exam.md)　·　[原始资料](数学复习/)
+
+N 和 H 分别按 `数学复习/笔记` 和 `数学复习/作业` 下 JPG 文件名升序编号。N01 是非课程通知，N02、N03 分别和 N34、N35 重复。N15 与 H12 的同一道题合并为作业 16。部分照片只记录解题过程，题面据可辨认的条件还原。正文按主题重排、补证和订正，期末题解为独立推导，未使用官方参考答案。
+
+## 更新与重新生成
+
+在仓库根目录操作。修改 `content/` 下的段落，运行生成器同时更新两种版本。标题行用竖线分隔稳定 ID、相关 ID 列表、标题和来源。每道题的第一个相关 ID 决定归属，其余用于跨节引用。关系由编者指定，程序补齐反向链接。各节顺序和题目配图在 `tools/build.py` 中配置，图形数据在 `tools/linear.js`、`tools/phase.js`、`tools/extra.js`。
+
+网页构建使用 Python 3.10+、Node.js 和锁定的 KaTeX。PDF 构建还需要 XeLaTeX、中文 TeX Live、[ElegantBook](https://github.com/ElegantLaTeX/ElegantBook) 4.7、Inkscape、PyMuPDF 1.26。测试使用 Python Playwright 与 Chromium。
+
+```bash
+npm ci
+python3 tools/build.py --only web
+```
+
+云环境已在仓库外准备 TeX 依赖。完整构建与验证可运行
+
+```bash
+source /workspace/.ode-tex/activate
+npm run build
+npm test
+```
+
+若只需排印已有的 `book.tex`，保留同级 `figures/`，用 XeLaTeX 连续编译两次即可更新页码。每次完整构建会同时生成 `index.html`、`book.tex`、`book.pdf` 和矢量图。测试覆盖资料编号、真题与作业归属、双向链接、PDF 目的地、图形参数范围和浏览器离线交互。

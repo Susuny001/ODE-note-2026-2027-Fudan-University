@@ -107,7 +107,7 @@ article{margin:0 0 88px}
 .solution[open] summary{font-size:0;gap:0}
 .solution[open] summary:before{content:"收起解答";font-size:15px;margin-right:8px}
 .solution p:first-child{margin-top:0}
-.return{margin-top:10px}
+.return{margin-top:10px;display:grid;gap:6px;justify-items:start}
 .end,footer{border-top:1px solid var(--line);justify-content:space-between;padding:24px 0;color:var(--jade);gap:16px}
 figure{background:white;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:34px 0;break-inside:avoid}
 .bar{justify-content:space-between;gap:10px;margin-bottom:12px}

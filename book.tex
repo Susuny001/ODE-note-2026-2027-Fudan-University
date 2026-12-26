@@ -215,6 +215,7 @@
 若在 $t\to+\infty$ 时 $x(t)\to p$，且 $p$ 位于定义域内，则 $p$ 必为平衡点。否则某个分量 $f_j(p)$ 非零，连续性保证充分晚时 $x_j'$ 同号且绝对值有正下界，积分后与收敛矛盾。对于一维自治系统，非常值解沿途没有零速度，故严格单调，不可能是周期解。平面中的闭轨线则可以绕着平衡点转动。\par
 \Plate{flow}{沿单位圆顺时针走一周}{时刻（$\pi$ 的倍数） = 0.3}{蓝点是起点，橙点随时间沿青色圆周运动，橙色切向箭头给出速度方向。此刻横纵坐标约为 (0.81, 0.59)，半径恒为 1。}
 \Related{关联知识点}{\mbox{\Jump{picard}{1.1 初值问题、逐次逼近与解的延拓}}\quad \mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}\quad \mbox{\Jump{energy}{4.2 首次积分与单调量}}\quad \mbox{\Jump{pendulum}{3.4 单摆的分界线与阻尼}}\quad \mbox{\Jump{polar}{3.1 极坐标分开伸缩与转动}}\quad \mbox{\Jump{cycle}{5.1 极限环与环域定理}}\quad \mbox{\Jump{scalar}{2.4 二阶方程的降阶与响应核}}}
+\Related{跨节应用}{\mbox{\Jump{h23}{作业 23}}}
 \Practice{ch1-hw}
 \Exercise{h01}{2}{作业 01}{整条时间带上的存在唯一性}{H01}
 第 145 页第 3 题。设 $f(t,x)$ 在 $\alpha<t<\beta$、$x\in\mathbb R$ 上连续，且处处有 $|\partial f/\partial x|\le M$。证明对任意 $t_0\in(\alpha,\beta)$ 和 $x_0\in\mathbb R$，初值问题 $x'=f(t,x)$、$x(t_0)=x_0$ 在整个 $(\alpha,\beta)$ 上有唯一解。\par
@@ -251,7 +252,8 @@ $\Phi C$ 的两列分别是原来两列之和与第一列的两倍加第二列�
 复向量采用配对 $y^*x$，星号表示共轭转置。设 $x'=Ax$，欲使配对对所有初值恒定，从 $(y^*x)'=((y')^*+y^*A)x$ 读出伴随系统 $y'=-A^*y$。相应的基本解矩阵可取 $(\Phi^{-1})^*$。例如标量 $x'=(2+i)x$，取 $x=e^{(2+i)t}$，伴随解为 $y=e^{(-2+i)t}$，恰有 $\overline y x=1$。漏掉共轭会留下旋转因子。\par
 \Plate{fundamental}{单位正方形的像}{时刻 t = 0.8}{灰虚线是起始正方形。蓝边与橙边分别是基本解矩阵的两列，随时间拉伸和倾斜。高度保持为 1，面积等于底边长，即 exp(t) $\approx$ 2.226。}
 \Related{关联知识点}{\mbox{\Jump{picard}{1.1 初值问题、逐次逼近与解的延拓}}\quad \mbox{\Jump{gronwall}{1.2 Gronwall 不等式与连续依赖}}\quad \mbox{\Jump{scalar}{2.4 二阶方程的降阶与响应核}}\quad \mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}\quad \mbox{\Jump{floquet}{2.5 周期系数与单周期转移}}}
-\Related{章末作业}{\mbox{\Jump{h02}{作业 02}}\quad \mbox{\Jump{h03}{作业 03}}}
+\Related{章末作业}{\mbox{\Jump{h02}{作业 02}}\quad \mbox{\Jump{h03}{作业 03}}\quad \mbox{\Jump{h16}{作业 16}}\quad \mbox{\Jump{h17}{作业 17}}}
+\Related{跨节应用}{\mbox{\Jump{e20-10}{2020 第10题}}\quad \mbox{\Jump{h16}{作业 16}}\quad \mbox{\Jump{h17}{作业 17}}}
 \Topic{jordan}{2.2}{从核空间找 Jordan 链}{N04 N41 N42 N45 N46 N47}
 矩阵 $A$ 有重特征值时，先问这个特征值提供了多少个线性无关的特征向量。固定 $\lambda$，写 $B=A-\lambda I$。若要 $P^{-1}AP=J$，更好用的等式是 $AP=PJ$。把一个上超对角线为 $1$ 的 Jordan 块对应的列写成 $v_1,\ldots,v_k$，逐列相乘得到\par
 \[Bv_1=0,\qquad Bv_2=v_1,\quad\ldots,\quad Bv_k=v_{k-1}.\]
@@ -270,7 +272,8 @@ $\Phi C$ 的两列分别是原来两列之和与第一列的两倍加第二列�
 例如一百阶矩阵只有一个特征值，若前四十步每次核维数增加 $2$，接下来二十步每次增加 $1$，此后不变，就有长度 $60$ 与 $40$ 的两条链。先找满足 $B^{60}w=0$、$B^{59}w\ne0$ 的尾向量。再选 $z\in\ker B^{40}$，要求 $B^{39}z$ 与 $B^{59}w$ 无关。列出两条链即可。检验独立性时，对线性关系施加足够高次的 $B$，先让最高层的非零项落到各自链首，再利用链首的独立性逐层消去。\par
 \Plate{jordan}{二阶零特征值块的剪切}{时刻 t = 2}{青色轨线沿水平方向运动，初始竖直线段在时刻 t 变为橙线。上端点的横坐标是 2.0。若把超对角元也置零，整个线段就始终留在原处。}
 \Related{关联知识点}{\mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}\quad \mbox{\Jump{stability}{4.1 稳定、吸引与特征根判据}}\quad \mbox{\Jump{recurrence}{7.1 二阶线性递推与特征根}}\quad \mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}}
-\Related{章末作业}{\mbox{\Jump{h11}{作业 11}}\quad \mbox{\Jump{h12}{作业 12}}}
+\Related{章末作业}{\mbox{\Jump{h10}{作业 10}}\quad \mbox{\Jump{h11}{作业 11}}\quad \mbox{\Jump{h12}{作业 12}}}
+\Related{跨节应用}{\mbox{\Jump{h24}{作业 24}}\quad \mbox{\Jump{e20-2}{2020 第2题}}\quad \mbox{\Jump{h10}{作业 10}}\quad \mbox{\Jump{h15}{作业 15}}}
 \Topic{exponential}{2.3}{矩阵指数、旋转与增长界}{N04 N13 N43 N44}
 常矩阵系统 $x'=Ax$ 的状态转移矩阵只依赖时间差。定义\par
 \[e^{At}=\sum_{k=0}^{\infty}\frac{t^k A^k}{k!},\qquad U(t,s)=e^{A(t-s)}.\]
@@ -297,7 +300,8 @@ $\Phi C$ 的两列分别是原来两列之和与第一列的两倍加第二列�
 令 $z=x-\phi$，则 $z'=-Az$。若 $z(0)=(a,b,c)^T$，就有 $z(t)=e^{-\alpha t}(a,b-tc,c)^T$。因此所有解与 $\phi$ 之差趋零当且仅当 $\alpha>0$。若只要求所有差有界，答案仍为 $\alpha>0$，因为 $\alpha=0$ 时取 $c=1$ 就会线性增长。做参数题时要特别核对非对角元是否也随参数消失。\par
 \Plate{exponential}{实部控制半径，虚部控制转向}{实部 $\alpha$ = -0.2}{固定角速度为 1，沿箭头逆时针走一周，半径乘以 0.285。此时半径衰减，轨线螺旋趋近原点。每条彩线跟踪一个解。}
 \Related{关联知识点}{\mbox{\Jump{jordan}{2.2 从核空间找 Jordan 链}}\quad \mbox{\Jump{fundamental}{2.1 基本解矩阵与状态转移}}\quad \mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}\quad \mbox{\Jump{stability}{4.1 稳定、吸引与特征根判据}}\quad \mbox{\Jump{recurrence}{7.1 二阶线性递推与特征根}}\quad \mbox{\Jump{polar}{3.1 极坐标分开伸缩与转动}}\quad \mbox{\Jump{neural}{6.3 连续神经网络与记忆状态}}}
-\Related{章末作业}{\mbox{\Jump{h09}{作业 09}}\quad \mbox{\Jump{h10}{作业 10}}\quad \mbox{\Jump{h13}{作业 13}}\quad \mbox{\Jump{h14}{作业 14}}}
+\Related{章末作业}{\mbox{\Jump{h09}{作业 09}}\quad \mbox{\Jump{h10}{作业 10}}\quad \mbox{\Jump{h11}{作业 11}}\quad \mbox{\Jump{h12}{作业 12}}\quad \mbox{\Jump{h13}{作业 13}}\quad \mbox{\Jump{h14}{作业 14}}}
+\Related{跨节应用}{\mbox{\Jump{e20-10}{2020 第10题}}\quad \mbox{\Jump{h05}{作业 05}}\quad \mbox{\Jump{h06}{作业 06}}\quad \mbox{\Jump{h11}{作业 11}}\quad \mbox{\Jump{h12}{作业 12}}}
 \Topic{scalar}{2.4}{二阶方程的降阶与响应核}{N04 N14 N15}
 先选定最高阶系数不为零的区间，把方程两边同时除以它，得到 $x''+p(t)x'+q(t)x=f(t)$。设 $p,q,f$ 连续，取状态 $X=(x,x')^T$，则\par
 \[X'=\begin{pmatrix}0&1\\-q&-p\end{pmatrix}X+\binom{0}{f}.\]
@@ -337,6 +341,7 @@ $X(t+T)$ 与 $X(t)M$ 在时刻 $t$ 都满足导数等于 $A(t)$ 左乘自身，�
 \Plate{floquet}{隔一个周期观察一次}{平均增长率 a = -0.04}{青线是从 1 出发的解，橙点每隔 2$\pi$ 采样一次，橙虚线表示平均增长趋势。改变 a，相邻橙点的高度比为 exp(2$\pi$a) $\approx$ 0.778。}
 \Related{关联知识点}{\mbox{\Jump{fundamental}{2.1 基本解矩阵与状态转移}}\quad \mbox{\Jump{gronwall}{1.2 Gronwall 不等式与连续依赖}}\quad \mbox{\Jump{recurrence}{7.1 二阶线性递推与特征根}}}
 \Related{章末作业}{\mbox{\Jump{h17}{作业 17}}}
+\Related{跨节应用}{\mbox{\Jump{e22-5}{2022 A 第5题}}}
 \Practice{ch2-hw}
 \Exercise{h02}{2}{作业 02}{解矩阵何时是基本解矩阵}{H02}
 第 157 页第 2 题。设 $\Phi$ 是 $x'=A(t)x$ 的基本解矩阵。证明 $n$ 阶矩阵函数 $X$ 是解矩阵当且仅当 $X(t)=\Phi(t)C$，其中 $C$ 为常矩阵。再给出 $X$ 成为基本解矩阵的条件。\par
@@ -351,7 +356,7 @@ $X(t+T)$ 与 $X(t)M$ 在时刻 $t$ 都满足导数等于 $A(t)$ 左乘自身，�
 将内积写成 $\varphi^*\psi$。由于 $t$ 为实数，共轭转置和求导可交换，乘积法则给出\par
 \[\begin{aligned}(\varphi^*\psi)'&=(A\varphi)^*\psi-\varphi^*A^*\psi\\&=\varphi^*A^*\psi-\varphi^*A^*\psi=0.\end{aligned}\]
 所以内积恒等于它在初始时刻的值。这里 $A^*=\overline A^{\,T}$，实矩阵时就是 $A^T$。手稿旁注的 $(\det A)A^{-1}$ 在 $A$ 可逆时表示代数余子式组成的伴随矩阵，与本题的共轭转置含义不同。\par
-\Related{回到知识点}{\mbox{\Jump{fundamental}{2.1 基本解矩阵与状态转移}}}
+\Related{回到知识点}{\mbox{\Jump{fundamental}{2.1 基本解矩阵与状态转移}}\quad \mbox{\Jump{neural}{6.3 连续神经网络与记忆状态}}}
 \Exercise{h09}{2}{作业 09}{把共轭复根化成正弦和余弦}{H07}
 第 138 页第 1 题（2）。据手稿所列方程求通解：\par
 \[x'=-5x-y,\qquad y'=2x-3y.\]
@@ -361,7 +366,7 @@ $X(t+T)$ 与 $X(t)M$ 在时刻 $t$ 都满足导数等于 $A(t)$ 左乘自身，�
 将 $e^{Jt}$ 的幂级数按奇偶次分开，便得到实值的基本解矩阵，通解为\par
 \[\binom{x}{y}=e^{-4t}\begin{pmatrix}\cos t-\sin t&-\sin t\\2\sin t&\cos t+\sin t\end{pmatrix}\binom{c_1}{c_2}.\]
 验算时记 $R=I\cos t+J\sin t$，则 $R'=JR$，故 $(e^{-4t}R)'=Ae^{-4t}R$，且 $R(0)=I$。这也能核对手稿圈画处各正弦项的符号。\par
-\Related{回到知识点}{\mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}}
+\Related{回到知识点}{\mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}\quad \mbox{\Jump{polar}{3.1 极坐标分开伸缩与转动}}}
 \Exercise{h10}{2}{作业 10}{重特征值对应二维平面}{H07}
 第 138 页第 1 题（4）。据手稿所列方程求通解：\par
 \[x'=-x+y+z,\quad y'=x-y+z,\quad z'=x+y-z.\]
@@ -369,7 +374,7 @@ $X(t+T)$ 与 $X(t)M$ 在时刻 $t$ 都满足导数等于 $A(t)$ 左乘自身，�
 记 $X=(x,y,z)^T$、$u=(1,1,1)^T$，则 $A=uu^T-2I$。沿 $u$ 有 $Au=(3-2)u=u$。在平面 $x+y+z=0$ 上，$u^TX=0$，故 $AX=-2X$。从该平面取两个独立向量即得\par
 \[X=c_1e^t\begin{pmatrix}1\\1\\1\end{pmatrix}+e^{-2t}\begin{pmatrix}-c_2-c_3\\c_2\\c_3\end{pmatrix}.\]
 重根 $-2$ 已经有两个独立的特征向量，所以这里无需补上 $te^{-2t}$ 项。初值若在上述平面内，解就衰减到零。\par
-\Related{回到知识点}{\mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}}
+\Related{回到知识点}{\mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}\quad \mbox{\Jump{jordan}{2.2 从核空间找 Jordan 链}}}
 \Exercise{h11}{2}{作业 11}{三级上三角系统的二次项}{H08}
 第 138 页第 1 题（7）。据手稿所列方程求通解：\par
 \[x'=-x-y,\qquad y'=-y-z,\qquad z'=-z.\]
@@ -377,7 +382,7 @@ $X(t+T)$ 与 $X(t)M$ 在时刻 $t$ 都满足导数等于 $A(t)$ 左乘自身，�
 令 $X=(x,y,z)^T$，写 $A=-I-N$，其中 $N$ 仅在第一个超对角线上有两个 $1$。$N^2$ 只有右上角为 $1$，且 $N^3=0$。因此\par
 \[\begin{aligned}e^{At}&=e^{-t}(I-tN+t^2N^2/2),\\X(t)&=e^{-t}\begin{pmatrix}c_1-tc_2+t^2c_3/2\\c_2-tc_3\\c_3\end{pmatrix}.\end{aligned}\]
 从末行反推也能看出二次项的来源：$(e^tz)'=0$，再积分 $(e^ty)'=-e^tz$ 和 $(e^tx)'=-e^ty$，每向上一行，最高次数增加一次。\par
-\Related{回到知识点}{\mbox{\Jump{jordan}{2.2 从核空间找 Jordan 链}}}
+\Related{回到知识点}{\mbox{\Jump{jordan}{2.2 从核空间找 Jordan 链}}\quad \mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}}
 \Exercise{h12}{2}{作业 12}{三重根为什么只需要一次项}{H08}
 第 138 页第 1 题（8）。据手稿所列方程求通解：\par
 \[x'=2x+y+2z,\qquad y'=-x-2z,\qquad z'=z.\]
@@ -387,7 +392,7 @@ $X(t+T)$ 与 $X(t)M$ 在时刻 $t$ 都满足导数等于 $A(t)$ 左乘自身，�
 像空间是一条直线，且它包含在核内，所以 $\operatorname{rank}B=1$、$B^2=0$。特征值 $1$ 是三重根，特征空间只有二维。取 $\eta=(1,0,0)^T$，则 $B\eta=(1,-1,0)^T$、$B^2\eta=0$，给出一条长度为二的链。手稿中若选相反的特征向量，广义特征向量也须变号。\par
 直接用 $e^{At}=e^t(I+tB)$。令 $d=c_1+c_2+2c_3$，代入任意初值 $X(0)=(c_1,c_2,c_3)^T$，得\par
 \[X(t)=e^t(c_1+td,\ c_2-td,\ c_3)^T.\]
-\Related{回到知识点}{\mbox{\Jump{jordan}{2.2 从核空间找 Jordan 链}}}
+\Related{回到知识点}{\mbox{\Jump{jordan}{2.2 从核空间找 Jordan 链}}\quad \mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}}
 \Exercise{h13}{2}{作业 13}{把成对出现的变量换成循环系统}{H09}
 第 138 页第 1 题（9）。据手稿所列方程求实通解：\par
 \[x'+y'=y+z,\quad y'+z'=z+x,\quad z'+x'=x+y.\]
@@ -406,7 +411,7 @@ $X(t+T)$ 与 $X(t)M$ 在时刻 $t$ 都满足导数等于 $A(t)$ 左乘自身，�
 \[x(t)=\exp(-tA^{-1}B)C.\]
 求导后左乘 $A$ 即得 $Ax'=-Bx$。原矩阵为实矩阵且要求实值解时，取 $C\in\mathbb R^n$。不需要 $B$ 可逆，也不要求 $A$ 和 $B$ 交换。\par
 \Related{回到知识点}{\mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}}
-\Exercise{h16}{2}{作业 16}{先由一个解反求系数，再解零初值问题}{H12}
+\Exercise{h16}{2}{作业 16}{先由一个解反求系数，再解零初值问题}{H12 N15}
 课上作业，题干合并笔记 N15 与手稿 H12。已知 $(t-1)x''-tx'+p(t)x=0$ 有一组基本解 $t$ 与 $\varphi(t)$。设 $p$ 连续，求 $p$ 并选出一个 $\varphi$。再求解\par
 \[(t-1)x''-tx'+p(t)x=e^t(t-1)^2,\qquad x(0)=x'(0)=0.\]
 \Answer
@@ -416,7 +421,7 @@ $X(t+T)$ 与 $X(t)M$ 在时刻 $t$ 都满足导数等于 $A(t)$ 左乘自身，�
 先将方程除以 $t-1$，右端变成 $g(t)=e^t(t-1)$。常数变易中用到的 $g(s)/W(s)$ 恰好等于 $1$。取积分下限为 $0$，使两个初值自动为零：\par
 \[\begin{aligned}x(t)&=\int_0^t\frac{s e^t-t e^s}{W(s)}g(s)\,ds\\&=\int_0^t(s e^t-t e^s)\,ds\\&=\frac{t^2}{2}e^t-t(e^t-1).\end{aligned}\]
 所得表达式本身光滑，代回未除以 $t-1$ 的原方程，在 $t=1$ 也成立。用标准形的存在唯一性定理时则必须避开这个奇点。\par
-\Related{回到知识点}{\mbox{\Jump{scalar}{2.4 二阶方程的降阶与响应核}}}
+\Related{回到知识点}{\mbox{\Jump{scalar}{2.4 二阶方程的降阶与响应核}}\quad \mbox{\Jump{fundamental}{2.1 基本解矩阵与状态转移}}}
 \Exercise{h17}{2}{作业 17}{一个周期后的矩阵怎样决定所有解}{H11 H12 H13}
 第 158 页第 8 题。设 $A$ 连续且以 $\omega>0$ 为周期，$\Phi$ 是 $x'=A(t)x$ 的任一基本解矩阵。证明每个解都以 $\omega$ 为周期，当且仅当 $\Phi(\omega)=\Phi(0)$。\par
 \Answer
@@ -424,7 +429,7 @@ $X(t+T)$ 与 $X(t)M$ 在时刻 $t$ 都满足导数等于 $A(t)$ 左乘自身，�
 反过来，用手稿批注中的同初值思路。将整个矩阵平移一周期，令 $\Psi(t)=\Phi(t+\omega)$。由系数的周期性，\par
 \[\Psi'(t)=A(t+\omega)\Phi(t+\omega)=A(t)\Psi(t).\]
 又有 $\Psi(0)=\Phi(\omega)=\Phi(0)$。逐列应用初值问题的唯一性，得 $\Psi(t)=\Phi(t)$。任意解都可写成 $\Phi(t)c$，故 $x(t+\omega)=x(t)$。这里的 $\omega$ 无须是每个解的最小正周期。\par
-\Related{回到知识点}{\mbox{\Jump{floquet}{2.5 周期系数与单周期转移}}}
+\Related{回到知识点}{\mbox{\Jump{floquet}{2.5 周期系数与单周期转移}}\quad \mbox{\Jump{fundamental}{2.1 基本解矩阵与状态转移}}}
 \Exercise{h18}{2}{作业 18}{用乘积代换消去一阶导数}{H13}
 第 169 页第 2 题。证明可用 $x=a(t)y$ 将 $x''+p(t)x'+q(t)x=0$ 化为 $y''+r(t)y=0$，求 $a$ 与 $r$。设 $p$ 连续可微、$q$ 连续。\par
 \Answer
@@ -458,6 +463,8 @@ $X(t+T)$ 与 $X(t)M$ 在时刻 $t$ 都满足导数等于 $A(t)$ 左乘自身，�
 考虑 $\dot x=-y+x(1-r^2),\ \dot y=x+y(1-r^2)$。有 $\dot\theta=1$，故每条非零轨道每隔 $2\pi$ 回到同一条射线。又 $\dot r=r(1-r^2)$，所以除单位圆上的解以外，其他非零解都在绕行中逐渐靠近单位圆，不能在有限时间撞上它。\par
 \Plate{polar}{复根的实部与旋向}{实部 $\alpha$ = -0.16}{取 $\beta$ = 1，角速度为 $-$1。实部为负，螺线顺时针向内。}
 \Related{关联知识点}{\mbox{\Jump{flow}{1.3 自治流与相轨线}}\quad \mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}\quad \mbox{\Jump{hopf}{5.3 超临界与亚临界 Hopf 分叉}}\quad \mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}\quad \mbox{\Jump{linearize}{3.3 一次近似的适用边界}}\quad \mbox{\Jump{cycle}{5.1 极限环与环域定理}}}
+\Related{章末作业}{\mbox{\Jump{h07}{作业 07}}\quad \mbox{\Jump{h08}{作业 08}}}
+\Related{跨节应用}{\mbox{\Jump{e20-6}{2020 第6题}}\quad \mbox{\Jump{e22-3}{2022 A 第3题}}\quad \mbox{\Jump{e22-4}{2022 A 第4题}}\quad \mbox{\Jump{h07}{作业 07}}\quad \mbox{\Jump{h08}{作业 08}}\quad \mbox{\Jump{h09}{作业 09}}\quad \mbox{\Jump{h20}{作业 20}}}
 \Topic{portrait}{3.2}{结点、鞍点与特征方向}{N21–N24}
 仿射系统 $\dot X=AX+b$ 先解 $AX_*=-b$，再令 $U=X-X_*$。当 $\det A\ne0$，平衡点唯一。记 $\tau=\operatorname{tr}A,\ D=\det A,\ \Delta=\tau^2-4D$。先判 $D$，再判 $\Delta$，最后看 $\tau$。\par
 $D<0$ 时两根异号。通解为 $c_1e^{\lambda_1 t}v_1+c_2e^{\lambda_2 t}v_2$，两条特征直线给出四条半轨。沿负根方向进入鞍点，沿正根方向离开。一般轨线的两端分别逼近这两条直线。$D=0$ 时有零根，须检查是否有整条平衡直线或根本没有平衡点。\par
@@ -471,7 +478,8 @@ $\Delta=0$ 且重根 $\lambda\ne0$ 时，若 $A=\lambda I$，每条射线都是�
 对 $\dot x=x+y-2,\ \dot y=x-y$，解得平衡点 $(1,1)$。令 $u=x-1,v=y-1$，特征值为 $\pm\sqrt2$，直线为 $v=(-1\pm\sqrt2)u$。把 $v=ku$ 代入 $\dot u=(1+k)u$，便能分清哪条进入、哪条离开。\par
 \Plate{portrait}{实根与特征直线}{第二个根 = 1}{取 x${}^\prime$ = $-$x，y${}^\prime$ = 1 y。沿横轴进入，沿纵轴离开，这是鞍点。}
 \Related{关联知识点}{\mbox{\Jump{jordan}{2.2 从核空间找 Jordan 链}}\quad \mbox{\Jump{polar}{3.1 极坐标分开伸缩与转动}}\quad \mbox{\Jump{linearize}{3.3 一次近似的适用边界}}\quad \mbox{\Jump{stability}{4.1 稳定、吸引与特征根判据}}\quad \mbox{\Jump{flow}{1.3 自治流与相轨线}}\quad \mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}\quad \mbox{\Jump{pendulum}{3.4 单摆的分界线与阻尼}}}
-\Related{章末作业}{\mbox{\Jump{h05}{作业 05}}\quad \mbox{\Jump{h06}{作业 06}}\quad \mbox{\Jump{h07}{作业 07}}\quad \mbox{\Jump{h08}{作业 08}}}
+\Related{章末作业}{\mbox{\Jump{h04}{作业 04}}\quad \mbox{\Jump{h05}{作业 05}}\quad \mbox{\Jump{h06}{作业 06}}\quad \mbox{\Jump{h07}{作业 07}}\quad \mbox{\Jump{h08}{作业 08}}}
+\Related{跨节应用}{\mbox{\Jump{e20-5}{2020 第5题}}\quad \mbox{\Jump{e22-3}{2022 A 第3题}}\quad \mbox{\Jump{h04}{作业 04}}}
 \Topic{linearize}{3.3}{一次近似的适用边界}{N24–N25 N39}
 若 $f$ 在平衡点 $X_*$ 附近连续可微，令 $U=X-X_*$，则\par
 \[\dot U=AU+g(U),\quad A=Df(X_*),\quad \|g(U)\|=o(\|U\|).\]
@@ -486,6 +494,7 @@ $\dot x=-2x^3-2y^3,\ \dot y=x-y^3$ 的一次近似为 $\dot x=0,\ \dot y=x$，�
 \Plate{linearize}{一次近似与三次项}{高阶项系数 = 1}{用滑块同时缩放两个方程的三次项。轨线靠向原点。设系数为 p，取 V = (x${}^2$ + p y⁴)/2，交叉项仍可消去。}
 \Related{关联知识点}{\mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}\quad \mbox{\Jump{lyapunov}{4.3 Lyapunov 直接法与不变集}}\quad \mbox{\Jump{polar}{3.1 极坐标分开伸缩与转动}}\quad \mbox{\Jump{neural}{6.3 连续神经网络与记忆状态}}\quad \mbox{\Jump{hopf}{5.3 超临界与亚临界 Hopf 分叉}}\quad \mbox{\Jump{predator}{6.1 捕食模型的闭轨与时间平均}}\quad \mbox{\Jump{sync}{6.4 反馈控制与同步误差}}}
 \Related{期末例题}{\mbox{\Jump{e22-3}{2022 A 第3题}}}
+\Related{跨节应用}{\mbox{\Jump{e22-6b}{2022 A 第6题（6-3、6-4）}}}
 \Exercise{e22-3}{2}{期末例题  2022 A 第3题}{角速度趋零为何仍会绕无限圈}{}
 （12 分）记 $r^2=x^2+y^2$。在 $r>0$ 且 $r\ne1$ 时，\par
 \[\dot x=-x+\frac{2y}{\ln r^2},\qquad \dot y=-y-\frac{2x}{\ln r^2}.\]
@@ -501,7 +510,7 @@ $\dot x=-2x^3-2y^3,\ \dot y=x-y^3$ 的一次近似为 $\dot x=0,\ \dot y=x$，�
 \[\frac{\|g\|}{r^{1+\varepsilon}}=\frac1{r^\varepsilon|\ln r|}\longrightarrow+\infty\qquad(r\downarrow0).\]
 因此连 $O(r^{1+\varepsilon})$ 都不成立。两系统的渐近稳定性仍一致，失去的是轨道入射方向的保证。\par
 \Plate{e22-3}{放大原点附近的螺线}{放大倍数 = 1}{灰虚线是线性化轨道，青线是原系统。坐标表示放大后的值。半径衰减太快，有限的屏幕无法展示所有圈数。}
-\Related{回到知识点}{\mbox{\Jump{linearize}{3.3 一次近似的适用边界}}}
+\Related{回到知识点}{\mbox{\Jump{linearize}{3.3 一次近似的适用边界}}\quad \mbox{\Jump{polar}{3.1 极坐标分开伸缩与转动}}\quad \mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}}
 \Topic{pendulum}{3.4}{单摆的分界线与阻尼}{N25 N37 H03–H04}
 设 $q$ 是从竖直向下量起的摆角，$v=\dot q$。切向重力给出回复项，黏性阻力和速度反向。除以转动惯量后，\par
 \[\dot q=v,\quad \dot v=-b\sin q-av,\qquad b=g/l>0,\ a\ge0.\]
@@ -525,7 +534,7 @@ $a>0$ 时 $\dot E=-av^2$。在某个摆井内取 $E\le c<2b$ 的闭子水平集�
 \[E=\tfrac12 v^2+b(1-\cos q),\qquad \dot E=-av^2.\]
 从每个鞍点向左右下落的两支不稳定流形立即损失能量，低于下一个势垒 $2b$，各自进入相邻势阱，最终趋于其中的下垂位置。鞍点的稳定流形分隔不同归宿。欠阻尼时画顺时针内旋，过阻尼与临界阻尼时画无无限绕转的汇入曲线。能量耗散排除了非平凡闭轨。\par
 \Plate{e20-5}{单摆的相平面}{阻尼 a = 1.2}{取重力系数为 1，横轴为摆角。螺旋进入最低点，角速度会反复变号。 两侧鞍点位于 $\pm$$\pi$。}
-\Related{回到知识点}{\mbox{\Jump{pendulum}{3.4 单摆的分界线与阻尼}}}
+\Related{回到知识点}{\mbox{\Jump{pendulum}{3.4 单摆的分界线与阻尼}}\quad \mbox{\Jump{energy}{4.2 首次积分与单调量}}\quad \mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}}
 \Practice{ch3-hw}
 \Exercise{h04}{2}{作业 04}{单摆的阻尼怎样改变相图}{H03 H04}
 第 255 页第 2 题。对 $\dot x=-ax-b\sin y$、$\dot y=x$，其中 $a\ge0$、$b>0$，求奇点类型并画相图。沿用手稿的摆角 $y$ 和角速度 $x$。\par
@@ -536,7 +545,7 @@ $a>0$ 时 $\dot E=-av^2$。在某个摆井内取 $E\le c<2b$ 的闭子水平集�
 若 $a=0$，纯虚根不足以判定中心。按手稿取能量 $E=x^2/2-b\cos y$，比正文的能量少常数 $b$。沿轨线有 $\dot E=-ax^2$。无阻尼时，$-b<E<b$ 给出一族闭合摆动轨线，围住偶数倍 $\pi$ 处的中心。$E=b$ 的分界轨线连接相邻鞍点，$E>b$ 时角速度不变号，摆连续转动。\par
 以 $y$ 为横轴、$x$ 为纵轴。上半平面向右，下半平面向左。加阻尼后能量下降，绕中心的闭轨消失。欠阻尼轨线绕入平衡点，临界和过阻尼轨线不再盘旋。\par
 \Plate{h04}{单摆的相平面}{阻尼 a = 0}{取重力系数为 1，横轴为摆角。橙色分界线穿过相邻摆井之间的鞍点，内部振动，外部转圈。}
-\Related{回到知识点}{\mbox{\Jump{pendulum}{3.4 单摆的分界线与阻尼}}}
+\Related{回到知识点}{\mbox{\Jump{pendulum}{3.4 单摆的分界线与阻尼}}\quad \mbox{\Jump{energy}{4.2 首次积分与单调量}}\quad \mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}}
 \Exercise{h05}{2}{作业 05}{两条特征直线与稳定结点}{H04}
 第 255 页第 3 题（1）。求 $\dot x=-4x+y$、$\dot y=-3x$ 的奇点类型并画相图。\par
 \Answer
@@ -544,7 +553,7 @@ $a>0$ 时 $\dot E=-av^2$。在某个摆井内取 $E\le c<2b$ 的闭子水平集�
 \[\binom{x}{y}=c_1e^{-t}\binom{1}{3}+c_2e^{-3t}\binom{1}{1}.\]
 原点是稳定结点。在 $y=3x$、$y=x$ 上都向原点运动。只要 $c_1\ne0$，当 $t\to+\infty$ 时第一项占主导，曲线以 $y=3x$ 为切线进入原点。右半平面有 $\dot y<0$，可用来核对箭头。\par
 \Plate{h05}{作业相图 · 稳定结点}{初值半径 = 1.65}{平衡点 (0, 0)。稳定结点，慢方向的斜率为 3。}
-\Related{回到知识点}{\mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}}
+\Related{回到知识点}{\mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}\quad \mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}}
 \Exercise{h06}{2}{作业 06}{不稳定结点的出发方向}{H05}
 第 255 页第 3 题（2）。求 $\dot x=4x+y$、$\dot y=-3x$ 的奇点类型并画相图。\par
 \Answer
@@ -552,14 +561,14 @@ $a>0$ 时 $\dot E=-av^2$。在某个摆井内取 $E\le c<2b$ 的闭子水平集�
 \[\binom{x}{y}=c_1e^t\binom{1}{-3}+c_2e^{3t}\binom{1}{-1}.\]
 两条特征直线上的箭头均背离原点。一般轨线在 $t\to-\infty$ 时贴着 $y=-3x$，向前远离原点时逐渐转向 $y=-x$ 的方向。右半平面仍然向下。\par
 \Plate{h06}{作业相图 · 不稳定结点}{初值半径 = 1.65}{平衡点 (0, 0)。不稳定结点，箭头沿两条特征直线向外。}
-\Related{回到知识点}{\mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}}
+\Related{回到知识点}{\mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}\quad \mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}}
 \Exercise{h07}{2}{作业 07}{沿纵轴平移后的焦点}{H05}
 第 255 页第 3 题（3）。求 $\dot x=-x-5+y$、$\dot y=-3x$ 的奇点类型并画相图。\par
 \Answer
 先令两导数为零，得 $(0,5)$。取 $X=x$、$Y=y-5$ 后有 $\dot X=-X+Y$、$\dot Y=-3X$。特征方程 $\lambda^2+\lambda+3=0$ 的根为 $(-1\pm i\sqrt{11})/2$，故是稳定焦点。\par
 在奇点右侧 $X>0$ 时 $\dot Y<0$，轨线顺时针旋入 $(0,5)$。在化为标准旋转伸缩形的坐标中，半径按 $e^{-t/2}$ 衰减。原坐标中画出的是这个螺线经线性变换再向上平移的图形。\par
 \Plate{h07}{作业相图 · 先把纵坐标减 5}{初值半径 = 1.65}{平衡点 (0, 5)。先把纵坐标减 5，再绕新原点顺时针旋入。}
-\Related{回到知识点}{\mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}}
+\Related{回到知识点}{\mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}\quad \mbox{\Jump{polar}{3.1 极坐标分开伸缩与转动}}}
 \Exercise{h08}{2}{作业 08}{负常数项把焦点移向哪边}{H06}
 第 255 页第 5 题（3）。求 $\dot x=y$、$\dot y=-2x-2y-5$ 的奇点类型并画相图。\par
 \Answer
@@ -567,7 +576,7 @@ $a>0$ 时 $\dot E=-av^2$。在某个摆井内取 $E\le c<2b$ 的闭子水平集�
 \[\dot X=Y,\qquad \dot Y=-2X-2Y.\]
 特征方程 $\lambda^2+2\lambda+2=0$ 的根为 $-1\pm i$，所以该点是稳定焦点。在 $X>0$、$Y=0$ 处有 $\dot Y=-2X<0$，曲线顺时针旋入。还可取 $X=e^{-t}(c_1\cos t+c_2\sin t)$、$Y=\dot X$ 核对轨线，最后将横坐标减去 $5/2$。\par
 \Plate{h08}{作业相图 · 平移到负半轴}{初值半径 = 1.65}{平衡点 (-2.5, 0)。平移到负半轴，沿顺时针旋入。}
-\Related{回到知识点}{\mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}}
+\Related{回到知识点}{\mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}\quad \mbox{\Jump{polar}{3.1 极坐标分开伸缩与转动}}}
 \Chapter{ch4}{04}{稳定性与能量方法}
 \Topic{stability}{4.1}{稳定、吸引与特征根判据}{N29 N31–N33 N36}
 把被考察的特解记为 $\phi(t)$，扰动 $u=x-\phi(t)$ 满足 $\dot u=f(t,u+\phi(t))-f(t,\phi(t))$。特解的稳定性就是新方程零解的稳定性。固定 $t_0$，以下把正向解的存在也计入条件。\par
@@ -586,6 +595,7 @@ $\dot x=x(1-x)$ 在 $x<0$ 时向左，在 $0<x<1$ 时向右，$x>1$ 时向左。
 \Related{关联知识点}{\mbox{\Jump{jordan}{2.2 从核空间找 Jordan 链}}\quad \mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}\quad \mbox{\Jump{lyapunov}{4.3 Lyapunov 直接法与不变集}}\quad \mbox{\Jump{cycle}{5.1 极限环与环域定理}}\quad \mbox{\Jump{gronwall}{1.2 Gronwall 不等式与连续依赖}}\quad \mbox{\Jump{portrait}{3.2 结点、鞍点与特征方向}}\quad \mbox{\Jump{sir}{6.2 SIR 模型的阈值、相轨与终值}}\quad \mbox{\Jump{logistic}{7.2 一维迭代与 Logistic 映射}}}
 \Related{期末例题}{\mbox{\Jump{e20-2}{2020 第2题}}}
 \Related{章末作业}{\mbox{\Jump{h24}{作业 24}}}
+\Related{跨节应用}{\mbox{\Jump{e22-6c}{2022 A 第6题（6-5、6-6）}}}
 \Exercise{e20-2}{2}{期末例题  2020 第2题}{参数同时改变特征值和非对角元}{}
 （9 分）对 $\dot x+Ax=0$，其中\par
 \[A=\begin{pmatrix}\alpha&0&0\\0&\alpha&\alpha\\0&0&\alpha\end{pmatrix},\qquad \alpha\in\mathbb R,\]
@@ -595,7 +605,7 @@ $\dot x=x(1-x)$ 在 $x<0$ 时向左，在 $0<x<1$ 时向右，$x>1$ 时向左。
 \[x(t)=e^{-\alpha t}(I-\alpha t N)x(0).\]
 若 $\alpha>0$，则 $(1+\alpha t)e^{-\alpha t}$ 在 $t\ge0$ 上有界且趋于零，故零解渐近稳定。若 $\alpha=0$，整个矩阵都为零，所有解恒定，零解稳定但不渐近稳定。若 $\alpha<0$，沿第一坐标轴的非零初值按 $e^{|\alpha|t}$ 放大，零解不稳定。\par
 综上，稳定的范围是 $\alpha\ge0$，其中渐近稳定的范围是 $\alpha>0$。不能在 $\alpha=0$ 时保留一个非零的 Jordan 非对角元。\par
-\Related{回到知识点}{\mbox{\Jump{stability}{4.1 稳定、吸引与特征根判据}}}
+\Related{回到知识点}{\mbox{\Jump{stability}{4.1 稳定、吸引与特征根判据}}\quad \mbox{\Jump{jordan}{2.2 从核空间找 Jordan 链}}}
 \Topic{energy}{4.2}{首次积分与单调量}{N25–N26 N28 N37}
 对 $\dot x=P,\dot y=Q$，沿解有 $\dot F=F_xP+F_yQ$。若在区域内恒为零，非平凡的 $F$ 是首次积分。相轨留在初值选出的等值集上，但同一等值集可能有多个连通分支，还可能含有平衡点。紧致、光滑、无奇点的简单闭等值线才可直接读作周期轨道。\par
 \Subhead{先消混合项，再定参数}
@@ -605,6 +615,7 @@ $\dot x=x(1-x)$ 在 $x<0$ 时向左，在 $0<x<1$ 时向右，$x>1$ 时向左。
 \Plate{energy}{守恒与单调的分界}{参数 $\eta$ = -0.5}{取改后的系统，F = x${}^2$ + 2y${}^2$。导数为零，轨线沿等值线运动，部分等值线上还有平衡点。}
 \Related{关联知识点}{\mbox{\Jump{pendulum}{3.4 单摆的分界线与阻尼}}\quad \mbox{\Jump{predator}{6.1 捕食模型的闭轨与时间平均}}\quad \mbox{\Jump{dulac}{5.2 怎样排除闭轨}}\quad \mbox{\Jump{lyapunov}{4.3 Lyapunov 直接法与不变集}}\quad \mbox{\Jump{flow}{1.3 自治流与相轨线}}\quad \mbox{\Jump{scalar}{2.4 二阶方程的降阶与响应核}}\quad \mbox{\Jump{cycle}{5.1 极限环与环域定理}}\quad \mbox{\Jump{sir}{6.2 SIR 模型的阈值、相轨与终值}}}
 \Related{期末例题}{\mbox{\Jump{e20-9}{2020 第9题}}}
+\Related{跨节应用}{\mbox{\Jump{h23}{作业 23}}\quad \mbox{\Jump{e20-5}{2020 第5题}}\quad \mbox{\Jump{e20-8}{2020 第8题}}\quad \mbox{\Jump{e22-2}{2022 A 第2题}}\quad \mbox{\Jump{e22-6a}{2022 A 第6题（6-1、6-2）}}\quad \mbox{\Jump{h04}{作业 04}}}
 \Exercise{e20-9}{2}{期末例题  2020 第9题}{导数半定时检查零集}{}
 （11 分）设 $\Phi(p,q)=p^4+\lambda q^2$，$\lambda\ne0$，考虑参数为 $\lambda,\xi$ 的系统\par
 \[\dot x=-\lambda y+xy^2,\qquad \dot y=2x^3+\frac{\xi}{\lambda}x^4y.\]
@@ -615,7 +626,7 @@ $\dot x=x(1-x)$ 在 $x<0$ 时向左，在 $0<x<1$ 时向右，$x>1$ 时向左。
 要使它在每条正水平线上恒为零，取其中任一 $xy\ne0$ 的点即知必须有 $\xi_0=-2$。此值也使上式处处为零。\par
 （b）其余参数下，若存在周期 $T$ 的非平凡闭轨，则一周期内 $\Phi$ 的增量为零，故 $\int_0^T x^4y^2\,dt=0$。连续性与非负性迫使轨道始终在两坐标轴的并集中。然而 $x=0,y\ne0$ 时 $\dot x=-\lambda y\ne0$，$y=0,x\ne0$ 时 $\dot y=2x^3\ne0$。只有原点能一直留在该集合，矛盾。\par
 （c）此时 $V=\Phi$ 正定且随范数趋于无穷而趋于无穷，$\dot V\le0$。直接法给出稳定性。任一解留在初值所定的紧子水平集内，由（b）可知 $\dot V=0$ 内的最大不变集只有原点。用 LaSalle 不变性原理进一步得到全局渐近稳定。\par
-\Related{回到知识点}{\mbox{\Jump{energy}{4.2 首次积分与单调量}}}
+\Related{回到知识点}{\mbox{\Jump{energy}{4.2 首次积分与单调量}}\quad \mbox{\Jump{lyapunov}{4.3 Lyapunov 直接法与不变集}}\quad \mbox{\Jump{dulac}{5.2 怎样排除闭轨}}}
 \Topic{lyapunov}{4.3}{Lyapunov 直接法与不变集}{N02–N03 N33–N39}
 令 $V(0)=0$。在原点某邻域内，除原点外处处正称正定，允许取零称半正定，负定与半负定对 $-V$ 定义。任意小邻域都取到正负两种值时为不定。$x^2+y^2$ 在平面正定，在三维空间沿 $z$ 轴为零，只是半正定。\par
 二次型 $ax^2+bxy+cy^2$ 的对称矩阵非对角元是 $b/2$。正定等价于 $a>0,4ac>b^2$。若最低次齐次项 $U_k$ 正定，单位球面上 $U_k$ 有正的最小值，故加上 $o(\|X\|^k)$ 仍局部正定。例如 $-x^2-y^2+4x^3y^5$ 在原点附近负定，远处可以变号。\par
@@ -635,6 +646,7 @@ $\dot x=x(1-x)$ 在 $x<0$ 时向左，在 $0<x<1$ 时向右，$x>1$ 时向左。
 \Plate{lyapunov}{半负定导数的零集}{能量层 V = 0.25}{从虚线等值圆出发，能量导数为 $-$x${}^2$。圆盘不包含 (0, 1)，原点是其中唯一的不变点。}
 \Related{关联知识点}{\mbox{\Jump{stability}{4.1 稳定、吸引与特征根判据}}\quad \mbox{\Jump{energy}{4.2 首次积分与单调量}}\quad \mbox{\Jump{linearize}{3.3 一次近似的适用边界}}\quad \mbox{\Jump{neural}{6.3 连续神经网络与记忆状态}}\quad \mbox{\Jump{pendulum}{3.4 单摆的分界线与阻尼}}\quad \mbox{\Jump{cycle}{5.1 极限环与环域定理}}}
 \Related{期末例题}{\mbox{\Jump{e22-2}{2022 A 第2题}}}
+\Related{跨节应用}{\mbox{\Jump{e20-9}{2020 第9题}}\quad \mbox{\Jump{h20}{作业 20}}}
 \Exercise{e22-2}{2}{期末例题  2022 A 第2题}{交叉项让能量严格下降}{}
 设 $\Phi(p,q)=p^4+q^2+(p+q)^2$，平面系统为 $\dot x=y$，$\dot y=-x^3-y$。\par
 （2-1，5 分）$\Phi(x,y)=C$，$C\ge0$，是否为首次积分？证明结论。（2-2，6 分）证明 $\lim_{t\to+\infty}[x^2(t)+y^2(t)]=0$。\par
@@ -644,7 +656,7 @@ $\dot x=x(1-x)$ 在 $x<0$ 时向左，在 $0<x<1$ 时向右，$x>1$ 时向左。
 除原点外处处严格下降，故 $\Phi$ 不是首次积分。$C=0$ 这一条等值集只含平衡点，不能据此判断整个函数守恒。\par
 （2-2）$\Phi$ 正定，且 $\Phi\ge x^4+y^2$。解留在紧集 $\{\Phi\le\Phi(x_0,y_0)\}$，因此可延拓到所有正时间。由 $\dot\Phi$ 负定，原点全局渐近稳定。\par
 也可直接估计极限。设 $\Phi(t)\downarrow L>0$，则在紧集 $L\le\Phi\le\Phi(0)$ 上，$x^4+y^2$ 取到正下界 $m$。于是 $\Phi(t)\le\Phi(0)-2mt$，矛盾。故 $L=0$，由 $0\le x^4+y^2\le\Phi$ 知 $x,y$ 同时趋零。\par
-\Related{回到知识点}{\mbox{\Jump{lyapunov}{4.3 Lyapunov 直接法与不变集}}}
+\Related{回到知识点}{\mbox{\Jump{lyapunov}{4.3 Lyapunov 直接法与不变集}}\quad \mbox{\Jump{energy}{4.2 首次积分与单调量}}}
 \Practice{ch4-hw}
 \Exercise{h24}{2}{作业 24}{二至四阶的 Hurwitz 条件}{N31}
 用 Hurwitz 判据分别写出二、三、四阶首一实多项式的所有根都有严格负实部的充要条件。\par
@@ -654,7 +666,7 @@ $\dot x=x(1-x)$ 在 $x<0$ 时向左，在 $0<x<1$ 时向右，$x>1$ 时向左。
 四阶时前两个主子式仍为 $p_1,D_2$。第三个是\par
 \[D_3=\begin{vmatrix}p_1&p_3&0\\1&p_2&p_4\\0&p_1&p_3\end{vmatrix}=p_3D_2-p_1^2p_4,\]
 第四个为 $p_4D_3$。故充要条件是 $p_1>0,D_2>0,D_3>0,p_4>0$。注意严格不等式的边界须另判，出现等号不能直接推断不稳定。\par
-\Related{回到知识点}{\mbox{\Jump{stability}{4.1 稳定、吸引与特征根判据}}}
+\Related{回到知识点}{\mbox{\Jump{stability}{4.1 稳定、吸引与特征根判据}}\quad \mbox{\Jump{jordan}{2.2 从核空间找 Jordan 链}}}
 \Chapter{ch5}{05}{闭轨、极限环与分叉}
 \Topic{cycle}{5.1}{极限环与环域定理}{N26–N28 N30 N32–N33}
 非平凡周期解在相平面上描出闭轨。极限环是孤立的闭轨，意味着足够窄的环形邻域内没有另一条闭轨。两侧轨线都向它靠近时为吸引环，两侧远离时为排斥环，仅一侧吸引时为半稳定环。画图先定角速度的符号，再按半径的增减从内外两侧接近或离开，旋向应和环上的一致。\par
@@ -673,6 +685,7 @@ $\dot x=x(1-x)$ 在 $x<0$ 时向左，在 $0<x<1$ 时向右，$x>1$ 时向左。
 \Related{关联知识点}{\mbox{\Jump{flow}{1.3 自治流与相轨线}}\quad \mbox{\Jump{polar}{3.1 极坐标分开伸缩与转动}}\quad \mbox{\Jump{energy}{4.2 首次积分与单调量}}\quad \mbox{\Jump{hopf}{5.3 超临界与亚临界 Hopf 分叉}}\quad \mbox{\Jump{dulac}{5.2 怎样排除闭轨}}\quad \mbox{\Jump{lyapunov}{4.3 Lyapunov 直接法与不变集}}\quad \mbox{\Jump{stability}{4.1 稳定、吸引与特征根判据}}\quad \mbox{\Jump{sir}{6.2 SIR 模型的阈值、相轨与终值}}}
 \Related{期末例题}{\mbox{\Jump{e22-5}{2022 A 第5题}}}
 \Related{章末作业}{\mbox{\Jump{h20}{作业 20}}\quad \mbox{\Jump{h23}{作业 23}}}
+\Related{跨节应用}{\mbox{\Jump{e22-4}{2022 A 第4题}}}
 \Exercise{e22-5}{2}{期末例题  2022 A 第5题}{先缩小环域，再判极限环稳定性}{}
 （7 分）证明系统\par
 \[\begin{aligned}\dot x&=x-y-x(x^2+\tfrac32 y^2),\\\dot y&=x+y-y(x^2+\tfrac12 y^2)\end{aligned}\]
@@ -689,7 +702,7 @@ $\dot x=x(1-x)$ 在 $x<0$ 时向左，在 $0<x<1$ 时向右，$x>1$ 时向左。
 若有两条周期轨道，因极角严格增加，它们都围住原点，且由唯一性互不相交。夹在两轨之间的区域也在缩小后的环域内。向量场沿边界相切，外向通量为零，与散度的面积积分严格为负矛盾。因此周期轨道唯一且孤立。\par
 再沿该轨道 $\Gamma$ 积分，横向返回映射在不动点处的导数为 $\exp(\int_0^T\operatorname{div}F(\Gamma(t))\,dt)$，严格介于 $0$ 与 $1$ 之间，故为稳定的吸引极限环。注意散度在原环域内并非处处为负，而且环域有孔，不能直接用单连通域上的无闭轨判据。\par
 \Plate{e22-5}{非圆形极限环}{内侧初始半径 = 0.35}{灰色虚线是缩小后的环域边界。橙线取长时间积分后的末段，逼近吸引环，并非正圆。}
-\Related{回到知识点}{\mbox{\Jump{cycle}{5.1 极限环与环域定理}}}
+\Related{回到知识点}{\mbox{\Jump{cycle}{5.1 极限环与环域定理}}\quad \mbox{\Jump{floquet}{2.5 周期系数与单周期转移}}\quad \mbox{\Jump{dulac}{5.2 怎样排除闭轨}}}
 \Topic{dulac}{5.2}{怎样排除闭轨}{N28–N29}
 第一条路线是找单调量。若 $F_xP+F_yQ$ 不变号且其零集不含整条非常值周期轨，则周期积分不可能为零。几何上，轨线不能穿过同一条等值线再从另一侧回来。\par
 第二条路线用散度。设 $P,Q$ 在单连通开集 $D$ 上连续可微。若 $P_x+Q_y$ 不变号且不在任何非空开子集恒为零，就不存在完全落在 $D$ 里的非常值周期轨。否则设该轨围成 $G$，由格林公式\par
@@ -702,6 +715,7 @@ $\dot x=x(1-x)$ 在 $x<0$ 时向左，在 $0<x<1$ 时向右，$x>1$ 时向左。
 \Plate{dulac}{乘上 1/(xy) 后散度为负}{猎物增长率 = 2}{把例题中的 2 换成增长率参数，乘子不变。正象限中的轨道可以旋转，但不能闭合。}
 \Related{关联知识点}{\mbox{\Jump{cycle}{5.1 极限环与环域定理}}\quad \mbox{\Jump{energy}{4.2 首次积分与单调量}}\quad \mbox{\Jump{predator}{6.1 捕食模型的闭轨与时间平均}}\quad \mbox{\Jump{sir}{6.2 SIR 模型的阈值、相轨与终值}}}
 \Related{章末作业}{\mbox{\Jump{h21}{作业 21}}\quad \mbox{\Jump{h22}{作业 22}}}
+\Related{跨节应用}{\mbox{\Jump{e20-9}{2020 第9题}}\quad \mbox{\Jump{e22-5}{2022 A 第5题}}\quad \mbox{\Jump{e22-6b}{2022 A 第6题（6-3、6-4）}}}
 \Topic{hopf}{5.3}{超临界与亚临界 Hopf 分叉}{N27 N30}
 当平衡点的一对共轭特征值横穿虚轴，先看振幅如何变化。取 $z=x+iy$，以 $\mu$ 为参数。超临界情形的一种标准模型是\par
 \[\dot z=(\mu+i\omega)z-c|z|^2z,\qquad c>0,\quad \omega\ne0.\]
@@ -728,7 +742,7 @@ $\dot x=x(1-x)$ 在 $x<0$ 时向左，在 $0<x<1$ 时向右，$x>1$ 时向左。
 所以 $(x,y)=u(t)^{-1/2}(\cos(\theta_0+t),\sin(\theta_0+t))$，取包含初时刻且 $u(t)>0$ 的区间。\par
 作图时所有箭头逆时针。$\mu<0$ 时轨道指数内旋到原点。$\mu=0$ 时仍内旋，但 $r(t)$ 只按 $1/\sqrt{2t}$ 的速度衰减。$\mu>0$ 时原点不稳定，从圆内出发的轨道外旋，从圆外出发的轨道内旋，均趋向半径 $\sqrt\mu$、周期 $2\pi$ 的稳定圆。稳定圆在参数正侧出现，故为超临界分叉。\par
 \Plate{e20-6}{超临界 Hopf 分叉}{参数 $\mu$ = -0.4}{角速度为 1，轨线逆时针。原点是吸引焦点，半径最终指数衰减。}
-\Related{回到知识点}{\mbox{\Jump{hopf}{5.3 超临界与亚临界 Hopf 分叉}}}
+\Related{回到知识点}{\mbox{\Jump{hopf}{5.3 超临界与亚临界 Hopf 分叉}}\quad \mbox{\Jump{polar}{3.1 极坐标分开伸缩与转动}}}
 \Exercise{e22-4}{2}{期末例题  2022 A 第4题}{任意角速度下的超临界分叉}{}
 （10 分）设 $\omega\ne0$，求解平面自治系统\par
 \[\begin{aligned}\dot x&=\mu x-\omega y-x(x^2+y^2),\\\dot y&=\omega x+\mu y-y(x^2+y^2).\end{aligned}\]
@@ -741,7 +755,7 @@ $\dot x=x(1-x)$ 在 $x<0$ 时向左，在 $0<x<1$ 时向右，$x>1$ 时向左。
 $\mu<0$ 时画向内螺旋的稳定焦点。$\mu=0$ 时仍画内旋，每转一周前后半径之比 $r(t+T)/r(t)$ 趋于 $1$。对比之下，$\mu<0$ 时该比值趋于 $\exp(2\pi\mu/|\omega|)$，其中 $T=2\pi/|\omega|$。因此临界时衰减更慢，在同一小半径附近绕得更密。$\mu>0$ 时原点变为不稳定焦点，画出 $r=\sqrt\mu$ 的圆，内侧外旋，外侧内旋。由 $d(\mu r-r^3)/dr|_{r=\sqrt\mu}=-2\mu<0$，该圆稳定，周期为 $2\pi/|\omega|$。\par
 在 $(\mu,r)$ 图上，$r=0$ 支在 $\mu\le0$ 稳定，在 $\mu>0$ 不稳定。稳定的非零振幅支 $r=\sqrt\mu$ 位于右侧，并在 $\mu\downarrow0$ 时缩至原点。\par
 \Plate{e22-4}{超临界 Hopf 分叉}{参数 $\mu$ = 0}{角速度为 1，轨线逆时针。此时没有非零极限环，半径按时间的负二分之一次方衰减。}
-\Related{回到知识点}{\mbox{\Jump{hopf}{5.3 超临界与亚临界 Hopf 分叉}}}
+\Related{回到知识点}{\mbox{\Jump{hopf}{5.3 超临界与亚临界 Hopf 分叉}}\quad \mbox{\Jump{polar}{3.1 极坐标分开伸缩与转动}}\quad \mbox{\Jump{cycle}{5.1 极限环与环域定理}}}
 \Practice{ch5-hw}
 \Exercise{h20}{2}{作业 20}{证明单位圆是唯一稳定极限环}{H14 H15}
 第 264 页第 2 题。证明下列系统有唯一闭轨线 $x=\cos t$、$y=-\sin t$，且它是稳定极限环：\par
@@ -755,7 +769,7 @@ $\mu<0$ 时画向内螺旋的稳定焦点。$\mu=0$ 时仍画内旋，每转一�
 \[\begin{aligned}\int_0^t y(s)^2\,ds&\ge\frac12\int_0^t\sin^2\theta(s)\,ds\\&\ge\frac25\int_{\theta(t)}^{\theta(0)}\sin^2 u\,du\longrightarrow+\infty.\end{aligned}\]
 每转一周，$\sin^2 u$ 的积分就增加 $\pi$。由 $V(t)=V(0)\exp(-4\int_0^t y(s)^2\,ds)$ 得 $r(t)\to1$。单位圆从两侧吸引邻近轨线，是渐近稳定的极限环。估计中限制的是 $r_0^2$，这样才有 $y^2\ge\sin^2\theta/2$。\par
 \Plate{h20}{从两侧趋近周期轨}{内侧初始半径 = 0.35}{橙色圆是稳定极限环。半径小于 1 的轨道向外，外部轨道向内，均顺时针绕行。}
-\Related{回到知识点}{\mbox{\Jump{cycle}{5.1 极限环与环域定理}}}
+\Related{回到知识点}{\mbox{\Jump{cycle}{5.1 极限环与环域定理}}\quad \mbox{\Jump{polar}{3.1 极坐标分开伸缩与转动}}\quad \mbox{\Jump{lyapunov}{4.3 Lyapunov 直接法与不变集}}}
 \Exercise{h21}{2}{作业 21}{散度处处为正时能否出现极限环}{H15}
 第 264 页第 4 题（1）。判断下列系统是否存在极限环：\par
 \[\begin{cases}\dot x=x+y+\frac13x^3-xy^2,\\\dot y=-x+y+x^2y+\frac23y^3.\end{cases}\]
@@ -777,7 +791,7 @@ $\mu<0$ 时画向内螺旋的稳定焦点。$\mu=0$ 时仍画内旋，每转一�
 \Answer
 假设存在非常值周期解 $X(t)$。由齐次性，对任意 $c>0$，$cX(t)$ 也是周期解。它的轨道到原点的最大距离变为原来的 $c$ 倍，故 $c\ne1$ 时必为不同轨道。当 $c\to1$，整条新轨道一致靠近原轨，违背孤立性。\par
 用等值线也能说明这一点。非常值周期解不可能落在过原点的直线上，否则化为一维自治方程。其轨道中有两个线性独立的向量，周期映射 $e^{AT}$ 固定这两个向量，故为恒等矩阵。于是 $A$ 没有非平凡 Jordan 块，且只能有非零共轭纯虚根，否则只能是零矩阵。换到旋转坐标 $U=P^{-1}X$ 后，首次积分 $\|P^{-1}X\|^2=C$ 的正等值线是一族椭圆，任何一条都不孤立。\par
-\Related{回到知识点}{\mbox{\Jump{cycle}{5.1 极限环与环域定理}}}
+\Related{回到知识点}{\mbox{\Jump{cycle}{5.1 极限环与环域定理}}\quad \mbox{\Jump{energy}{4.2 首次积分与单调量}}\quad \mbox{\Jump{flow}{1.3 自治流与相轨线}}}
 \Chapter{ch6}{06}{种群与神经网络}
 \Topic{predator}{6.1}{捕食模型的闭轨与时间平均}{N26}
 取猎物 $x$、捕食者 $y$，参数都正，\par
@@ -804,7 +818,7 @@ $H$ 严格凸，在 $P$ 处取得唯一最小值，在趋近坐标轴或无穷�
 对周期 $T$ 上的 $\dot x/x$ 和 $\dot y/y$ 积分。由于 $\ln x,\ln y$ 在两端取值相同，得\par
 \[0=a-b\bar y,\qquad 0=-c+d\bar x,\qquad\bar x=c/d,\quad\bar y=a/b.\]
 把同样的抑制作用建模为每个个体都额外承受速率 $h>0$ 的损失。若 $h<a$，用 $a-h$ 和 $c+h$ 替换 $a,c$，新周期平均为 $(c+h)/d$ 和 $(a-h)/b$。益鸟平均数下降，蝗虫平均数反而增加。这是对周期平均的判断，并不意味着施药后蝗虫立即增加。若 $h\ge a$，正象限中 $x$ 严格下降，不再有此类周期。\par
-\Related{回到知识点}{\mbox{\Jump{predator}{6.1 捕食模型的闭轨与时间平均}}}
+\Related{回到知识点}{\mbox{\Jump{predator}{6.1 捕食模型的闭轨与时间平均}}\quad \mbox{\Jump{energy}{4.2 首次积分与单调量}}}
 \Topic{sir}{6.2}{SIR 模型的阈值、相轨与终值}{补充讲解}
 把总量 $K$ 分为易感者 $S$、感染者 $I$、移出者 $R$。基本模型中从 $S$ 到 $I$ 的流量为 $\beta SI$，从 $I$ 到 $R$ 的流量为 $\gamma I$。各项在流出端取负、流入端取正，相加即得 $\dot S+\dot I+\dot R=0$。\par
 \[\dot S=-\beta SI,\qquad \dot I=(\beta S-\gamma)I,\qquad\dot R=\gamma I.\]
@@ -830,7 +844,7 @@ $H$ 严格凸，在 $P$ 处取得唯一最小值，在趋近坐标轴或无穷�
 （6-2）令 $I\to0$，则 $K-S_\infty=s_*\ln(S_0/S_\infty)$。因 $K=S_0+I_0$，得到\par
 \[R_0=\frac{S_0\ln(S_0/S_\infty)}{K-S_\infty}=\frac{S_0\ln(S_0/S_\infty)}{S_0+I_0-S_\infty}.\]
 若 $I_0=0$，轨道恒定，不发生流行，也不能由终值反推出再生数。\par
-\Related{回到知识点}{\mbox{\Jump{sir}{6.2 SIR 模型的阈值、相轨与终值}}}
+\Related{回到知识点}{\mbox{\Jump{sir}{6.2 SIR 模型的阈值、相轨与终值}}\quad \mbox{\Jump{energy}{4.2 首次积分与单调量}}}
 \Exercise{e22-6b}{2}{期末例题  2022 A 第6题（6-3、6-4）}{人口更新下的平衡与闭轨排除}{}
 加入相同的出生率与自然死亡率 $b>0$，总量 $K$ 不变，初值为 $(S_0,I_0,0)$，无垂直感染。设 $\beta,\gamma>0$，\par
 \[\begin{aligned}\dot S&=b(K-S)-\beta SI,\\\dot I&=\beta SI-(b+\gamma)I,\qquad R_1=\frac{\beta K}{b+\gamma}.\end{aligned}\]
@@ -846,7 +860,7 @@ $H$ 严格凸，在 $P$ 处取得唯一最小值，在趋近坐标轴或无穷�
 任何非平凡闭轨都不能接触不变边 $I=0$ 或严格向内的边界。在单连通的内部取 Dulac 函数 $B=1/I$，令 $F=(\dot S,\dot I)$，则\par
 \[\operatorname{div}(BF)=\partial_S\!\left(\frac{b(K-S)}{I}-\beta S\right)+\partial_I(\beta S-\delta)=-\frac bI-\beta<0.\]
 由 Bendixson–Dulac 判据，内部也无闭轨。即使正平衡是焦点，观察到的振荡也不代表有周期解。\par
-\Related{回到知识点}{\mbox{\Jump{sir}{6.2 SIR 模型的阈值、相轨与终值}}}
+\Related{回到知识点}{\mbox{\Jump{sir}{6.2 SIR 模型的阈值、相轨与终值}}\quad \mbox{\Jump{linearize}{3.3 一次近似的适用边界}}\quad \mbox{\Jump{dulac}{5.2 怎样排除闭轨}}}
 \Exercise{e22-6c}{2}{期末例题  2022 A 第6题（6-5、6-6）}{新生儿接种改变无病平衡}{}
 （6-5，4 分）在人口更新的 SIR 模型中，出生率和自然死亡率均为 $b>0$，总量 $K$ 固定。每单位时间出生 $bK$ 人，其中比例 $p$ 得到有效接种。写出修正后的模型。（6-6，3 分）若天花在无控制时的基本再生数 $R_1=\beta K/(b+\gamma)=5$，接种率要达到多高才有可能阻止流行？\par
 \Answer
@@ -856,7 +870,7 @@ $H$ 严格凸，在 $P$ 处取得唯一最小值，在趋近坐标轴或无穷�
 （6-6）无病平衡变为 $((1-p)K,0,pK)$。在该点，感染方向的增长率为 $(b+\gamma)[(1-p)R_1-1]$。令其不为正，得\par
 \[p\ge 1-\frac1{R_1}=\frac45=80\%.\]
 因此模型中的临界有效接种率为 $80\%$。取严格大于 $80\%$ 时，线性增长率严格为负。等号处为临界情形。这个阈值衡量长期无病平衡附近的入侵条件，已有大量易感者时仍可能出现初期上升。\par
-\Related{回到知识点}{\mbox{\Jump{sir}{6.2 SIR 模型的阈值、相轨与终值}}}
+\Related{回到知识点}{\mbox{\Jump{sir}{6.2 SIR 模型的阈值、相轨与终值}}\quad \mbox{\Jump{stability}{4.1 稳定、吸引与特征根判据}}}
 \Topic{neural}{6.3}{连续神经网络与记忆状态}{N38}
 令 $x_i$ 是第 $i$ 个神经元的内部状态，$F_i(x)=f(x_i)$ 是激活后的输出，$W$ 是连接权，$\Gamma$ 是由各个 $1/\tau_i>0$ 构成的对角矩阵，$I$ 是常输入。\par
 \[\dot x=-\Gamma x+WF(x)+I,\qquad \Gamma x_*-WF(x_*)=I.\]
@@ -870,6 +884,7 @@ $H$ 严格凸，在 $P$ 处取得唯一最小值，在趋近坐标轴或无穷�
 \Plate{neural}{激活函数与泄漏项的交点}{权重 w = 1.8}{青线 w tanh x 与蓝线 y = x 的交点是平衡状态。两侧两个交点吸引，原点排斥。}
 \Related{关联知识点}{\mbox{\Jump{linearize}{3.3 一次近似的适用边界}}\quad \mbox{\Jump{lyapunov}{4.3 Lyapunov 直接法与不变集}}\quad \mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}\quad \mbox{\Jump{sync}{6.4 反馈控制与同步误差}}}
 \Related{期末例题}{\mbox{\Jump{e20-10}{2020 第10题}}}
+\Related{跨节应用}{\mbox{\Jump{h03}{作业 03}}}
 \Exercise{e20-10}{2}{期末例题  2020 第10题}{由终点数据辨识线性神经微分方程}{}
 （6 分）连续型神经网络以 $x_0$ 为输入、$x(t_1)$ 为输出，给定 $t_1>0$，\par
 \[x(t_1)=x_0+\int_0^{t_1} f(x(s))\,ds,\qquad f(x)=Ax.\]
@@ -882,7 +897,7 @@ $H$ 严格凸，在 $P$ 处取得唯一最小值，在趋近坐标轴或无穷�
 对状态扰动 $\delta\dot x_j=A\delta x_j+\delta A\,x_j$，有 $\delta x_j(0)=0$。积分 $(q_j^{\mathsf T}\delta x_j)'=q_j^{\mathsf T}\delta A\,x_j$，得到\par
 \[\nabla_A L=\frac1N\sum_{j=1}^N\int_0^{t_1}q_j(s)x_j(s)^{\mathsf T}\,ds+\eta A.\]
 沿负梯度迭代，用验证集选步长、正则化强度与停止时刻，输出 $\hat f(x)=\hat A x$。单一时刻的精确数据也未必能唯一确定 $A$。例如二维零矩阵与角速度 $2\pi/t_1$ 的旋转生成矩阵均给出恒等终点映射。若可追加观测，可选多个时间点来减少歧义。\par
-\Related{回到知识点}{\mbox{\Jump{neural}{6.3 连续神经网络与记忆状态}}}
+\Related{回到知识点}{\mbox{\Jump{neural}{6.3 连续神经网络与记忆状态}}\quad \mbox{\Jump{fundamental}{2.1 基本解矩阵与状态转移}}\quad \mbox{\Jump{exponential}{2.3 矩阵指数、旋转与增长界}}}
 \Topic{sync}{6.4}{反馈控制与同步误差}{N39–N40}
 想让已有平衡点 $x_*$ 稳定，可加反馈 $k(x-x_*)$。平衡点保持不动，雅可比变为 $Df(x_*)+kI$。若 $k<-\max_j\operatorname{Re}\lambda_j$，所有根都进入左半平面。例如 $\dot x=x^2+kx$ 在 $k<0$ 时原点局部渐近稳定，但从 $x_0>-k$ 出发仍会发散。\par
 \Subhead{两个振子什么时候同步}
@@ -957,7 +972,7 @@ Logistic 映射 $f(x)=\lambda x(1-x)$ 在 $0<\lambda\le4$ 时把 $[0,1]$ 映入�
 \Answer
 每前进一步，当前向量左边多乘一个 $A$，故 $x(t)=A^t C$，其中 $C=x(0)$ 任意。$A^0=I$ 给出初值。若第 $k$ 步成立，则 $x(k+1)=A(A^k C)=A^{k+1}C$。归纳即证每个解都具有此形式。反过来该表达式逐步满足递推式。\par
 计算时若 $A=PDP^{-1}$ 且 $D$ 对角，则 $A^t=PD^tP^{-1}$，只需对各个对角元取整数次幂。即使 $A$ 奇异，向前递推也仍有唯一解。\par
-\Related{回到知识点}{\mbox{\Jump{recurrence}{7.1 二阶线性递推与特征根}}}
+\Related{回到知识点}{\mbox{\Jump{recurrence}{7.1 二阶线性递推与特征根}}\quad \mbox{\Jump{jordan}{2.2 从核空间找 Jordan 链}}}
 \Chapter{ch8}{08}{复变函数与留数}
 \Topic{laurent}{8.1}{解析区域与 Laurent 展开}{补充讲解}
 复函数在某点的一个邻域内处处复可微，就称它在该点解析。有理函数先约分，分母剩下的零点就是极点，其余有限点都解析。围绕 $z_0$ 写 $w=z-z_0$，用各极点到 $z_0$ 的距离划分圆环。\par
@@ -972,6 +987,7 @@ Logistic 映射 $f(x)=\lambda x(1-x)$ 在 $0<\lambda\le4$ 时把 $[0,1]$ 映入�
 \Plate{laurent}{由极点距离划分圆环}{圆周半径 r = 1.5}{以 1 为中心，经过橙色极点的两道蓝色虚线划分出三个区域。改变半径可移动青圆。青圆只包住 0，来自 0 的项用负幂，来自 $-$1 的项用非负幂。}
 \Related{关联知识点}{\mbox{\Jump{residue}{8.2 留数定理与实积分}}}
 \Related{期末例题}{\mbox{\Jump{e20-3}{2020 第3题}}\quad \mbox{\Jump{e22-1a}{2022 A 第1题（1-1）}}}
+\Related{跨节应用}{\mbox{\Jump{e20-4}{2020 第4题}}\quad \mbox{\Jump{e22-1b}{2022 A 第1题（1-2）}}}
 \Exercise{e20-3}{2}{期末例题  2020 第3题}{更换展开中心与圆环}{}
 （15 分）说明 $f(z)=1/[(1-z)(2-z)]$ 的解析区域，分别在 $0<|1-z|<1$ 和 $1<|2-z|<+\infty$ 上写出 Laurent 展开。\par
 \Answer
@@ -1016,7 +1032,7 @@ Logistic 映射 $f(x)=\lambda x(1-x)$ 在 $0<\lambda\le4$ 时把 $[0,1]$ 映入�
 沿实轴由 $-R$ 走到 $R$，在零点上方顺时针绕半径 $\varepsilon$ 的小半圆，再沿上方大半圆回到 $-R$。闭合区域内部无极点，留数定理给出各段积分之和为零。大弧积分模不超过 $2\pi/R$。小弧积分趋于 $-i\pi(-2i)=-2\pi$。\par
 故实轴两段之和的对称极限为 $2\pi$。取实部时，原点的奇性已消去，普通积分收敛。利用偶性，\par
 \[2\pi=\int_{-\infty}^{\infty}\frac{1-\cos(2x)}{x^2}\,dx=4I,\qquad I=\frac{\pi}{2}.\]
-\Related{回到知识点}{\mbox{\Jump{residue}{8.2 留数定理与实积分}}}
+\Related{回到知识点}{\mbox{\Jump{residue}{8.2 留数定理与实积分}}\quad \mbox{\Jump{laurent}{8.1 解析区域与 Laurent 展开}}}
 \Exercise{e22-1b}{2}{期末例题  2022 A 第1题（1-2）}{单位圆内的根如何挑选}{}
 （10 分）设 $a>1$，利用留数定理计算 $\displaystyle I=\int_0^{2\pi}\frac{d\theta}{a+\cos\theta}$。\par
 \Answer
@@ -1025,5 +1041,5 @@ Logistic 映射 $f(x)=\lambda x(1-x)$ 在 $0<\lambda\le4$ 时把 $[0,1]$ 映入�
 分母的根为 $z_\pm=-a\pm\sqrt{a^2-1}$。将 $z_+$ 有理化后得到 $-1/(a+\sqrt{a^2-1})$，其模小于 $1$。另一根与它的乘积为 $1$，在单位圆外。\par
 单位圆内被积函数 $1/(z^2+2az+1)$ 只有一个简单极点 $z_+$，留数为 $1/(2z_++2a)$。故\par
 \[I=\frac2i\cdot 2\pi i\cdot\frac1{2\sqrt{a^2-1}}=\frac{2\pi}{\sqrt{a^2-1}}.\]
-\Related{回到知识点}{\mbox{\Jump{residue}{8.2 留数定理与实积分}}}
+\Related{回到知识点}{\mbox{\Jump{residue}{8.2 留数定理与实积分}}\quad \mbox{\Jump{laurent}{8.1 解析区域与 Laurent 展开}}}
 \end{document}

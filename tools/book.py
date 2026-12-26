@@ -203,6 +203,8 @@ def body(block):
 def generate(chapters):
     yield PREAMBLE
     yield from index(chapters)
+    problems = {q['id']:q for c in chapters for q in c['homework']}
+    problems.update({q['id']:q for c in chapters for t in c['topics'] for q in t['examples']})
     numbers = {t['id']: f"{i}.{j} {t['title']}"
                for i,c in enumerate(chapters,1) for j,t in enumerate(c['topics'],1)}
 
@@ -228,6 +230,9 @@ def generate(chapters):
                 if group:
                     yield command('Related', label, r'\quad '.join(
                         link(q['id'], question_label(q)) for q in group))
+            if topic['applications']:
+                yield command('Related', '跨节应用', r'\quad '.join(
+                    link(k, question_label(problems[k])) for k in topic['applications']))
             for q in topic['examples']:
                 yield from question(q, False)
         if ch['homework']:
