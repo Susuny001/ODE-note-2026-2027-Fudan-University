@@ -73,8 +73,43 @@ with sync_playwright() as p:
     page.evaluate("location.hash='#N02'")
     page.wait_for_timeout(200)
     assert abs(page.locator('#N34').bounding_box()['y']-90)<120
-    page.locator('#research-cubic summary').click()
-    frame=page.frame_locator('#research-cubic iframe')
+    assert page.locator('#cycle .direct-method').is_visible()
+    assert page.evaluate("() => {let a=document.getElementById('N28'),b=document.getElementById('cycle'),c=document.getElementById('N29');return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(b.compareDocumentPosition(c)&Node.DOCUMENT_POSITION_FOLLOWING)}")
+    html_text=Path('index.html').read_text()
+    assert '@@ANNULUS_FIG@@' not in html_text and '@@CUBIC_FIG@@' not in html_text
+    assert not __import__('re').search(r'\[\[[A-Za-z][A-Za-z0-9-]*\|',html_text)
+    assert page.locator('#cycle .direct-method .env-theorem').count()>=1
+    assert page.locator('#cycle .direct-method .env-example').count()>=1
+    pairs=page.locator('.source-page .transcript a.page-ref[href^="#N"]').evaluate_all("(links)=>links.map(a=>[a.closest('.source-page').id,a.getAttribute('href').slice(1)])")
+    assert len(pairs)>=9
+    for origin,dest in pairs:
+        assert page.locator('#'+dest+' .related a[href="#'+origin+'"]').count()==1,(origin,dest)
+    page.locator('#N28 .transcript a[href="#annulus-counterexample"]').click()
+    assert page.evaluate('location.hash')=='#annulus-counterexample'
+    assert page.locator('#annulus-counterexample').is_visible()
+    assert abs(page.locator('#annulus-counterexample').bounding_box()['y']-90)<160
+    annex=page.locator('[data-research="annulus-counterexample"]')
+    assert annex.locator('.inline-comparison img').is_visible()
+    assert annex.locator('.inline-comparison img').evaluate('(img)=>img.decode().then(()=>img.naturalWidth>500)')
+    if annex.locator('details').get_attribute('open') is None: annex.locator('summary').click()
+    rings=page.frame_locator('[data-research="annulus-counterexample"] iframe')
+    rings.locator('#r0').evaluate("(input)=>{input.value='.95';input.dispatchEvent(new Event('input',{bubbles:true}))}")
+    rings.locator('#time').evaluate("(input)=>{input.value='10';input.dispatchEvent(new Event('input',{bubbles:true}))}")
+    assert 'r(t)=0.95000' in rings.locator('#br').inner_text() and 'r′(t)=0.00000' in rings.locator('#br').inner_text()
+    assert 'r(t)=1.00000' in rings.locator('#ar').inner_text()
+    assert rings.locator('#a path').count()>2 and rings.locator('#b circle').count()>8
+    assert page.locator('#research-cubic').count()==1
+    assert page.locator('#research-cubic').inner_text()=='三次系统中任意偶数次的代数极限圈'
+    assert page.locator('#annulus-counterexample').inner_text()=='环域反例：非孤立闭轨线带'
+    assert page.locator('#N27 .transcript a[href="#research-cubic"]').count()==1
+    assert page.locator('[data-research="research-cubic"] a[href="#N27"]').count()==1
+    assert page.locator('[data-research="annulus-counterexample"] a[href="#N28"]').count()==1
+    assert page.locator('[data-research="research-cubic"] a[href="https://arxiv.org/html/2612.40505v1"]').count()==1
+    assert page.locator('#annulus-counterexample').count()==1
+    assert page.locator('[data-research="research-cubic"] .inline-comparison img').is_visible()
+    box=page.locator('[data-research="research-cubic"] details')
+    if box.get_attribute('open') is None:box.locator('summary').click()
+    frame=page.frame_locator('[data-research="research-cubic"] iframe')
     frame.locator('[data-n="3"]').click()
     assert '6' in frame.locator('#label').inner_text()
     assert frame.locator('#phase path').count()>2

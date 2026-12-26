@@ -183,7 +183,10 @@ for i,ch in enumerate(chapters):
             assert link_exists(segments[tid],n),(tid,n,'method to source')
             assert link_exists(segments[n],tid),(n,tid,'source to method')
         local_notes=[positions[n] for n in t['notes'] if n in ch['pages']]
-        if local_notes:
+        if t.get('placement'):
+            assert tid=='cycle' and t['placement']=='N28'
+            assert positions['N28']<positions[tid]<positions['N29'],(tid,'annulus supplement outside annulus section')
+        elif local_notes:
             assert max(local_notes)<positions[tid],(tid,'method is before the source it teaches')
         for q in t['examples']:
             k=q['id']
@@ -429,8 +432,50 @@ with fitz.open('book.pdf') as book:
             matches=[p for p in phrases if p in text]
             assert len(matches)>=min(2,len(phrases)),(n,'PDF transcript excerpts missing',phrases)
     assert {im[2:4] for im in book[0].get_images()}=={(1281,1024),(1942,1934)}
+    # The new material is not just an iframe/illustration and precedes the exam
+    # problem testing the same annulus theorem.
+    for dest,words in [('annulus-counterexample',('环域反例','非孤立闭轨线带')),
+                       ('research-cubic',('三次系统','任意偶数次'))]:
+        assert dest in destinations
+        page=destinations[dest]['page']
+        actual=''.join(book[j].get_text() for j in range(page,min(page+3,len(book))))
+        assert all(w in actual for w in words),(dest,page,words)
+    assert destinations['annulus-counterexample']['page'] <= destinations['research-cubic']['page'] <= destinations['e22-5']['page']
+    assert all(marker not in tex for marker in ('@@ANNULUS_FIG@@','@@CUBIC_FIG@@','[[annulus-counterexample|','[[research-cubic|'))
+    for dst,src in [('annulus-counterexample','N28'),('research-cubic','N27')]:
+        assert link_exists(segments[src],dst) and link_exists(segments['cycle'],src),(dst,src)
+
 print(f'Corpus: {len(notes)} original note pages, two duplicate aliases, {len(raw_hw)} homework photos, '
       f'{len(questions)} exam problems, {len(exercises)} homework problems, {len(proofs)} proof environments.')
+
+# Exact radial checks at the boundaries and throughout the interval.
+from fractions import Fraction as F
+a,b=F(9,10),F(11,10)
+def f_a(r): return r*(1-r*r)
+def f_b(r): return 4*r*(max(0,a*a-r*r)**2-max(0,r*r-b*b)**2)
+assert (f_a(F(7,10)), f_a(F(13,10)))==(F(357,1000),F(-897,1000))
+assert (f_b(F(7,10)), f_b(F(13,10)))==(F(28672,100000),F(-119808,100000))
+for i in range(1,161):
+    r=F(i,100);g=f_b(r)
+    assert (g>0 if r<a else g<0 if r>b else g==0)
+    assert (f_a(r)>0 if r<1 else f_a(r)<0 if r>1 else f_a(r)==0)
+
+# Exact rational coefficient check of (d/dtheta+2)H=2E^(N-1)
+# for all three published curves, with D=-y*d/dx+x*d/dy.
+from math import comb
+Hs=[
+    {(0,0):F(1)},
+    {(2,0):F(5,4),(1,1):F(-2,4),(0,2):F(7,4)},
+    {(4,0):F(33,20),(3,1):F(-26,20),(2,2):F(92,20),(1,3):F(-34,20),(0,4):F(63,20)}]
+for n,H in enumerate(Hs):
+    coeff={}
+    def add(x,y,value): coeff[x,y]=coeff.get((x,y),F(0))+value
+    for (x,y),c in H.items():
+        add(x,y,2*c)
+        if x:add(x-1,y+1,-x*c)
+        if y:add(x+1,y-1,y*c)
+    assert {k:v for k,v in coeff.items() if v}=={(2*(n-j),2*j):F(2*comb(n,j)*2**j) for j in range(n+1)},n
+print('Annulus signs/periodic band and degree-2/4/6 curve identities verified.')
 
 test_js = r"""
 const assert = require('node:assert/strict');

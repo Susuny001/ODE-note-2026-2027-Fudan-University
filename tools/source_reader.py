@@ -73,11 +73,18 @@ def source_prose(body,math,pattern,annotated=None):
     def inline(s):
         spans=pattern.split(s)
         def plain(t):
+            custom=[]
+            def save_link(m):
+                target,label=m[1],m[2]
+                custom.append(f'<a class="page-ref" href="#{esc(target)}">{esc(label)}</a>')
+                return '@@CUSTOMLINK'+str(len(custom)-1)+'@@'
+            t=re.sub(r'\[\[([A-Za-z][A-Za-z0-9-]*)\|([^\]\n]+)\]\]',save_link,t)
             t=esc(t)
             t=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',t)
             t=re.sub(r'`([^`]+)`',r'<code>\1</code>',t)
             t=re.sub(r'(?<![A-Za-z0-9])N(?:0[2-9]|[1-3][0-9]|4[0-7])(?![A-Za-z0-9])',lambda m:f'<a class="page-ref" href="#{m[0]}">{m[0]}</a>',t)
-            return re.sub(r'@@GUIDE(\d+)@@',lambda m:guide_html(guides[int(m[1])]),t)
+            t=re.sub(r'@@GUIDE(\d+)@@',lambda m:guide_html(guides[int(m[1])]),t)
+            return re.sub(r'@@CUSTOMLINK(\d+)@@',lambda m:custom[int(m[1])],t)
         return ''.join(math.get(v,esc(v)) if i%2 else plain(v) for i,v in enumerate(spans))
     out=[]; para=[]; table=[]
     def flush():
@@ -168,14 +175,38 @@ def semantic_prose(key,body,math,pattern):
         suppress_label=(env=='proof' and key in ('N06','N07') and i==0))
         for i,(env,chunk) in enumerate(source_segments(key,body)))
 
-def method_prose(body, math, pattern):
+def method_prose(body, math, pattern, inserts=None, anchors=None):
     # Supplemental method annotations already present in source content.
+    # Dedicated figure markers are markup hooks, not prose or search text.
     marker=re.compile(r'^<!-- (\w+)(?: ([^\n]*?))? -->[ \t]*$',re.M)
-    pos=0; env=None; parts=[]
+    pos=0; env=None; parts=[]; used=set()
+    title=''
+    def render(raw):
+        nonlocal title
+        if not raw.strip(): return
+        raw=raw.strip()
+        anchor=''
+        for name,keywords in (anchors or {}).items():
+            if name not in used and any(k in title for k in keywords):
+                anchor=f'<h4 id="{name}" class="section-anchor-title">{esc(title)}</h4>'
+                used.add(name)
+        chunks=re.split(r'(?m)^(@@(?:ANNULUS|CUBIC)_FIG@@)[ \t]*$',raw)
+        rendered=[]
+        for piece in chunks:
+            if not piece.strip():continue
+            if piece in (inserts or {}):
+                name,html=inserts[piece]
+                if name not in used:
+                    html=f'<span id="{name}" class="section-anchor"></span>'+html
+                    used.add(name)
+                rendered.append(html)
+            else:
+                rendered.append(wrap_semantic(env,piece.strip(),math,pattern))
+        parts.append(anchor+'\n'.join(rendered))
     for m in marker.finditer(body):
-        raw=body[pos:m.start()].strip()
-        if raw:parts.append(wrap_semantic(env,raw,math,pattern))
+        render(body[pos:m.start()])
         env=None if m[1]=='end' else m[1] if m[1] in ENV_LABEL else None
+        title=m[2] or ''
         pos=m.end()
-    if body[pos:].strip():parts.append(wrap_semantic(env,body[pos:].strip(),math,pattern))
+    render(body[pos:])
     return '\n'.join(parts)

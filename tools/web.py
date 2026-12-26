@@ -110,14 +110,32 @@ def render(chapters,data,graph_js):
     for ch in chapters:
         for t in ch['topics']:
             candidates=[n for n in topic_notes[t['id']] if n in ch.get('pages',[])]
-            placements[t['id']]=candidates[-1] if candidates else None
+            placement=t.get('placement')
+            if placement is not None: assert placement in candidates,(t['id'],placement,candidates)
+            placements[t['id']]=placement or (candidates[-1] if candidates else None)
     exercises={k:b for k,b in data.items() if k not in topic_nos}
     hwfiles=sorted(Path('数学复习/作业').glob('*.jpg'))
     assert len(hwfiles)==15,len(hwfiles)
-    ext=Path('research/ap-extension.html');extension=''
-    if ext.exists():
-        src='data:text/html;base64,'+base64.b64encode(ext.read_bytes()).decode()
-        extension=f'<section id="research-cubic" class="extension"><h3>研究拓展 · 三次系统的代数极限环</h3><p>预印本补充资料，不是课堂原稿。{link("cycle","返回极限环方法")}</p><p><a href="https://arxiv.org/html/2612.40505v1" target="_blank" rel="noopener">查看论文原文</a></p><details><summary>打开拓展阅读与连续相轨图</summary><iframe title="专题拓展阅读" loading="lazy" sandbox="allow-scripts" src="{src}"></iframe></details></section>'
+    def research_figure(name,title,iframe_path,pdf_path,caption):
+        iframe=Path(iframe_path)
+        if not iframe.exists():return ''
+        src='data:text/html;base64,'+base64.b64encode(iframe.read_bytes()).decode()
+        pdf=Path(pdf_path);static=''
+        if pdf.exists():
+            png=subprocess.check_output(['pdftoppm','-png','-singlefile','-r','125',str(pdf)])
+            assert png.startswith(b'\x89PNG')
+            preview='data:image/png;base64,'+base64.b64encode(png).decode()
+            static=f'<figure class="inline-comparison"><img src="{preview}" alt="{esc(title)}"><figcaption>{esc(caption)}</figcaption></figure>'
+        origin='N27' if name=='research-cubic' else 'N28'
+        citations=f'<p class="related">{link(origin,"返回对应课堂笔记 "+origin)}　{link("cycle","返回极限圈方法")}'
+        if name=='research-cubic':
+            citations+='　<a href="https://arxiv.org/html/2612.40505v1" target="_blank" rel="noopener">论文原文（arXiv:2612.40505v1）</a>'
+        citations+='</p>'
+        return f'<section class="extension inline-extension" data-research="{name}"><h4>{esc(title)}</h4>{citations}{static}<details{"" if static else " open"}><summary>查看交互相图</summary><iframe title="{esc(title)}" loading="lazy" sandbox="allow-scripts" src="{src}"></iframe></details></section>'
+    annulus=research_figure('annulus-counterexample','环域反例：吸引极限环与一簇闭轨的连续相图','research/annulus-counterexample.html','figures/annulus-counterexample.pdf','对比孤立的极限环与不孤立的周期轨。')
+    cubic=research_figure('research-cubic','三次系统的偶数次代数极限环 · 2、4、6 次连续相图','research/ap-extension.html','figures/cubic-cycles.pdf','N=1、2、3 对应代数次数 2、4、6；这里比较次数而不是曲线条数。')
+    inserts={'@@ANNULUS_FIG@@':('annulus-counterexample',annulus),'@@CUBIC_FIG@@':('research-cubic',cubic)}
+    section_anchors={'annulus-counterexample':('环域反例','反例','孤立性'),'research-cubic':('三次系统','任意偶数次','代数极限环')}
 
     lab=Path('research/stability-lab.html')
     lab_src='data:text/html;base64,'+base64.b64encode(lab.read_bytes()).decode() if lab.exists() else ''
@@ -125,7 +143,9 @@ def render(chapters,data,graph_js):
     def source_links_lab(titles):
         return '　'.join(link(n,n,'page-ref') for n in titles)
     def record(b,kind,number):
-        records.append([b['id'],kind,number,QUESTION_TITLES.get(b['id'],b['title']),b['source'],b['body'],bool(b['figure'])])
+        body=re.sub(r'(?m)^@@(?:ANNULUS|CUBIC)_FIG@@[ \t]*$','',b['body'])
+        body=re.sub(r'\[\[([A-Za-z][A-Za-z0-9-]*)\|([^\]\n]+)\]\]',r'\2',body)
+        records.append([b['id'],kind,number,QUESTION_TITLES.get(b['id'],b['title']),b['source'],body,bool(b['figure'])])
     def exercise(b,kind):
         key=b['id'];hw=kind=='作业';tag='作业 '+key[1:] if hw else b['source']
         record(b,kind,tag)
@@ -147,13 +167,21 @@ def render(chapters,data,graph_js):
         record(t,'图解讲义',number)
         questions=''.join(link(k,(('作业 '+k[1:]) if k.startswith('h') else esc(b['source']))+' · '+esc(QUESTION_TITLES.get(k,b['title']))) for k,b in exercises.items() if tid in b['related'])
         refs=''.join(link(k,k) for k in topic_notes[tid])
+        content=method_prose(t.get('tex_body',t['body']),math,MATH,inserts if tid=='cycle' else None,section_anchors if tid=='cycle' else None)
+        if tid=='cycle':
+            assert '@@ANNULUS_FIG@@' not in content and '@@CUBIC_FIG@@' not in content
+            if '@@ANNULUS_FIG@@' in t.get('tex_body',''): assert annulus,'Missing annulus figure'
+            if '@@CUBIC_FIG@@' in t.get('tex_body',''): assert cubic,'Missing cubic figure'
+            content=f'<div class="method-text direct-method">{content}</div>'
+        else:
+            content=f'<details class="method-text"><summary>展开补充讲义{icon("down")}</summary>{content}</details>'
         return f"""<section id="{tid}" class="topic supplement">
           <div class="meta"><b>补充讲解 · {number}</b>{jump(tid)}</div>
           <h3>{esc(t["title"])}</h3>
           {('<div class="related"><b>对应原稿</b><div>'+refs+'</div></div>') if refs else ''}
-          {graph(t)}{('<p>'+link('research-cubic','研究拓展 · 三次系统中的任意偶数次代数极限环')+'</p>') if tid=='cycle' and extension else ''}<details class="method-text"><summary>展开补充讲义{icon('down')}</summary>{method_prose(t.get('tex_body',t['body']),math,MATH)}</details>
+          {graph(t)}{content}
           {('<div class="related"><b>实际应用题</b><div>'+questions+'</div></div>') if questions else ''}
-          </section>"""+(extension if tid=='cycle' else '')
+          </section>"""
     for i,ch in enumerate(chapters,1):
         key=ch['id'];title=esc(ch['title']);hw=ch['homework'];topics=ch['topics'];cp=ch.get('pages',[])
         exams=[b for t in topics for b in t['examples']]
@@ -161,6 +189,8 @@ def render(chapters,data,graph_js):
         toc.append(link(key,f'<span class="num">{i:02}</span><span><b>{title}</b><small>{counts}</small></span>'+icon("arrow"),'row'))
         menu=''.join(link(n,esc(TOPIC_STARTS[n])) for n in cp if n in TOPIC_STARTS)
         menu+=''.join(link(t['id'],'图解　'+esc(t['title'])) for t in topics)
+        if any(t['id']=='cycle' for t in topics):
+            menu+=link('annulus-counterexample','环域反例')+link('research-cubic','三次系统的代数极限环')
         if hw: menu+=link(key+'-hw','章末作业 · '+str(len(hw)))
         if exams: menu+=''.join(link(b['id'],esc(b['source'])) for b in exams)
         side.append(f'<details><summary><strong>{i:02}</strong>{title}{icon("down")}</summary>{menu}</details>')

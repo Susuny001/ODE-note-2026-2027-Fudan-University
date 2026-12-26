@@ -64,6 +64,9 @@ def assemble():
             block = data[key]
             chapter['topics'].append(block)
             block['notes']=[f'N{n:02}' for n in NOTE_METHODS[key]]
+            # The annulus supplement teaches the theorem on N28. A later N30
+            # application is a cross-reference, not the place to teach it.
+            if key=='cycle':block['placement']='N28'
             block['related']=[]  # no chapter-wide 'possibly related' recommendations
     for key, block in data.items():
         if key in parents:

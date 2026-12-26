@@ -243,3 +243,9 @@ header,aside,dialog,.actions,.wrap,.end,footer,.bar button,.hwtitle button,.slid
 .guide-equation>.math-token{min-width:0;overflow:auto}
 .equation-guides{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 @media(max-width:650px){.guide-equation{grid-template-columns:1fr}.equation-guides{flex-direction:row;flex-wrap:wrap;justify-content:flex-end}}
+.direct-method{margin-top:14px}
+.section-anchor{display:block;height:0;scroll-margin-top:28px}
+.inline-extension{margin:20px 0 30px}
+.inline-extension .inline-comparison{margin:12px 0;padding:12px}
+.inline-comparison img{display:block;width:100%;height:auto}
+.inline-extension iframe{height:75vh}
