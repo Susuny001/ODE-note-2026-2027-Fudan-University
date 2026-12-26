@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智能科学的数学基础 · 复旦大学课程笔记</title>
+<meta name="description" content="复旦大学智能科学的数学基础，常微分方程与动力系统课程笔记、交互相图、作业与期末例题。">
+<meta name="theme-color" content="#f7f8f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23005a51'/%3E%3Cpath d='M6 26Q20 2 31 15T17 28T25 19' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<!-- KaTeX | @@license@@ -->
+<style>@@css@@</style>
+</head>
+<body id="top">
+<header>
+  <div class="nav">
+    <a href="#top" class="brand" aria-label="回到首页">
+      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" width="40" height="40" rx="10" fill="#005f53"/><g stroke="white" stroke-width="1.55" fill="none"><ellipse cx="20" cy="20" rx="16" ry="7.6" transform="rotate(-42 20 20)"/><ellipse cx="20" cy="20" rx="15" ry="7" transform="rotate(42 20 20)"/></g><circle fill="#ffba78" cx="20" cy="20" r="3.5"/></svg>
+      <b>微分方程笔记</b>
+    </a>
+    <nav aria-label="全书导航">
+      <a href="#index">章节目录</a>
+      <button data-mode="图解">图解集</button>
+      <button data-mode="期末">期末索引</button>
+      <button data-mode="作业">作业索引</button>
+    </nav>
+    <button class="find" data-mode="全部" aria-label="搜索全书">@icon(search)<span>搜索全书</span><kbd>/</kbd></button>
+    <button class="hamb" data-mode="目录" aria-label="打开导航">@icon(dir)</button>
+  </div>
+  <div id="progress"></div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <div class="eyebrow"><i></i>复旦大学<span></span>INFO130357.01</div>
+        <h1>智能科学的数学基础</h1>
+        <p class="subtitle">常微分方程与动力系统</p>
+        <p class="lead">从一条解曲线出发，观察平衡点、周期轨道与分叉。<br>结合课堂推导、章末作业和历年期末题，逐章复习。</p>
+        <div class="actions"><a href="#ch1" class="primary">开始阅读 @icon(arrow)</a><button data-mode="期末" class="secondary">@icon(source) 历年真题</button></div>
+      </div>
+      <div class="herofig" data-diagram="cover">
+        <div class="canvas"></div>
+        <div class="coverbar"><a href="#hopf">Hopf 分叉 @icon(go)</a>
+          <label class="slider"><span>μ</span><input type="range" aria-label="Hopf 参数 μ"><output></output></label>
+          <button data-act="reset" title="还原参数" aria-label="还原参数">@icon(reset)</button>
+        </div>
+        <div class="status" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="index">
+      <div class="index-head"><h2>章节目录</h2><span>8 章　/　26 节</span>
+        <a href="https://ode-fudan.traesite.cn/#index" target="_blank" rel="noopener">网站索引 @icon(go)</a>
+      </div>
+      <div class="toc">@@toc@@</div>
+    </section>
+    <div class="notes"><span>2026 — 2027　·　课程复习笔记</span>
+    <details><summary>资料与编号说明 @icon(down)</summary>
+      <p>课堂手稿 N、作业本 H 均按各自目录内文件名升序编号，从 01 起计。N01 为非课程通知，N02、N03 与 N34、N35 重复，合并整理。N15 的课堂作业和 H12 合并。题干缺失处由作业过程还原，保留可确认的课本页号和题号，解答为重新推导。</p>
+      <p>2020 年 10 题、2022 年 A 卷 6 题按方法编排，后者的第 1、6 题拆分，共 19 个例题。差分方程、复变函数及部分模型的预备知识依据试题补充。图中实线为解析曲线或有限时间数值近似，箭头表示时间方向。虚线用于辅助比较。点击相图可在指定点添加一条金色轨线。</p>
+    </details></div>
+  </div>
+  <div class="reading">
+    <aside><a href="#index">@icon(back) 返回目录</a>@@side@@
+    <a href="https://ode-fudan.traesite.cn/#index" target="_blank" rel="noopener">网站索引 @icon(go)</a></aside>
+    <div class="pages">@@pages@@</div>
+  </div>
+</main>
+<footer><a href="#top">微分方程笔记　↑</a><span>复旦大学　·　INFO130357.01</span></footer>
+<dialog id="search">
+  <div class="dialog-head"><b>全书索引</b><button data-close aria-label="关闭">@icon(close)</button></div>
+  <div class="filters"><button>全部</button><button>目录</button><button>图解</button><button>期末</button><button>作业</button></div>
+  <label class="query">@icon(search)<input placeholder="搜索题目、年份、公式或知识点" type="search" aria-label="关键词"></label>
+  <div class="results"></div>
+</dialog>
+<dialog id="large"><div class="dialog-head"><b>交互图解</b><button data-close aria-label="关闭">@icon(close)</button></div></dialog>
+<button id="mobile-toc" aria-label="打开本章目录" data-mode="目录">@icon(dir) 目录</button>
+<noscript>请启用 JavaScript 以绘制交互图形和使用搜索。正文、题目与解答可直接阅读。</noscript>
+<script>
+const records=@@records@@;
+@@graphs@@
+@@js@@
+</script>
+</body>
+</html>
