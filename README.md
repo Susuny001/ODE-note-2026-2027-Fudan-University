@@ -4,6 +4,18 @@
 
 [下载单文件 HTML](https://github.com/Susuny001/ODE-note-2026-2027-Fudan-University/raw/refs/heads/main/index.html)　·　[阅读 PDF](book.pdf)　·　[ElegantBook 源码](book.tex)　·　[预设网站索引](https://ode-fudan.traesite.cn/#index)
 
+## ElegantBook 实际书页
+
+下图从 [book.pdf](book.pdf) 直接渲染。点击可放大。
+
+| [封面](preview/cover.png) | [目录与真题索引](preview/index.png) |
+| --- | --- |
+| [![封面](preview/cover.png)](preview/cover.png) | [![双栏目录](preview/index.png)](preview/index.png) |
+| [第一章的定义、定理与证明](preview/ch1.png) | [第三章的作业、题解与连续相轨](preview/h07.png) |
+| [![第一章](preview/ch1.png)](preview/ch1.png) | [![相图与解答](preview/h07.png)](preview/h07.png) |
+
+[排印源文件](book.tex) 直接调用 [ElegantBook 文档类](elegantbook.cls) 的 `\maketitle`、`\tableofcontents`、`\chapter` 和 `\section`。章首用 `introduction`，知识点用 `definition`、`theorem`、`proposition` 等环境，课堂与期末例题用 `example`。章末作业使用 `problemset` 和 `exercise`，解答使用 `solution`。单文件 HTML 使用独立的交互阅读布局。
+
 ## 阅读与部署
 
 - 离线阅读时下载 `index.html` 并用浏览器打开。全文、数学公式、KaTeX 字体和图形计算都在文件内。GitHub 的代码浏览页不能执行交互。
@@ -35,7 +47,7 @@ N 和 H 分别按 `数学复习/笔记` 和 `数学复习/作业` 下 JPG 文件
 
 在仓库根目录操作。修改 `content/` 下的段落，运行生成器同时更新两种版本。标题行用竖线分隔稳定 ID、相关 ID 列表、标题和来源。每道题的第一个相关 ID 决定归属，其余用于跨节引用。关系由编者指定，程序补齐反向链接。各节顺序和题目配图在 `tools/build.py` 中配置，图形数据在 `tools/linear.js`、`tools/phase.js`、`tools/extra.js`。
 
-网页构建使用 Python 3.10+、Node.js 和锁定的 KaTeX。PDF 构建还需要 XeLaTeX、中文 TeX Live、[ElegantBook](https://github.com/ElegantLaTeX/ElegantBook) 4.7、Inkscape、PyMuPDF 1.26。测试使用 Python Playwright 与 Chromium。
+网页构建使用 Python 3.10+、Node.js 和锁定的 KaTeX。PDF 构建需要 XeLaTeX、Inkscape 和 PyMuPDF 1.26。ElegantBook 4.7 已随仓库提供。建议使用完整 TeX Live，精简安装时需包含中文与 Fandol、newtx、TeX Gyre、adforn、biblatex、binhex.tex（Debian 的 texlive-plain-generic）等依赖。测试使用 Python Playwright 与 Chromium。
 
 ```bash
 npm ci
@@ -50,8 +62,10 @@ npm run build
 npm test
 ```
 
-若只需排印已有的 `book.tex`，保留同级 `figures/`，用 XeLaTeX 连续编译两次即可更新页码。每次完整构建会同时生成 `index.html`、`book.tex`、`book.pdf` 和矢量图。测试覆盖资料编号、真题与作业归属、双向链接、PDF 目的地、图形参数范围和浏览器离线交互。
+若只需排印已有的 `book.tex`，保留同级 `elegantbook.cls`、`figure/`（模板封面与标志）和 `figures/`（课程插图），在完整 TeX Live 环境下用 XeLaTeX 连续编译两次即可更新页码。正文中形如 `<!-- theorem 定理标题 -->` 和 `<!-- end -->` 的独立行标记排印范围。网页沿用同一段文字和公式。
+
+完整构建会生成 `index.html`、`book.tex`、`book.pdf`、矢量图和 `preview/` 中的书页预览。构建时检查 XeLaTeX 生成的 `.cache/elegantbook/book.fls`，确认实际加载了仓库内的文档类、封面和标志。测试还核对上游文件校验值、模板环境的使用、章节首页、题目归属、双向链接、PDF 目的地、图形参数范围和浏览器离线交互。
 
 ## ElegantBook 模板来源
 
-本仓库随附 [ElegantLaTeX/ElegantBook 4.7 的完整上游源码链接](https://github.com/ElegantLaTeX/ElegantBook/tree/8b90c11e4a5ffd9d1e07174011303c133093d09c) 和可直接编译的模板文件。[文档类](elegantbook.cls)、[封面照片](figure/cover.jpg) 和 [标志](figure/logo-blue.png) 均逐字节保留上游版本。排版参考同一版本的[中文示例](https://github.com/ElegantLaTeX/ElegantBook/blob/8b90c11e4a5ffd9d1e07174011303c133093d09c/elegantbook-cn.tex)。模板版权归 ElegantLaTeX 所有，按 [LPPL 1.3c 或更新版本](LICENSE-ElegantBook) 分发，另见 [CTAN](https://ctan.org/pkg/elegantbook)。课程笔记由本仓库整理，与模板作者无关。
+[ElegantLaTeX/ElegantBook 4.7 完整上游源码](https://github.com/ElegantLaTeX/ElegantBook/tree/8b90c11e4a5ffd9d1e07174011303c133093d09c) 中的[文档类](elegantbook.cls)、[封面照片](figure/cover.jpg) 和 [标志](figure/logo-blue.png) 均逐字节保留上游版本。排版参考同一版本的[中文示例](https://github.com/ElegantLaTeX/ElegantBook/blob/8b90c11e4a5ffd9d1e07174011303c133093d09c/elegantbook-cn.tex)。模板版权归 ElegantLaTeX 所有，按 [LPPL 1.3c 或更新版本](LICENSE-ElegantBook) 分发，另见 [CTAN](https://ctan.org/pkg/elegantbook)。课程笔记由本仓库整理，与模板作者无关。

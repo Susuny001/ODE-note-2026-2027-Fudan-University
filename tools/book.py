@@ -118,7 +118,7 @@ def exam_index(exams):
     yield r'\noindent\Editions{index}\par'
 
 
-def before_links(block):
+def linked_illustration(block, links):
     # Keep the navigation with the graph and its caption when breaking pages.
     fig = block['figure']
     if fig:
@@ -128,6 +128,11 @@ def before_links(block):
         yield r'\small ' + text(fig['caption']) + r'\par\medskip\raggedright'
     else:
         yield r'\nopagebreak'
+    yield r'{\small'
+    yield from links
+    yield '}'
+    if fig:
+        yield r'\end{figure}'
 
 
 def references(label, links):
@@ -147,7 +152,8 @@ def generate(chapters):
         title = text(name + '　' + q['title'])
         statement, solution = q['body'].split('### 解答')
         env = 'exercise' if homework else 'example'
-        yield r'\Needspace{7\baselineskip}'
+        lines = 23 if q['figure'] else 11
+        yield r'\Needspace{' + str(lines) + r'\baselineskip}'
         if homework:
             yield r'\item[]'
         yield r'\bookmark[level=2,dest=' + key + ']{' + text(name+' '+q['title']) + '}'
@@ -158,13 +164,21 @@ def generate(chapters):
         yield r'\begin{solution}'
         yield from paragraphs(solution)
         yield r'\end{solution}'
-        yield from before_links(q)
-        yield r'{\small'
-        yield references('回到知识点', [link(k,numbers[k]) for k in q['related']])
         source = text(q['source']) + r'\quad ' if homework else ''
-        yield r'\nopagebreak\noindent ' + source + r'\Editions{' + key + r'}\par}'
-        if q['figure']:
-            yield r'\end{figure}'
+        yield from linked_illustration(q, [
+            references('回到知识点', [link(k,numbers[k]) for k in q['related']]),
+            r'\nopagebreak\noindent ' + source + r'\Editions{' + key + r'}\par',
+        ])
+
+    def topic_links(topic, assignments):
+        if topic['related']:
+            yield references('关联知识点', [link(k,numbers[k]) for k in topic['related']])
+        homework = [q for q in assignments if topic['id'] == q['related'][0]]
+        for label, group in [('期末例题',topic['examples']), ('章末作业',homework)]:
+            if group:
+                yield references(label, [link(q['id'], question_label(q)) for q in group])
+        if topic['applications']:
+            yield references('跨节应用', [link(k,question_label(problems[k])) for k in topic['applications']])
 
     yield PREAMBLE
     yield from exam_index(exams)
@@ -184,22 +198,11 @@ def generate(chapters):
             yield r'\section{' + text(topic['title']) + '}'
             yield r'{\small\noindent ' + text(topic['source']) + r'\hfill\Editions{' + key + r'}\par}'
             yield from paragraphs(topic['tex_body'])
-            yield from before_links(topic)
-            yield r'{\small'
-            if topic['related']:
-                yield references('关联知识点', [link(k,numbers[k]) for k in topic['related']])
-            homework = [q for q in ch['homework'] if key == q['related'][0]]
-            for label, group in [('期末例题',topic['examples']), ('章末作业',homework)]:
-                if group:
-                    yield references(label, [link(q['id'], question_label(q)) for q in group])
-            if topic['applications']:
-                yield references('跨节应用', [link(k,question_label(problems[k])) for k in topic['applications']])
-            yield '}'
-            yield r'\end{figure}'
+            yield from linked_illustration(topic, topic_links(topic, ch['homework']))
             for q in topic['examples']:
                 yield from question(q, False)
         if ch['homework']:
-            yield r'\clearpage\begin{problemset}[\xchaptertitle~章末作业]'
+            yield r'\Needspace{26\baselineskip}\begin{problemset}[\xchaptertitle~章末作业]'
             for q in ch['homework']:
                 yield from question(q, True)
             yield r'\end{problemset}'
@@ -228,6 +231,18 @@ def check_pdf(chapters, filename):
         print(f'book.pdf: {len(doc)} pages, {len(ids)} paired destinations, {len(links)} links')
 
 
+def render_previews(filename):
+    """Render unaltered pages from the final PDF, using destinations for pagination."""
+    import fitz
+    folder = Path('preview')
+    folder.mkdir(exist_ok=True)
+    with fitz.open(filename) as doc:
+        targets = doc.resolve_names()
+        for key in ('cover', 'index', 'ch1', 'h07'):
+            page = 0 if key == 'cover' else targets[key]['page']
+            doc[page].get_pixmap(dpi=144).save(folder / (key + '.png'))
+
+
 def build():
     chapters = json.loads((CACHE / 'book.json').read_text())
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -243,11 +258,17 @@ def build():
                         '-o', filename, OUTPUT / 'book.xdv'], check=True,
                        stdout=log, stderr=subprocess.STDOUT)
     log=(OUTPUT / 'book.log').read_text(errors='replace')
+    inputs = {Path(line[6:]).resolve() for line in (OUTPUT / 'book.fls').read_text().splitlines()
+              if line.startswith('INPUT ')}
+    for expected in ['elegantbook.cls','figure/cover.jpg','figure/logo-blue.png']:
+        if Path(expected).resolve() not in inputs:
+            raise ValueError('XeLaTeX did not load ' + expected)
     for line in log.splitlines():
         if 'Overfull ' in line or 'Missing character:' in line:
             print(line)
     check_pdf(chapters, filename)
     shutil.copyfile(filename, 'book.pdf')
+    render_previews(filename)
 
 
 if __name__ == '__main__':
