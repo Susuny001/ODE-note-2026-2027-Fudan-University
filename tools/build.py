@@ -33,7 +33,9 @@ def read_blocks():
             head, body = part.strip().split('\n', 1)
             key, refs, title, src = head.split('|')
             assert key not in data and re.fullmatch('[a-z][a-z0-9-]+',key), key
-            data[key] = dict(id=key,title=title,source=src,body=body.strip(),
+            data[key] = dict(id=key,title=title,source=src,
+                             tex_body=body.strip(),
+                             body=re.sub(r'^<!-- .* -->\n?', '', body, flags=re.M).strip(),
                              related=refs.split(','),examples=[],applications=[],figure=None)
     return data
 

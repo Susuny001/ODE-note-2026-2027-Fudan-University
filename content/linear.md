@@ -1,8 +1,10 @@
 ## picard|gronwall,fundamental,flow|初值问题、逐次逼近与解的延拓|N04 N05 N06 N07 N16 N17
 
+<!-- definition 初值问题的积分形式 -->
 给定速度场 $f(t,x)$ 和起点 $(t_0,x_0)$，求一条满足 $x'=f(t,x)$、$x(t_0)=x_0$ 的曲线。先把瞬时速度累加成位移，就能构造整条曲线。若 $f$ 连续，所求的曲线恰为满足下式的连续函数。
 
 $$x(t)=x_0+\int_{t_0}^t f(s,x(s))\,ds.$$
+<!-- end -->
 
 正向推导只用积分。反过来，取 $t=t_0$ 得初值，右边的被积函数连续，微积分基本定理保证等式两端可导。设 $x^{[0]}(t)=x_0$，不断把上一次的曲线代入右端，得到 Picard 迭代
 
@@ -14,8 +16,11 @@ $$x^{[k+1]}(t)=x_0+\int_{t_0}^t f(s,x^{[k]}(s))\,ds.$$
 
 ### 线性系统为什么能在整个系数区间求解
 
+<!-- theorem 线性系统的存在唯一性 -->
 设 $A(t)$ 为连续的 $n$ 阶矩阵，$g(t)$ 为连续向量，两者定义在 $I=(\alpha,\beta)$ 上。对每个 $t_0\in I$ 和每个 $x_0\in\mathbb R^n$，方程 $x'=A(t)x+g(t)$ 在整个 $I$ 上有唯一满足初值的解。采用向量范数及相容的矩阵范数。
+<!-- end -->
 
+<!-- proof -->
 任选包含 $t_0$ 的紧区间 $[a,b]\subset I$，置 $M=\max_{[a,b]}\|A\|$、$T=b-a$。每次迭代仍是连续函数。先估计第一次改变量，再把相邻两次迭代相减，外力项消去。记 $D_k(t)=\|x^{[k+1]}(t)-x^{[k]}(t)\|$，则
 
 $$\begin{aligned}D_0(t)&\le MT\|x_0\|+\int_a^b\|g(s)\|\,ds=:N,\\ D_{k+1}(t)&\le M\left|\int_{t_0}^t D_k(s)\,ds\right|,\\ D_k(t)&\le N\frac{M^k|t-t_0|^k}{k!}.\end{aligned}$$
@@ -23,6 +28,7 @@ $$\begin{aligned}D_0(t)&\le MT\|x_0\|+\int_a^b\|g(s)\|\,ds=:N,\\ D_{k+1}(t)&\le 
 最后一行由归纳得到。若在积分前就用 $T$ 替换 $|s-t_0|$，只能得到几何级数，区间稍长就无法据此证明收敛。保留变量直到积分完成，便有 $\sum_{k\ge0}\sup D_k\le Ne^{MT}$。把相邻差累加可知 $x^{[k]}$ 一致收敛到连续函数 $x$。积分中的误差不超过 $MT\sup\|x^{[k]}-x\|$，故可取极限，$x$ 满足积分方程。
 
 若 $x,y$ 有相同初值，取 $B=\max_{[a,b]}\|x-y\|$，将差的积分不等式反复代入 $k$ 次，得 $\|x(t)-y(t)\|\le B(MT)^k/k!$。令 $k\to\infty$ 得唯一性。任意两段解在重叠处一致，紧区间又可取到覆盖整个 $I$，结论成立。
+<!-- end -->
 
 ### 非线性方程能保证走多远
 
@@ -50,6 +56,7 @@ $$y(t)=\begin{cases}0,&t\le c,\\ (t-c)^3/27,&t>c.\end{cases}$$
 
 ### 积分因子证明
 
+<!-- theorem Gronwall 积分不等式 -->
 设 $\varphi,\psi,\beta$ 在 $[t_0,T]$ 上连续，$\psi\ge0$，$\alpha$ 为常数。若
 
 $$\varphi(t)\le\alpha+\int_{t_0}^t[\psi(s)\varphi(s)+\beta(s)]\,ds=:\theta(t),$$
@@ -57,6 +64,7 @@ $$\varphi(t)\le\alpha+\int_{t_0}^t[\psi(s)\varphi(s)+\beta(s)]\,ds=:\theta(t),$$
 则 $\theta(t_0)=\alpha$，且 $\theta'=\psi\varphi+\beta\le\psi\theta+\beta$。关键是对可导的右端求导，$\varphi$ 自身只需连续。记 $P(t)=\int_{t_0}^t\psi(r)\,dr$，得 $(e^{-P}\theta)'\le e^{-P}\beta$。积分再乘回正数 $e^{P(t)}$，得到
 
 $$\varphi(t)\le\alpha e^{P(t)}+\int_{t_0}^t e^{P(t)-P(s)}\beta(s)\,ds.$$
+<!-- end -->
 
 第一项传递初始偏差。第二项中，时刻 $s$ 的误差只从 $s$ 开始累积。取 $\alpha=0,\beta=0$，若 $\varphi$ 是两个解之差的范数且满足上述不等式，就立刻得到唯一性。
 
@@ -80,7 +88,9 @@ $$\|y(t)-x(t)\|\le \alpha e^{L\tau}+\begin{cases}\varepsilon(e^{L\tau}-1)/L,&L>0
 
 ### 如何判定一组解构成基
 
+<!-- definition 基本解矩阵 -->
 以 $n$ 个齐次解作列，记 $\Phi=(\varphi_1,\ldots,\varphi_n)$，则 $\Phi'=A\Phi$。若在某个 $s$ 有 $\det\Phi(s)\ne0$，任意初值 $x_s$ 都能唯一写成 $\Phi(s)c$。由唯一性，解就是 $\Phi(t)c$。这时称 $\Phi$ 为基本解矩阵。反之，若某时刻矩阵奇异，就有非零常向量 $c$ 使 $\Phi(s)c=0$，于是 $\Phi(t)c$ 恒为零，列解线性相关。
+<!-- end -->
 
 例如对 $x_1'=x_2,\ x_2'=0$，取
 
@@ -90,9 +100,11 @@ $\Phi C$ 的两列分别是原来两列之和与第一列的两倍加第二列�
 
 ### 体积如何变化
 
+<!-- theorem Liouville 公式 -->
 记朗斯基行列式 $W(t)=\det\Phi(t)$。由行列式多重线性，求导相当于每次只求一行的导数再求和。设第 $i$ 行为 $R_i$，则 $R_i'=\sum_j a_{ij}R_j$。当 $j\ne i$ 时出现两行相同的行列式，故只留下 $a_{ii}W$。于是 $W'=(\operatorname{tr} A)W$，积分得 Liouville 公式
 
 $$W(t)=W(s)\exp\left(\int_s^t\operatorname{tr}A(r)\,dr\right).$$
+<!-- end -->
 
 这个证明也适用于起始行列式为零的解矩阵。若初始列向量张成单位体积，绝对值 $|W(t)|$ 就是演化后的体积。面积保持并不限制各个方向的长度，前面的剪切矩阵就保持面积，却能拉长竖直向量。
 
@@ -120,9 +132,11 @@ $$\begin{aligned}A(t)&=\begin{pmatrix}1&\cos t-\sin t\\0&0\end{pmatrix},\\U(t,s)
 
 ## scalar|fundamental,flow,energy|二阶方程的降阶与响应核|N04 N14 N15
 
+<!-- proposition 二阶线性方程的降阶表示 -->
 先选定最高阶系数不为零的区间，把方程两边同时除以它，得到 $x''+p(t)x'+q(t)x=f(t)$。设 $p,q,f$ 连续，取状态 $X=(x,x')^T$，则
 
 $$X'=\begin{pmatrix}0&1\\-q&-p\end{pmatrix}X+\binom{0}{f}.$$
+<!-- end -->
 
 齐次方程若有一组基本解 $x_1,x_2$，则基本解矩阵的两列为 $(x_j,x_j')^T$，行列式 $W=x_1x_2'-x_1'x_2$ 满足 $W'=-pW$。
 
@@ -168,11 +182,13 @@ $$y''+\left(q-\tfrac12p'-\tfrac14p^2\right)y=f/a.$$
 
 ## jordan|exponential,stability,recurrence|从核空间找 Jordan 链|N04 N41 N42 N45 N46 N47
 
+<!-- definition Jordan 链 -->
 矩阵 $A$ 有重特征值时，先问这个特征值提供了多少个线性无关的特征向量。固定 $\lambda$，写 $B=A-\lambda I$。若要 $P^{-1}AP=J$，更好用的等式是 $AP=PJ$。把一个上超对角线为 $1$ 的 Jordan 块对应的列写成 $v_1,\ldots,v_k$，逐列相乘得到
 
 $$Bv_1=0,\qquad Bv_2=v_1,\quad\ldots,\quad Bv_k=v_{k-1}.$$
 
 所以 $v_1\ne0$ 是普通特征向量。要再接一列，它还必须落在 $B$ 的像空间中。等价的检验是 $\operatorname{rank}(B\mid v_1)=\operatorname{rank}B$。从任意一组特征向量中随手选一个，未必能接出所需长度。
+<!-- end -->
 
 ### 三阶矩阵有哪些可能
 
@@ -200,9 +216,11 @@ $$\begin{aligned}\Delta_j&=d_j-d_{j-1}=\#\{\text{长度至少为 }j\text{ 的链
 
 ## exponential|jordan,fundamental,portrait,stability,recurrence|矩阵指数、旋转与增长界|N04 N13 N43 N44
 
+<!-- definition 矩阵指数 -->
 常矩阵系统 $x'=Ax$ 的状态转移矩阵只依赖时间差。定义
 
 $$e^{At}=\sum_{k=0}^{\infty}\frac{t^k A^k}{k!},\qquad U(t,s)=e^{A(t-s)}.$$
+<!-- end -->
 
 级数及其导数级数在有界时间段上都一致绝对收敛，故可逐项求导，初值为 $I$。若手里已经有一组基本解，最快的求法常是 $e^{At}=\Phi(t)\Phi(0)^{-1}$。只有 $\Phi(0)=I$ 时才可以直接把 $\Phi(t)$ 当作 $e^{At}$。用 Liouville 公式验算可得 $\det e^{At}=e^{t\operatorname{tr}A}$。
 
@@ -248,7 +266,9 @@ $$A=\begin{pmatrix}\alpha&0&0\\0&\alpha&1\\0&0&\alpha\end{pmatrix}.$$
 
 ## floquet|fundamental,gronwall,recurrence|周期系数与单周期转移|H11 H12 H13
 
+<!-- definition 单周期转移矩阵与 Floquet 乘子 -->
 设 $x'=A(t)x$，$A(t+T)=A(t)$ 且连续，$T>0$。若在每个周期的同一相位拍一张照片，就能把连续演化变成离散迭代。取 $X(t)=U(t,0)$、$M=X(T)$，称 $M$ 为单周期转移矩阵。它的特征值称为 Floquet 乘子。
+<!-- end -->
 
 ### 把一整段比较化成一个端点比较
 
@@ -266,7 +286,9 @@ $$X(t+T)=X(t)M,\qquad X(kT+s)=X(s)M^k\quad(0\le s<T).$$
 
 ## flow|picard,portrait,energy,pendulum,polar,cycle|自治流与相轨线|N18 N19 N20
 
+<!-- definition 积分曲线与相轨线 -->
 积分曲线把时刻也记下来，写作 $(t,x(t))$。把它投影到状态空间，沿时间增加的方向标上箭头，就得到相轨线。状态维数为一时用相线，维数为二时用相平面。轨线的几何形状能说明它经过哪里，走得快慢还要看速度场。
+<!-- end -->
 
 ### 如何识别一条静止轨线
 

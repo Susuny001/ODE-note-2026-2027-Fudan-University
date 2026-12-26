@@ -1,9 +1,11 @@
 ## recurrence|jordan,logistic,exponential,floquet|二阶线性递推与特征根|补充讲解
+<!-- proposition 二阶递推的矩阵表示 -->
 给出 $x_0,x_1$，用 $x_{n+2}=a x_{n+1}+b x_n$ 生成往后的序列。每个初值对唯一确定一条轨道。把相邻两项打包后，递推就变成矩阵乘法：
 
 $$u_n=\binom{x_{n+1}}{x_n},\qquad u_{n+1}=\begin{pmatrix}a&b\\1&0\end{pmatrix}u_n.$$
 
 一步变换的特征方程是 $q(r)=r^2-ar-b=0$。直接把 $x_n=r^n$ 代入也得到同一方程。以下按实系数、实初值讨论。
+<!-- end -->
 
 两相异实根给出 $x_n=C_1r_1^n+C_2r_2^n$。令 $n=0,1$ 解常数即可。若某根为零，相应的基序列是 $(1,0,0,\ldots)$。
 
@@ -34,7 +36,9 @@ $$A=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad x(0)=\binom{1}{0}=\frac12\binom{
 ## logistic|recurrence,stability,hopf|一维迭代与 Logistic 映射|补充讲解
 离散时间里，$x_{n+1}=f(x_n)$ 的轨道按步数前进。画出 $y=f(x)$ 和 $y=x$，从横轴上的 $x_0$ 竖直走到曲线，再水平移到对角线，重复这两步就得到蛛网图。曲线高于对角线表示下一步变大。
 
+<!-- proposition 不动点的局部判据 -->
 若 $f(p)=p$，写误差 $e_n=x_n-p$，则 $e_{n+1}=f'(p)e_n+o(|e_n|)$。当 $|f'(p)|<1$ 时不动点局部吸引，当 $|f'(p)|>1$ 时局部排斥。导数为负时，近处的微小误差交替换号。模等于 $1$ 时要另证。
+<!-- end -->
 
 Logistic 映射 $f(x)=\lambda x(1-x)$ 在 $0<\lambda\le4$ 时把 $[0,1]$ 映入自身，顶点值为 $\lambda/4$。两支不动点为 $0$ 和 $p=1-1/\lambda$，导数分别为 $\lambda$ 和 $2-\lambda$。只有 $\lambda>1$ 时 $p$ 才在区间内部。
 
@@ -46,9 +50,11 @@ Logistic 映射 $f(x)=\lambda x(1-x)$ 在 $0<\lambda\le4$ 时把 $[0,1]$ 映入�
 换成 $h(x)=-x+x^3$，也有 $h'(0)=-1$。若 $0<|x_0|<1$，则 $|x_{n+1}|=|x_n|(1-|x_n|^2)<|x_n|$。绝对值的极限 $L$ 满足 $L=L(1-L^2)$，只能是零。同一个线性近似可对应两种截然不同的长期行为。
 
 ## hopf|polar,cycle,linearize,logistic|超临界与亚临界 Hopf 分叉|N27 N30
+<!-- definition 超临界 Hopf 分叉的标准形 -->
 当平衡点的一对共轭特征值横穿虚轴，先看振幅如何变化。取 $z=x+iy$，以 $\mu$ 为参数。超临界情形的一种标准模型是
 
 $$\dot z=(\mu+i\omega)z-c|z|^2z,\qquad c>0,\quad \omega\ne0.$$
+<!-- end -->
 
 在原点线性化得到 $\mu\pm i\omega$。代入 $z=re^{i\theta}$，消去 $e^{i\theta}$，得到 $\dot r=r(\mu-cr^2)$，$\dot\theta=\omega$。这里径向三次项为负，限制振幅的增长。只知道线性化有一对纯虚根，还不能判定分叉方向。
 
@@ -69,9 +75,11 @@ $$r(t)=(4-3e^{-4t})^{-1/2},\qquad\theta(t)=-3t.$$
 轨道顺时针，从外侧逼近半径 $1/2$ 的圆。若改为 $z(0)=1/4$，则 $u(t)=4+12e^{-4t}$，轨道从内侧逼近同一圆。沿圆周错开的两点不会自动同步，所以这里的稳定性指到整条闭轨的距离趋零。
 
 ## sir|predator,energy,cycle,stability,dulac|SIR 模型的阈值、相轨与终值|补充讲解
+<!-- definition SIR 模型 -->
 把总量 $K$ 分为易感者 $S$、感染者 $I$、移出者 $R$。基本模型中从 $S$ 到 $I$ 的流量为 $\beta SI$，从 $I$ 到 $R$ 的流量为 $\gamma I$。各项在流出端取负、流入端取正，相加即得 $\dot S+\dot I+\dot R=0$。
 
 $$\dot S=-\beta SI,\qquad \dot I=(\beta S-\gamma)I,\qquad\dot R=\gamma I.$$
+<!-- end -->
 
 先画两条零增长线。$I=0$ 上全是平衡点。若 $I>0$，则 $S$ 单调减少，$I$ 在竖线 $S=\gamma/\beta$ 右侧增加，左侧减少。由此可先画出穿过初始点的轨道方向，再去算峰高。
 
@@ -89,7 +97,9 @@ $$I-I_0=S_0-S+s_*\ln(S/S_0).$$
 ## laurent|residue|解析区域与 Laurent 展开|补充讲解
 复函数在某点的一个邻域内处处复可微，就称它在该点解析。有理函数先约分，分母剩下的零点就是极点，其余有限点都解析。围绕 $z_0$ 写 $w=z-z_0$，用各极点到 $z_0$ 的距离划分圆环。
 
+<!-- theorem Laurent 展开 -->
 在一个解析圆环 $r<|w|<R$ 内，Laurent 级数 $\sum_{n=-\infty}^{\infty}c_n w^n$ 唯一。负次幂部分称为主部。若 $r=0$，主部只有有限项且首个非零项为 $c_{-m}w^{-m}$，则中心为 $m$ 阶极点。
+<!-- end -->
 
 有理函数常用部分分式化简。每一项单独选择绝对值小于 $1$ 的展开比，内侧用 $w/a$，外侧用 $a/w$。对 $a\ne0$ 有
 
@@ -105,9 +115,11 @@ $$-\frac12\sum_{n=0}^{\infty}\left(\frac{z^n}{3^{n+1}}+\frac1{z^{n+1}}\right).$$
 这里 $z^{-1}$ 的系数为 $-1/2$，但原函数在 $0$ 解析。该系数计入的是圆环内圈围住的极点 $1$ 的贡献。
 
 ## residue|laurent|留数定理与实积分|补充讲解
+<!-- theorem 留数定理 -->
 在孤立奇点 $a$ 的去心邻域展开，$(z-a)^{-1}$ 的系数就是 $\operatorname{Res}_{z=a}f$。沿正向简单闭曲线 $\Gamma$ 积分，若曲线上无奇点，内部除有限个孤立奇点外处处解析，则
 
 $$\oint_\Gamma f(z)\,dz=2\pi i\sum_{a\ \mathrm{inside}\ \Gamma}\operatorname{Res}_{z=a}f.$$
+<!-- end -->
 
 对简单极点，若 $f=P/Q$，$Q(a)=0$，$Q'(a)\ne0$，$P(a)\ne0$，留数就是 $P(a)/Q'(a)$。对 $m$ 阶极点，可取 $(z-a)^m f(z)$ 的 Taylor 展开里 $m-1$ 次项的系数。
 

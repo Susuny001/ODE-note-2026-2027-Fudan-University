@@ -1,4 +1,5 @@
 """Check topic coverage, the two published formats and the offline reader."""
+import hashlib
 import json
 import re
 import shutil
@@ -38,11 +39,37 @@ for prefix, folder, expected in [('N','笔记',47),('H','作业',15)]:
             covered.update(range(int(a),int(z or a)+1))
     assert covered==set(range(2 if prefix=='N' else 1,expected+1)), (folder,covered)
 
-assert '\n'.join(generate(chapters))+'\n' == Path('book.tex').read_text(), 'rebuild book.tex'
+# Guard against reverting to handcrafted chapters while still loading the class.
+template = {
+    'elegantbook.cls':'d2cdb802b3de46b1d659d1a8eb36979aecd761402d3e95296936f433f97549eb',
+    'figure/cover.jpg':'0748354f5d61633f9032dab0a4a6774cb91cf1a0fc5892cc52d73a47a4552a0b',
+    'figure/logo-blue.png':'9242497daa6f51011bb80b0cdde13d85d88539a4b5878218b439062ae195142d',
+}
+for filename, digest in template.items():
+    assert hashlib.sha256(Path(filename).read_bytes()).hexdigest() == digest, filename
+tex = Path('book.tex').read_text()
+assert '\n'.join(generate(chapters))+'\n' == tex, 'rebuild book.tex'
+assert re.search(r'\\documentclass\[.*?\]\{elegantbook\}',tex)
+for command, expected in {
+    r'\maketitle':1, r'\tableofcontents':1, r'\chapter{':len(chapters),
+    r'\section{':len(topics), r'\begin{introduction}':len(chapters),
+    r'\begin{problemset}':sum(bool(c['homework']) for c in chapters),
+    r'\begin{exercise}':len(exercises), r'\begin{example}[（期末例题':len(questions),
+    r'\begin{solution}':len(questions)+len(exercises), r'\begin{figure}':len(graph_ids),
+}.items():
+    assert tex.count(command) == expected, command
+for section in tex.split(r'\section{')[1:]:
+    assert re.search(r'\\begin\{(definition|theorem|proposition|corollary)\}',section)
 check_pdf(chapters,'book.pdf')
 with fitz.open('book.pdf') as book:
     assert all(len(p.get_text().strip())>45 for p in book), 'Unexpected blank page'
-    assert len([x for x in book.get_toc() if x[0]==1])==10
+    roots = [x for x in book.get_toc() if x[0]==1]
+    assert len(roots)==len(chapters)+2
+    assert {im[2:4] for im in book[0].get_images()} == {(1281,1024),(1942,1934)}
+    for (_,_,page), ch in zip(roots[2:],chapters,strict=True):
+        opening = book[page-1].get_text()
+        assert '内容提要' in opening and ch['title'] in opening
+    assert sum(x[0] == 3 for x in book.get_toc())==len(questions)+len(exercises)
     assert not any('\ufffd' in p.get_text() for p in book)
 print('Sources: 46 note photos, 15 homework photos and both exam papers')
 
