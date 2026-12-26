@@ -1,0 +1,121 @@
+"""Assemble the chapter graph once for both editions. Run at the project root."""
+import argparse
+import concurrent.futures as futures
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+CACHE = Path('.cache')
+FIG = CACHE / 'figures'
+CHAPTERS = [
+    ('初值问题与解的性质', 'picard gronwall flow'),
+    ('线性微分方程', 'fundamental jordan exponential scalar floquet'),
+    ('相平面与奇点', 'polar portrait linearize pendulum'),
+    ('稳定性与能量方法', 'stability energy lyapunov'),
+    ('闭轨、极限环与分叉', 'cycle dulac hopf'),
+    ('种群与神经网络', 'predator sir neural sync'),
+    ('差分方程与迭代', 'recurrence logistic'),
+    ('复变函数与留数', 'laurent residue'),
+]
+EXTRA_FIGURES = 'h04 h05 h06 h07 h08 h20 e20-5 e20-6 e22-3 e22-4 e22-5'.split()
+GRAPH_JS = '\n'.join(Path('tools', f'{f}.js').read_text()
+                     for f in ('linear','extra','phase','diagram'))
+
+
+def read_blocks():
+    data = {}
+    for file in sorted(Path('content').glob('*.md')):
+        for part in re.split(r'^## ', file.read_text(), flags=re.M):
+            if not part.strip():
+                continue
+            head, body = part.strip().split('\n', 1)
+            key, refs, title, src = head.split('|')
+            assert key not in data and re.fullmatch('[a-z][a-z0-9-]+',key), key
+            data[key] = dict(id=key,title=title,source=src,body=body.strip(),
+                             related=refs.split(','),examples=[],figure=None)
+    return data
+
+
+def assemble():
+    data = read_blocks()
+    chapters, parents = [], {}
+    for i,(title,ids) in enumerate(CHAPTERS,1):
+        chapter = dict(title=title,id=f'ch{i}',topics=[],homework=[])
+        chapters.append(chapter)
+        for key in ids.split():
+            assert key not in parents
+            parents[key] = chapter
+            block = data[key]
+            chapter['topics'].append(block)
+            # Relations are chosen by hand. Insert the return link exactly once.
+            for other in block['related']:
+                back = data[other]['related']
+                if key not in back:
+                    back.append(key)
+    for key, block in data.items():
+        if key in parents:
+            continue
+        assert re.fullmatch(r'h\d\d|e(20|22)-\d+[abc]?',key), key
+        assert block['body'].count('### 解答')==1 and len(block['related'])==1, key
+        topic, = block['related']
+        if key.startswith('h'):
+            parents[topic]['homework'].append(block)
+        else:
+            data[topic]['examples'].append(block)
+    for ch in chapters:
+        ch['homework'].sort(key=lambda h:h['id'])
+    return chapters, data, list(parents)+EXTRA_FIGURES
+
+
+def prepare(chapters, data, ids):
+    FIG.mkdir(parents=True,exist_ok=True)
+    # Same geometry and same defaults for SVG, print, and browser.
+    js = GRAPH_JS + """
+    const fs=require('fs'), figures={};
+    for (const id of """ + json.dumps(['cover']+ids) + """){
+      const g=geometry(id);
+      const svg=diagram(id,g,true);
+      if(/NaN|Infinity/.test(svg)) throw Error(id);
+      fs.writeFileSync('.cache/figures/'+id+'.svg',svg);
+      const [name,,,,val]=g.control;
+      figures[id]={title:g.title+'（'+name+' = '+val+'）',caption:g.caption};
+    }
+    console.log(JSON.stringify(figures));"""
+    figs = json.loads(subprocess.check_output(['node'],input=js,text=True))
+    for key in ids:
+        data[key]['figure']=figs[key]
+    (CACHE/'book.json').write_text(json.dumps(chapters,ensure_ascii=False,indent=2))
+
+
+def convert(id):
+    import hashlib
+    svg=FIG/f'{id}.svg'
+    pdf=Path('figures',id+'.pdf')
+    pdf.parent.mkdir(exist_ok=True)
+    stamp=svg.with_suffix('.stamp')
+    digest=hashlib.sha256(svg.read_bytes()).hexdigest()
+    if not (pdf.exists() and stamp.exists() and stamp.read_text()==digest):
+        subprocess.run(['inkscape', str(svg),'--export-text-to-path',
+                        '--export-filename='+str(pdf)],check=True,capture_output=True)
+        stamp.write_text(digest)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--only',choices=['web','figures','pdf'])
+    task = parser.parse_args().only
+    chapters, data, ids=assemble()
+    prepare(chapters,data,ids)
+    if task!='web':
+        os.environ.setdefault('XDG_CACHE_HOME',str(CACHE.resolve()/'xdg'))
+        os.environ.setdefault('INKSCAPE_PROFILE_DIR',str(CACHE.resolve()/'inkscape'))
+        with futures.ThreadPoolExecutor(max_workers=3) as pool:
+            list(pool.map(convert,['cover']+ids))
+    if task in (None,'web'):
+        from web import render
+        render(chapters,data,GRAPH_JS)
+    if task in (None,'pdf'):
+        subprocess.run(['python3','tools/book.py'],check=True)
+
