@@ -1,0 +1,1 @@
+{"name":"ode-fudan","private":true,"scripts":{"build":"python3 tools/build.py","test":"python3 tools/check.py"},"dependencies":{"katex":"0.16.22"}}
