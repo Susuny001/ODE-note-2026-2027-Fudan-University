@@ -51,3 +51,7 @@ npm test
 ```
 
 若只需排印已有的 `book.tex`，保留同级 `figures/`，用 XeLaTeX 连续编译两次即可更新页码。每次完整构建会同时生成 `index.html`、`book.tex`、`book.pdf` 和矢量图。测试覆盖资料编号、真题与作业归属、双向链接、PDF 目的地、图形参数范围和浏览器离线交互。
+
+## ElegantBook 模板来源
+
+本仓库随附 [ElegantLaTeX/ElegantBook 4.7 的完整上游源码链接](https://github.com/ElegantLaTeX/ElegantBook/tree/8b90c11e4a5ffd9d1e07174011303c133093d09c) 和可直接编译的模板文件。[文档类](elegantbook.cls)、[封面照片](figure/cover.jpg) 和 [标志](figure/logo-blue.png) 均逐字节保留上游版本。排版参考同一版本的[中文示例](https://github.com/ElegantLaTeX/ElegantBook/blob/8b90c11e4a5ffd9d1e07174011303c133093d09c/elegantbook-cn.tex)。模板版权归 ElegantLaTeX 所有，按 [LPPL 1.3c 或更新版本](LICENSE-ElegantBook) 分发，另见 [CTAN](https://ctan.org/pkg/elegantbook)。课程笔记由本仓库整理，与模板作者无关。
