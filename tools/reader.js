@@ -1,9 +1,14 @@
 const $=(s,parent=document)=>parent.querySelector(s);
 const $$=(s,parent=document)=>Array.from(parent.querySelectorAll(s));
+for(const el of $$('.math-token')){
+  const raw=formulas[Number(el.dataset.math)], displayMode=raw.startsWith('$$'), n=displayMode?2:1;
+  try{katex.render(raw.slice(n,-n),el,{displayMode,throwOnError:true,strict:'error'});}
+  catch(err){el.classList.add('math-error');el.textContent=raw;console.error('数学排版错误',raw,err);}
+}
 const large=$('#large'), search=$('#search');
 const ids=new Map(records.map(b=>[b[0],b]));
 const chapterMenus=$$('aside details');
-const anchors=$$('.chapter,.topic,.hwtitle');
+const anchors=$$('.chapter,.source-page[data-topic],.topic,.hwtitle');
 const query=$('.query input'),results=$('.results');
 let mode='全部';
 
@@ -89,17 +94,17 @@ function renderList(){
   if(mode==='目录'){
     for(const article of $$('article')){
       const title=$('.chapter small',article).textContent+'　'+$('h2',article).textContent;
-      const items=$$('.topic,.hwtitle',article).map(t=>[t.id,ids.get(t.id)]);
+      const items=$$('.source-page[data-topic],.topic,.hwtitle',article).map(t=>[t.id,ids.get(t.id)]);
       const all=matches(title);
       const filtered=items.filter(([id,b])=>all||matches(b?b[2]+b[3]:'章末作业'));
       if(filtered.length)entry(article.id,title,'',true);
-      for(const [id,b] of filtered)entry(id,b?b[2]+'　'+b[3]:'章末作业');
+      for(const [id,b] of filtered)entry(id,b?(b[1]==='课堂笔记'?b[3]:b[2]+'　'+b[3]):'章末作业');
     }
   }else{
     const rows=records.slice();
     if(mode==='期末'||mode==='作业')rows.sort((a,b)=>a[0].localeCompare(b[0],'en',{numeric:true}));
     for(const [id,type,no,title,src,body,fig] of rows){
-      if(mode==='图解'?!fig:mode!=='全部'&&mode!==type)continue;
+      if(mode==='图解'?!fig:mode!=='全部'&&mode!==type&&!(mode==='原稿'&&type==='课堂笔记'))continue;
       if(!matches([id,type,no,title,src,body].join(' ')))continue;
       const descriptor=(type==='作业'?no+'　'+src:type+'　'+no);
       entry(mode==='图解'?'fig-'+id:id,title,descriptor);
@@ -135,13 +140,13 @@ for(const d of $$('dialog'))d.addEventListener('click',e=>{
 query.oninput=renderList;
 query.onkeydown=e=>{if(e.key==='Enter')$('a',results)?.click()};
 document.addEventListener('keydown',e=>{
-  if(e.target.matches('input')||large.open||search.open)return;
+  if(e.target.matches('input')||large.open||search.open||$('#photo').open)return;
   if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k')){
     e.preventDefault();openIndex('全部');
   }
 });
 function reveal(id){
-  const target=document.getElementById(id);
+  const target=document.getElementById(({N02:'N34',N03:'N35'})[id]||id);
   if(!target)return;
   const details=target.closest('details');
   if(details)details.open=true;
@@ -151,6 +156,11 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   if(search.open) search.close();
+  if(a.dataset.labTarget){
+    const frame=$('#stability-lab iframe');
+    frame.closest('details').open=true;
+    frame.src=frame.src.split('#')[0]+'#'+a.dataset.labTarget;
+  }
   const id=a.hash.slice(1);
   if(id.startsWith('fig-'))document.getElementById(id)?.closest('details')?.setAttribute('open','');
   if(a.hash===location.hash){e.preventDefault();reveal(id)}
@@ -174,7 +184,7 @@ function updateReading(){
   $('#mobile-toc').classList.toggle('show',!!here);
   if(!here)return;
   const i=Number(here.closest('article').id.slice(2))-1;
-  const section=here.id||$('.topic',here.parentNode).id;
+  const section=here.id||here.closest('article').id;
   chapterMenus.forEach((d,j)=>{d.open=i===j});
   for(const a of $$('aside details a'))a.classList.toggle('active',a.hash==='#'+section);
   const active=$('aside .active'),menu=$('aside');
@@ -185,6 +195,10 @@ function updateReading(){
 }
 window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(updateReading)}},{passive:true});
 updateReading();
+const photo=$('#photo');
+for(const btn of $$('[data-hwphoto]'))btn.onclick=()=>{const template=document.getElementById('raw-'+btn.dataset.hwphoto);const img=template.content.querySelector('img').cloneNode();$('.photo-content',photo).replaceChildren(img);$('.dialog-head b',photo).textContent='作业原稿 '+btn.dataset.hwphoto;photo.showModal();};
+for(const btn of $$('[data-photo]'))btn.onclick=()=>{$('.dialog-head b',photo).textContent='课堂原稿高清图';const img=$('img',btn).cloneNode();img.loading='eager';$('.photo-content',photo).replaceChildren(img);photo.showModal();};
+photo.addEventListener('close',()=>$('.photo-content',photo).replaceChildren());
 let beforePrint;
 window.addEventListener('beforeprint',()=>{beforePrint=$$('.solution:not([open])');beforePrint.forEach(s=>s.open=true)});
 window.addEventListener('afterprint',()=>beforePrint?.forEach(s=>s.open=false));

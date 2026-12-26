@@ -78,7 +78,7 @@ aside details a:last-child{margin-bottom:12px}
 details[open]>summary .i{transform:rotate(180deg)}
 article{margin:0 0 88px}
 .chapter{border-bottom:2px solid var(--jade);padding:12px 0 21px;margin-bottom:15px}
-.chapter small{font-weight:600;color:var(--red);font-size:15px;display:block;margin-bottom:7px;letter-spacing:.1em}
+.chapter small{font-weight:600;color:#647789;font-size:15px;display:block;margin-bottom:7px;letter-spacing:.1em}
 .pages{min-width:0}
 .pages p{font-family:var(--serif);font-size:18px;line-height:2;margin:1.05em 0;overflow-wrap:anywhere}
 .pages h3{font:700 26px/1.6 var(--serif);margin:10px 0}
@@ -90,7 +90,7 @@ article{margin:0 0 88px}
 .topic{padding:24px 0 20px}
 .topic:not(:first-of-type){border-top:1px solid var(--line);margin-top:30px}
 .meta{font-size:13px;line-height:1.7;color:var(--muted);gap:12px;flex-wrap:wrap}
-.meta b{color:var(--red);font-size:15px}
+.meta b{color:#526f83;font-size:15px}
 .jump{gap:17px;margin-left:auto;color:var(--jade)}
 .meta span:not(.jump){max-width:55%}
 .related,.return{font-size:14px;color:var(--jade);line-height:1.8}
@@ -177,3 +177,69 @@ header,aside,dialog,.actions,.wrap,.end,footer,.bar button,.hwtitle button,.slid
 .reading{display:block;width:100%}article{break-before:page;margin:0}.pages p{font-size:11pt;line-height:1.65}
 .problem{border:0;margin:0;padding:0}figure{max-width:500px;margin:auto}
 }
+
+/* Original notes, distinct from optional study aids. */
+.source-page{border-bottom:2px solid var(--line);padding:28px 0 32px;margin:20px 0 32px;scroll-margin-top:6px}
+.source-layout{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:24px;align-items:start}
+.original-photo{padding:8px;background:#fff;margin:10px 0;border-radius:7px}
+.original-photo img{display:block;width:100%;height:auto;}
+.original-photo figcaption{font-size:12px;margin:8px 3px}
+.photo-view{display:block;width:100%;cursor:zoom-in}
+.transcript{min-width:0;overflow-wrap:anywhere}
+.transcript h4:first-child{margin-top:8px}
+.transcript p,.transcript blockquote{font-size:16px;line-height:1.85}
+.transcript .note-list{padding-left:1em}
+.transcript .equation{max-width:100%;overflow:auto}
+.transcript .katex-display{font-size:16px}
+.table-wrap{overflow:auto;max-width:100%}
+.transcript table{border-collapse:collapse}
+.transcript td,.transcript th{border:1px solid var(--line);padding:6px}
+.supplement{background:#f6f8f4;border:1px solid var(--line);padding:22px;margin:0 0 28px;border-radius:9px}
+.method-text summary,.extension summary{color:var(--jade);font-size:15px;font-weight:600;cursor:pointer;padding:12px 0}
+.method-text summary .i{margin-left:8px}
+.extension{margin-bottom:48px}
+.extension iframe{width:100%;height:85vh;border:1px solid var(--line);background:white}
+#photo{width:min(1100px,96vw);max-height:96vh;max-width:96vw}
+.photo-content{overflow:auto;max-height:82vh;padding:0 12px 12px}
+.photo-content img{display:block;width:100%;height:auto}
+.alias{display:block;position:relative;top:-10px}
+.unread{color:#a53920}
+@media(max-width:850px){.source-layout{grid-template-columns:1fr}.original-photo{max-width:100%;margin:10px auto}.source-page{padding:20px 0}.transcript p{font-size:17px}}
+@media print{.source-layout{display:block}.original-photo{max-width:75%;margin:auto}.transcript{break-inside:auto}.photo-view{cursor:default}}
+.page-ref{color:var(--jade);text-decoration:underline;text-underline-offset:3px}
+.lab-link{color:var(--jade);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.hw-photo-link{border:1px solid #a3beb3;border-radius:6px;padding:6px 12px;color:var(--jade);font:500 14px var(--sans);background:white}
+.hw-photo-links{display:flex;flex-wrap:wrap;gap:8px}
+/* Semantics are explicitly transcribed from the original note, not inferred from layout. */
+.math-env{margin:1em 0;padding:.12em .6em .12em .75em;border-left:3px solid #9cb6a9}
+.math-env .env-label{display:block;color:var(--jade);font-weight:600;font-size:14px;margin:.4em 0}
+.math-env>p:first-of-type{margin-top:.45em}
+.math-env>p:last-child{margin-bottom:.6em}
+.env-definition{border-color:#4d7eae}
+.env-theorem,.env-proposition,.env-corollary,.env-lemma,.env-property{border-color:#438167}
+.env-example,.env-exercise,.env-problem{border-color:#b58445}
+.env-proof,.env-solution{border-left:1px solid #b9c6c0;padding-left:.75em}
+.env-proof .env-label,.env-solution .env-label{color:#5b6f64}
+.env-remark,.env-note{border-color:#adb6b7}
+/* Continuous mathematical reading; the photo evidence is folded by default. */
+.source-page{padding:4px 0 8px;margin:4px 0;border-bottom:0}
+.source-page[data-topic]{border-top:1px solid var(--line);padding-top:24px;margin-top:32px}
+.source-page[data-topic]>h3{margin:0 0 18px}
+.source-page .transcript p,.source-page .transcript blockquote{font-size:18px;line-height:2}
+.source-page .transcript .katex-display{font-size:18px}
+.source-tools{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;line-height:1.8;margin:4px 0 12px}
+.source-evidence summary{color:var(--jade);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.source-evidence[open]{flex-basis:100%;order:2}
+.source-evidence .original-photo{max-width:550px;margin:7px 0}
+.source-tag{font:600 12px var(--mono)}
+.source-page .related{font-size:13px;padding:6px 0;border:0;margin:0}
+@media(max-width:850px){.source-page .transcript p{font-size:17px}}
+
+.source-tools .jump,.source-evidence summary,.source-page .related a,.page-ref,.lab-link{color:#526f83}
+.source-page .related b{color:#526676;font-weight:500}
+/* Proof-reading guides: adjacent to actual calculations, never mixed into the argument. */
+.step-guide{display:inline-block;color:#ab392a;font:500 12px/1.55 var(--sans);margin-inline-start:.65em;white-space:normal;vertical-align:baseline}
+.guide-equation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,125px);align-items:center;gap:6px}
+.guide-equation>.math-token{min-width:0;overflow:auto}
+.equation-guides{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+@media(max-width:650px){.guide-equation{grid-template-columns:1fr}.equation-guides{flex-direction:row;flex-wrap:wrap;justify-content:flex-end}}

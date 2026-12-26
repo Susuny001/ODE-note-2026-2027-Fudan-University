@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拓展：三次系统中的任意偶数次代数极限环</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#fff;color:#172534;font:16px/1.65 system-ui,"Microsoft Yahei",sans-serif} main{max-width:1080px;margin:auto;padding:24px} h1{font-size:clamp(24px,4vw,36px);line-height:1.25;margin:0 0 10px} h2{font-size:20px;margin:24px 0 8px} p{margin:7px 0} small{color:#536477} .notice{border-left:4px solid #bd7920;padding:8px 13px;background:#fff7e9;font-size:14px} .eq{background:#f3f6f8;padding:10px 14px;border-radius:7px;font-family:Georgia,"Times New Roman",serif;font-size:19px;overflow-wrap:anywhere} .layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:20px} .panel{border:1px solid #d7dfe8;padding:16px;border-radius:8px} button{font:inherit;border:1px solid #ccd6df;border-radius:5px;padding:5px 10px;background:white;color:inherit;cursor:pointer} button[aria-pressed=true]{background:#215e83;color:white;border-color:#215e83} input[type=range]{width:100%;accent-color:#215e83} .plot svg{display:block;width:100%;height:auto;touch-action:manipulation;border:1px solid #d6dce4;cursor:crosshair} .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px} .legend i{display:inline-block;width:24px;height:3px;vertical-align:middle;margin-right:4px} #readout{font-variant-numeric:tabular-nums} a{color:#215e83} .nowrap{white-space:nowrap} @media(max-width:760px){main{padding:12px}.layout{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<h1>三次系统，极限环的代数次数却能任意高</h1>
+<p class="notice">研究拓展：Liu、Zhuang，arXiv:2612.40505v1，2026-12-24（预印本，未确认同行评审）。以下方程与结论核对自原文第 1–4 节及第 7.1 节。<a href="https://arxiv.org/html/2612.40505v1">查看原文</a></p>
+<p>系统的次数是右端多项式的最高次数；极限环的代数次数是所有在这条闭轨上恒为零的非零多项式的最低次数。这是两种不同的次数。下面改变参数 (N) 时，系统仍是三次的，每个系统都只有一条吸引的极限环，而不是 (2N) 条。</p>
+<div class="eq">E = x² + 2y²，F = 1 − E − Nxy<br>ẋ = xF − yE，ẏ = yF + xE</div>
+<h2>第 7.1 节的三个具体系统</h2>
+<div class="layout">
+<section class="plot">
+<div class="legend"><span><i style="background:#b82d39"></i>唯一极限环</span><span><i style="background:#24749a"></i>从环内出发</span><span><i style="background:#638064"></i>从环外出发</span><span><i style="background:#774b93"></i>所选初值</span></div>
+<svg id="phase" viewBox="0 0 520 520" aria-label="相平面连续相轨，点击设置初值"></svg>
+<small>各线为解析式采样得到的真实相轨，箭头表示正时间方向，均逆时针。点击图中非原点设置初值。原点是排斥平衡点，不是周期轨道。</small>
+</section>
+<section class="panel">
+<div id="buttons"><button data-n="1">N=1（2 次）</button> <button data-n="2">N=2（4 次）</button> <button data-n="3">N=3（6 次）</button></div>
+<p><strong id="label"></strong></p>
+<div class="eq" id="system"></div>
+<div class="eq" id="curve"></div>
+<p id="origin"></p>
+<label>正 x 轴上的初值半径 <strong id="rvalue"></strong><input id="radius" type="range" min=".1" max="1.8" step=".01" value=".65"></label>
+<p><button id="play">播放</button> <button id="reset">重置</button> <label><input id="show" type="checkbox" checked> 显示其他相轨</label></p>
+<label>角增量（圈）：<span id="anglevalue"></span><input id="angle" type="range" min="0" max="2" step=".001" value="0"></label>
+<small>按极角等间隔推进，仅用于显示运动方向；真实角速度  θ̇=E，不是匀速运动。</small>
+<div id="readout"></div>
+</section>
+</div>
+<h2>为什么只有一条，为什么它稳定？</h2>
+<p>令 x=r cosθ，y=r sinθ，r&gt;0，并令 a(θ)=1+sin²θ。由原系统直接计算：</p>
+<div class="eq">ṙ = rF，θ̇ = E = r²a(θ) &gt; 0。<br>令 u=r²，则 du/dθ + [2+2N sinθ cosθ/a(θ)]u = 2/a(θ)。</div>
+<p>记 H=H<sub>N−1</sub>(cosθ,sinθ)，它满足 H′+2H=2a<sup>N−1</sup>。因而 Z=a<sup>N</sup>r²−H 满足：</p>
+<div class="eq">dZ/dθ = −2Z，故 Z(θ)=Z(θ₀)e<sup>−2(θ−θ₀)</sup>。</div>
+<p>在正 x 轴取截面，转一整圈后，半径平方 u 的回归映射为：</p>
+<div class="eq">u ↦ c + e<sup>−4π</sup>(u−c)，c=H<sub>N−1</sub>(1,0)。</div>
+<p>其唯一定点是 u=c，且倍率 e<sup>−4π</sup>≈0.000003487。每条周期轨都必穿过这条截面；若绕多圈才闭合，也必须是回归映射某次迭代的定点，仍只有 u=c。因倍率绝对值小于 1，环内外初值每绕一圈都更接近这个定点，所以该极限环双侧吸引、双曲。</p>
+<p>环的方程为 E<sup>N</sup>−H<sub>N−1</sub>(x,y)=0（排除原点）。它由 Z=0 给出。原文第 3 节用 Eisenstein 判别法证明该多项式在复数域不可约，并用 Bézout 定理说明任何在整条环上消失的非零多项式都无法比它次数更低；因此真正的代数次数是 2N，而非只是某个含环方程的次数。</p>
+<p><small>注：这里的结论针对作者构造的特定系统族；并不是任意三次系统都具有任意偶数次极限环。</small></p>
+</main>
+<script>
+"use strict";
+const TAU=2*Math.PI,R=2.05,S=520/(2*R),cx=260,cy=260;
+const svg=document.getElementById('phase'), by=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+const c=[null,1,5/4,33/20];
+const curves=[null,'E = 1','4E² = 5x² − 2xy + 7y²','20E³ = 33x⁴ − 26x³y + 92x²y² − 34xy³ + 63y⁴'];
+let n=1, t0=0, r0=.65, turns=0, running=false,last=0, pos;
+function h(n,x,y) {
+ if(n===1)return 1;
+ if(n===2)return (5*x*x-2*x*y+7*y*y)/4;
+ return (33*x**4-26*x**3*y+92*x*x*y*y-34*x*y**3+63*y**4)/20;
+}
+function a(t){return 1+Math.sin(t)**2}
+function H(n,t){return h(n,Math.cos(t),Math.sin(t))}
+function rho(n,t0,r0,t){
+ const d=a(t0)**n*r0*r0-H(n,t0);
+ const u=(H(n,t)+d*Math.exp(-2*(t-t0)))/a(t)**n;
+ return u>0?Math.sqrt(u):0;
+}
+function point(n,t0,r0,t){let r=rho(n,t0,r0,t); return [r*Math.cos(t),r*Math.sin(t)]}
+function pp(p){return [cx+p[0]*S,cy-p[1]*S]}
+function el(tag,attrs,parent=svg){let e=document.createElementNS(NS,tag);for(let [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.appendChild(e);return e}
+function txt(x,y,t){let e=el('text',{x,y,'font-size':12,fill:'#506174'});e.textContent=t}
+function line(x1,y1,x2,y2,stroke,w=1){return el('line',{x1,y1,x2,y2,stroke,'stroke-width':w})}
+function path(points,stroke,w,closed=false,opacity=1){
+ let d=points.map((p,i)=>{let q=pp(p);return (i?'L':'M')+q[0].toFixed(3)+' '+q[1].toFixed(3)}).join(' ')+(closed?' Z':'');
+ return el('path',{d,stroke,fill:'none','stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round',opacity})
+}
+function arrow(p,q,color){
+ let [x,y]=pp(p),[xx,yy]=pp(q),dx=xx-x,dy=yy-y,L=Math.hypot(dx,dy);if(L<.1)return;
+ dx/=L;dy/=L;let wing=4;
+ return el('polygon',{points:`${x+6*dx},${y+6*dy} ${x-6*dx-wing*dy},${y-6*dy+wing*dx} ${x-6*dx+wing*dy},${y-6*dy-wing*dx}`,fill:color})
+}
+function orbit(t0,r0,t1=t0+2*TAU){let p=[];for(let i=0;i<=1600;i++)p.push(point(n,t0,r0,t0+(t1-t0)*i/1600));return p}
+function fullOrbit(angle,rad,color,w=1.25){
+ let begin=angle;
+ // Back-trace only to visible boundary or arbitrarily near origin.
+ for(let i=1;i<=900;i++){
+   let t=angle-i*.006,r=rho(n,angle,rad,t);if(r<.007||r>3.1){begin=t+.006;break} begin=t;
+ }
+ let end=angle+2*TAU,pts=[];for(let i=0;i<=1500;i++){
+   let t=begin+(end-begin)*i/1500;pts.push(point(n,angle,rad,t));
+ }
+ path(pts,color,w,false,.88);
+ let d=Math.min(angle+.13,begin+.55);
+ if(d<begin+.015)d=begin+.07;
+ arrow(point(n,angle,rad,d),point(n,angle,rad,d+.04),color);
+}
+function draw(){
+ svg.replaceChildren();
+ for(let k=-2;k<=2;k+=.5){
+   let q=pp([k,k]);line(q[0],0,q[0],520,'#edf0f4');line(0,q[1],520,q[1],'#edf0f4');
+   if(k!==0&&Number.isInteger(k)){txt(q[0]+3,cy+15,k);txt(cx+5,q[1]+4,k)}
+ }
+ line(0,cy,520,cy,'#adb9c4');line(cx,0,cx,520,'#adb9c4');txt(503,cy-7,'x');txt(cx+8,13,'y');
+ if(by('show').checked)for(let i=0;i<6;i++){
+    let ang=TAU*i/6,rr=Math.sqrt(H(n,ang)/a(ang)**n);
+    fullOrbit(ang,rr*.19,'#24749a');fullOrbit(ang,rr*1.55,'#638064');
+ }
+ fullOrbit(t0,r0,'#774b93',2);
+ let pts=Array.from({length:1001},(_,i)=>point(n,0,Math.sqrt(c[n]),TAU*i/1000));
+ path(pts,'#b82d39',2.8,true);
+ for(let t of [.45,2.05,3.65,5.25])arrow(point(n,0,Math.sqrt(c[n]),t),point(n,0,Math.sqrt(c[n]),t+.035),'#b82d39');
+ el('circle',{cx,cy,r:4,fill:'#182534'});txt(cx+7,cy-8,'O');
+ let p=pp(point(n,t0,r0,t0));el('circle',{cx:p[0],cy:p[1],r:4,fill:'#fff',stroke:'#774b93','stroke-width':2});
+ pos=el('circle',{cx:p[0],cy:p[1],r:5.5,fill:'#774b93',stroke:'#fff','stroke-width':1.3});
+ update();
+}
+function update(){
+ const ang=t0+TAU*turns,r=rho(n,t0,r0,ang),p=pp(point(n,t0,r0,ang));if(pos){pos.setAttribute('cx',p[0]);pos.setAttribute('cy',p[1])}
+ const d0=a(t0)**n*r0*r0-H(n,t0),d=d0*Math.exp(-2*TAU*turns);
+ by('angle').value=turns;by('anglevalue').textContent=turns.toFixed(3);
+ by('readout').innerHTML='<p>初值：('+ (r0*Math.cos(t0)).toFixed(4)+', '+(r0*Math.sin(t0)).toFixed(4)+')</p><p>当前 r = '+r.toFixed(6)+'<br>当前 Z = '+d.toExponential(4)+'<br>一圈后 Z = '+(d0*Math.exp(-4*Math.PI)).toExponential(4)+'</p>';
+}
+function select(v){n=v;document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.n)===n));by('label').textContent='系统次数 = 3；极限环代数次数 = '+2*n;
+ by('system').innerHTML='E = x²+2y²<br>F = 1−E−'+n+'xy<br>ẋ = xF−yE<br>ẏ = yF+xE';by('curve').textContent=curves[n];
+ by('origin').textContent='极限环正 x 轴截距：'+Math.sqrt(c[n]).toFixed(5)+'。'+(n===1?'原点不在代数曲线上。':'原点也是该代数曲线的孤立实点，但不属于闭轨。');
+ setAxis();
+}
+function stop(){running=false;by('play').textContent='播放'}
+function setAxis(){stop();r0=Number(by('radius').value);t0=0;by('rvalue').textContent=r0.toFixed(2);turns=0;draw()}
+document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>select(Number(b.dataset.n))));
+by('radius').addEventListener('input',setAxis);by('show').addEventListener('change',draw);
+by('angle').addEventListener('input',()=>{stop();turns=Number(by('angle').value);update()});
+by('reset').addEventListener('click',()=>{by('radius').value=.65;setAxis()});
+svg.addEventListener('click',ev=>{let rect=svg.getBoundingClientRect(),x=((ev.clientX-rect.left)*520/rect.width-cx)/S,y=(cy-(ev.clientY-rect.top)*520/rect.height)/S;
+ if(Math.hypot(x,y)<.015)return;stop();r0=Math.hypot(x,y);t0=Math.atan2(y,x);turns=0;by('rvalue').textContent='（图中初值）';draw()});
+function frame(t){if(!running)return;turns=Math.min(2,turns+(t-last)/4500);last=t;update();if(turns>=2){stop();return}requestAnimationFrame(frame)}
+by('play').addEventListener('click',()=>{if(running){stop();return}if(turns>=2)turns=0;running=true;by('play').textContent='暂停';last=performance.now();requestAnimationFrame(frame)});
+select(1);
+</script></body></html>

@@ -1,0 +1,415 @@
+{
+  "N34": [
+    {
+      "start": 2,
+      "end": 3,
+      "env": "proposition"
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "env": "remark"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "env": "example"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "env": "proposition"
+    },
+    {
+      "start": 8,
+      "end": 9,
+      "env": "definition"
+    },
+    {
+      "start": 10,
+      "end": 11,
+      "env": "proposition"
+    },
+    {
+      "start": 13,
+      "end": 13,
+      "env": "theorem"
+    },
+    {
+      "start": 14,
+      "end": 14,
+      "env": "theorem"
+    },
+    {
+      "start": 15,
+      "end": 18,
+      "env": "theorem"
+    }
+  ],
+  "N35": [
+    {
+      "start": 2,
+      "end": 2,
+      "env": "example"
+    },
+    {
+      "start": 3,
+      "end": 3,
+      "env": "remark"
+    },
+    {
+      "start": 4,
+      "end": 5,
+      "env": "example"
+    },
+    {
+      "start": 6,
+      "end": 10,
+      "env": "proof"
+    },
+    {
+      "start": 11,
+      "end": 12,
+      "env": "example"
+    },
+    {
+      "start": 13,
+      "end": 16,
+      "env": "proof"
+    },
+    {
+      "start": 17,
+      "end": 17,
+      "env": "remark"
+    },
+    {
+      "start": 18,
+      "end": 18,
+      "env": "proof"
+    },
+    {
+      "start": 19,
+      "end": 20,
+      "env": "example"
+    },
+    {
+      "start": 21,
+      "end": 23,
+      "env": "proof"
+    }
+  ],
+  "N36": [
+    {
+      "start": 1,
+      "end": 1,
+      "env": "example"
+    },
+    {
+      "start": 2,
+      "end": 3,
+      "env": "proof"
+    },
+    {
+      "start": 5,
+      "end": 6,
+      "env": "definition"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "env": "theorem"
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "env": "proof"
+    },
+    {
+      "start": 13,
+      "end": 13,
+      "env": "proof"
+    },
+    {
+      "start": 14,
+      "end": 14,
+      "env": "definition"
+    }
+  ],
+  "N37": [
+    {
+      "start": 2,
+      "end": 3,
+      "env": "example"
+    },
+    {
+      "start": 4,
+      "end": 6,
+      "env": "proof"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "env": "theorem"
+    },
+    {
+      "start": 8,
+      "end": 9,
+      "env": "proof"
+    },
+    {
+      "start": 10,
+      "end": 10,
+      "env": "example"
+    },
+    {
+      "start": 11,
+      "end": 11,
+      "env": "proof"
+    }
+  ],
+  "N38": [
+    {
+      "start": 2,
+      "end": 4,
+      "env": "definition"
+    },
+    {
+      "start": 5,
+      "end": 5,
+      "env": "remark"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "env": "remark"
+    },
+    {
+      "start": 7,
+      "end": 8,
+      "env": "definition"
+    },
+    {
+      "start": 9,
+      "end": 15,
+      "env": "proof"
+    },
+    {
+      "start": 16,
+      "end": 16,
+      "env": "remark"
+    }
+  ],
+  "N39": [
+    {
+      "start": 2,
+      "end": 5,
+      "env": "theorem"
+    },
+    {
+      "start": 6,
+      "end": 6,
+      "env": "example"
+    },
+    {
+      "start": 7,
+      "end": 8,
+      "env": "proof"
+    },
+    {
+      "start": 9,
+      "end": 9,
+      "env": "proof"
+    },
+    {
+      "start": 10,
+      "end": 11,
+      "env": "example"
+    },
+    {
+      "start": 12,
+      "end": 13,
+      "env": "proof"
+    },
+    {
+      "start": 14,
+      "end": 14,
+      "env": "proof"
+    }
+  ],
+  "N40": [
+    {
+      "start": 1,
+      "end": 1,
+      "env": "example"
+    },
+    {
+      "start": 2,
+      "end": 4,
+      "env": "example"
+    },
+    {
+      "start": 5,
+      "end": 8,
+      "env": "proof"
+    },
+    {
+      "start": 9,
+      "end": 10,
+      "env": "definition"
+    },
+    {
+      "start": 11,
+      "end": 11,
+      "env": "remark"
+    }
+  ],
+  "N41": [
+    {
+      "start": 2,
+      "end": 3,
+      "env": "definition"
+    },
+    {
+      "start": 7,
+      "end": 8,
+      "env": "example"
+    },
+    {
+      "start": 9,
+      "end": 9,
+      "env": "proof"
+    },
+    {
+      "start": 10,
+      "end": 11,
+      "env": "example"
+    },
+    {
+      "start": 12,
+      "end": 12,
+      "env": "proof"
+    },
+    {
+      "start": 13,
+      "end": 13,
+      "env": "remark"
+    }
+  ],
+  "N42": [
+    {
+      "start": 1,
+      "end": 5,
+      "env": "example"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "env": "proposition"
+    },
+    {
+      "start": 8,
+      "end": 8,
+      "env": "proof"
+    }
+  ],
+  "N43": [
+    {
+      "start": 1,
+      "end": 1,
+      "env": "example"
+    },
+    {
+      "start": 2,
+      "end": 10,
+      "env": "proof"
+    },
+    {
+      "start": 11,
+      "end": 11,
+      "env": "remark"
+    }
+  ],
+  "N44": [
+    {
+      "start": 1,
+      "end": 4,
+      "env": "theorem"
+    },
+    {
+      "start": 5,
+      "end": 6,
+      "env": "proof"
+    },
+    {
+      "start": 7,
+      "end": 9,
+      "env": "corollary"
+    },
+    {
+      "start": 10,
+      "end": 10,
+      "env": "remark"
+    },
+    {
+      "start": 11,
+      "end": 11,
+      "env": "example"
+    },
+    {
+      "start": 12,
+      "end": 12,
+      "env": "proof"
+    }
+  ],
+  "N45": [
+    {
+      "start": 1,
+      "end": 2,
+      "env": "example"
+    },
+    {
+      "start": 3,
+      "end": 6,
+      "env": "proof"
+    }
+  ],
+  "N46": [
+    {
+      "start": 1,
+      "end": 1,
+      "env": "example"
+    },
+    {
+      "start": 2,
+      "end": 2,
+      "env": "remark"
+    },
+    {
+      "start": 3,
+      "end": 6,
+      "env": "proof"
+    },
+    {
+      "start": 7,
+      "end": 7,
+      "env": "proof"
+    }
+  ],
+  "N47": [
+    {
+      "start": 1,
+      "end": 2,
+      "env": "example"
+    },
+    {
+      "start": 3,
+      "end": 8,
+      "env": "proof"
+    },
+    {
+      "start": 9,
+      "end": 9,
+      "env": "proof"
+    }
+  ]
+}

@@ -10,15 +10,26 @@ import subprocess
 CACHE = Path('.cache')
 FIG = CACHE / 'figures'
 CHAPTERS = [
-    ('初值问题与解的性质', 'picard gronwall flow'),
-    ('线性微分方程', 'fundamental jordan exponential scalar floquet'),
-    ('相平面与奇点', 'polar portrait linearize pendulum'),
-    ('稳定性与能量方法', 'stability energy lyapunov'),
-    ('闭轨、极限环与分叉', 'cycle dulac hopf'),
-    ('种群与神经网络', 'predator sir neural sync'),
-    ('差分方程与迭代', 'recurrence logistic'),
-    ('复变函数与留数', 'laurent residue'),
+    ('初值问题与线性微分方程', 'picard gronwall fundamental scalar floquet'),
+    ('自治系统与相平面', 'flow polar portrait pendulum'),
+    ('闭轨线、极限环与零解稳定性', 'predator sir cycle dulac hopf stability energy lyapunov'),
+    ('神经网络、一次近似与同步', 'neural linearize sync'),
+    ('补记：Jordan 标准型与矩阵指数', 'jordan exponential'),
+    ('期末补充：差分方程与迭代', 'recurrence logistic'),
+    ('期末补充：复变函数与留数', 'laurent residue'),
 ]
+PAGE_RANGES=[(4,17),(18,25),(26,37),(38,40),(41,47),(0,-1),(0,-1)]
+# Each entry links a concrete application or illustration to the actual notes,
+# not to pages sharing a word or simply belonging to the same chapter.
+NOTE_METHODS = {
+ 'picard':[5,6,7,16,17], 'gronwall':[7,8,17], 'fundamental':[9,10,11,12,13],
+ 'scalar':[14,15], 'floquet':[], 'flow':[18,19,20], 'polar':[21,27],
+ 'portrait':[21,22,23,24], 'pendulum':[25,37], 'predator':[26], 'sir':[],
+ 'cycle':[27,28,30], 'dulac':[28,29], 'hopf':[27,30,35],
+ 'stability':[29,31,32,33,36,44], 'energy':[25,26,37], 'lyapunov':[33,34,35,36,37,39],
+ 'neural':[38], 'linearize':[24,25,39], 'sync':[39,40],
+ 'jordan':[41,42,45,46,47], 'exponential':[13,43,44], 'recurrence':[],
+ 'logistic':[], 'laurent':[], 'residue':[]}
 EXTRA_FIGURES = 'h04 h05 h06 h07 h08 h20 e20-5 e20-6 e22-3 e22-4 e22-5'.split()
 GRAPH_JS = '\n'.join(Path('tools', f'{f}.js').read_text()
                      for f in ('linear','extra','phase','diagram'))
@@ -45,17 +56,15 @@ def assemble():
     chapters, parents = [], {}
     for i,(title,ids) in enumerate(CHAPTERS,1):
         chapter = dict(title=title,id=f'ch{i}',topics=[],homework=[])
+        chapter['pages'] = [f'N{n:02}' for n in range(PAGE_RANGES[i-1][0],PAGE_RANGES[i-1][1]+1)]
         chapters.append(chapter)
         for key in ids.split():
             assert key not in parents
             parents[key] = chapter
             block = data[key]
             chapter['topics'].append(block)
-            # Relations are chosen by hand. Insert the return link exactly once.
-            for other in block['related']:
-                back = data[other]['related']
-                if key not in back:
-                    back.append(key)
+            block['notes']=[f'N{n:02}' for n in NOTE_METHODS[key]]
+            block['related']=[]  # no chapter-wide 'possibly related' recommendations
     for key, block in data.items():
         if key in parents:
             continue

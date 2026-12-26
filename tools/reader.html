@@ -18,7 +18,7 @@
       <b>微分方程笔记</b>
     </a>
     <nav aria-label="全书导航">
-      <a href="#index">章节目录</a>
+      <a href="#index">课程目录</a>
       <button data-mode="图解">图解集</button>
       <button data-mode="期末">期末索引</button>
       <button data-mode="作业">作业索引</button>
@@ -35,7 +35,7 @@
         <div class="eyebrow"><i></i>复旦大学<span></span>INFO130357.01</div>
         <h1>智能科学的数学基础</h1>
         <p class="subtitle">常微分方程与动力系统</p>
-        <p class="lead">从一条解曲线出发，观察平衡点、周期轨道与分叉。<br>结合课堂推导、章末作业和历年期末题，逐章复习。</p>
+        <p class="lead">按课堂的数学主题连续阅读，保留原有定理、证明和例题。<br>配有相关方法图解、期末例题与章末作业。</p>
         <div class="actions"><a href="#ch1" class="primary">开始阅读 @icon(arrow)</a><button data-mode="期末" class="secondary">@icon(source) 历年真题</button></div>
       </div>
       <div class="herofig" data-diagram="cover">
@@ -48,34 +48,36 @@
       </div>
     </section>
     <section id="index">
-      <div class="index-head"><h2>章节目录</h2><span>8 章　/　26 节</span>
+      <div class="index-head"><h2>课程目录</h2><span>@@count@@</span>
         <a href="https://ode-fudan.traesite.cn/#index" target="_blank" rel="noopener">网站索引 @icon(go)</a>
       </div>
       <div class="toc">@@toc@@</div>
     </section>
     <div class="notes"><span>2026 — 2027　·　课程复习笔记</span>
     <details><summary>资料与编号说明 @icon(down)</summary>
-      <p>课堂手稿 N、作业本 H 均按各自目录内文件名升序编号，从 01 起计。N01 为非课程通知，N02、N03 与 N34、N35 重复，合并整理。N15 的课堂作业和 H12 合并。题干缺失处由作业过程还原，保留可确认的课本页号和题号，解答为重新推导。</p>
-      <p>2020 年 10 题、2022 年 A 卷 6 题按方法编排，后者的第 1、6 题拆分，共 19 个例题。差分方程、复变函数及部分模型的预备知识依据试题补充。图中实线为解析曲线或有限时间数值近似，箭头表示时间方向。虚线用于辅助比较。带选点提示的相图支持点击添加金色轨线。</p>
+      <p>课堂笔记依据 N04–N47 的原始手稿顺序整理；N01 不属于课程笔记，不收入；N02、N03 分别与 N34、N35 重复，旧链接自动定位到重复页对应位置。原稿照片通过“核对手稿”展开，疑义以照片和标注为准。补充讲义与原稿分开标示。</p><p>期末例题紧跟所用方法，作业放在章末，题干与解答分开，解答可展开。实线表示解析轨线或有限时间数值近似，箭头表示时间方向。虚线只作辅助比较。带选点提示的相图支持点击添加经过初值的金色轨线。</p>
     </details></div>
   </div>
   <div class="reading">
     <aside><a href="#index">@icon(back) 返回目录</a>@@side@@
     <a href="https://ode-fudan.traesite.cn/#index" target="_blank" rel="noopener">网站索引 @icon(go)</a></aside>
-    <div class="pages">@@pages@@</div>
+    <div class="pages">@@pages@@@@extension@@</div>
   </div>
 </main>
 <footer><a href="#top">微分方程笔记　↑</a><span>复旦大学　·　INFO130357.01</span></footer>
 <dialog id="search">
   <div class="dialog-head"><b>全书索引</b><button data-close aria-label="关闭">@icon(close)</button></div>
-  <div class="filters"><button>全部</button><button>目录</button><button>图解</button><button>期末</button><button>作业</button></div>
+  <div class="filters"><button>全部</button><button>目录</button><button>原稿</button><button>图解</button><button>期末</button><button>作业</button></div>
   <label class="query">@icon(search)<input placeholder="搜索题目、年份、公式或知识点" type="search" aria-label="关键词"></label>
   <div class="results"></div>
 </dialog>
 <dialog id="large"><div class="dialog-head"><b>交互图解</b><button data-close aria-label="关闭">@icon(close)</button></div></dialog>
+<dialog id="photo"><div class="dialog-head"><b>原稿高清图</b><button data-close aria-label="关闭">@icon(close)</button></div><div class="photo-content"></div></dialog>
 <button id="mobile-toc" aria-label="打开本章目录" data-mode="目录">@icon(dir) 目录</button>
-<noscript>请启用 JavaScript 以绘制交互图形和使用搜索。正文、题目与解答可直接阅读。</noscript>
+<noscript>请启用 JavaScript 以在本地排版数学公式、绘制图形和使用搜索。所有资源已内嵌，无需联网。</noscript>
+<script>@@katex_js@@</script>
 <script>
+const formulas=@@formulas@@;
 const records=@@records@@;
 @@graphs@@
 @@js@@

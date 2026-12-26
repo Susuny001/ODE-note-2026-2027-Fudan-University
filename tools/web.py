@@ -5,11 +5,12 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from source_reader import load_notes, source_image, source_ids, source_prose, QUESTION_TITLES, semantic_prose, method_prose
 
 SITE = 'https://ode-fudan.traesite.cn/'
 TOOLS = Path('tools')
 KATEX = Path('node_modules/katex')
-MATH = re.compile(r'(\$\$[^$]+\$\$|\$[^$\n]+\$)')
+MATH = re.compile(r'(\$\$[\s\S]+?\$\$|\$[^$\n]+\$)')
 ICONS = {
     'arrow':'M4 12h16m-6-6 6 6-6 6',
     'go':'M7 17 17 7M6 7h11v11',
@@ -38,21 +39,21 @@ def offline_css():
     return css + '\n' + (TOOLS/'reader.css').read_text()
 
 
-def typeset(data):
-    formulas = list(dict.fromkeys(m for item in data.values() for m in MATH.findall(item['body'])))
+def typeset(data,optional=None):
+    # Validate every formula at build time; ship one TeX string per distinct
+    # formula instead of duplicating KaTeX's verbose HTML/MathML in the file.
+    formulas=list(dict.fromkeys(m for item in [*data.values(),*(optional or {}).values()] for m in MATH.findall(item['body'])))
     js = r"""
 const katex=require("katex"),fs=require("fs");
-const results=JSON.parse(fs.readFileSync(0,"utf8")).map(raw=>{
-  const displayMode=raw.startsWith("$$");
-  const n=displayMode?2:1;
-  try{return katex.renderToString(raw.slice(n,-n),{displayMode,throwOnError:true,strict:'error'});}
+for(const raw of JSON.parse(fs.readFileSync(0,"utf8"))){
+  const displayMode=raw.startsWith("$$"),n=displayMode?2:1;
+  try{katex.renderToString(raw.slice(n,-n),{displayMode,throwOnError:true,strict:"error"});}
   catch(err){console.error(raw);throw err;}
-});
-process.stdout.write(JSON.stringify(results));
+}
 """
-    response = subprocess.check_output(['node','-e',js],input=json.dumps(formulas),text=True)
-    print(f'{len(formulas)} distinct math expressions')
-    return dict(zip(formulas,json.loads(response),strict=True))
+    subprocess.run(['node','-e',js],input=json.dumps(formulas),text=True,check=True)
+    print(f'{len(formulas)} validated distinct math expressions')
+    return {v:f'<span class="math-token" data-math="{i}"></span>' for i,v in enumerate(formulas)}, formulas
 
 
 def prose(body,math):
@@ -96,75 +97,127 @@ def graph(block):
 
 
 def render(chapters,data,graph_js):
-    math=typeset(data)
+    notes=load_notes()
+    from course_outline import TOPIC_STARTS
+    from semantics import source_segments
+    clean_notes={n:{**t,'body':'\n'.join(chunk for _,chunk in source_segments(n,t['body']))} for n,t in notes.items()}
+    math,formulas=typeset(data,clean_notes)
     toc,side,pages,records=[],[],[],[]
-    topic_nos = {t['id']:f'{i}.{j}' for i,c in enumerate(chapters,1) for j,t in enumerate(c['topics'],1)}
-    def record(b,kind,number):
-        # Keep the original text for full-text search, including the TeX source.
-        records.append([b['id'],kind,number,b['title'],b['source'],b['body'],bool(b['figure'])])
+    topic_nos={t['id']:f'{i}.{j}' for i,c in enumerate(chapters,1) for j,t in enumerate(c['topics'],1)}
+    topic_notes={k:[n for n in data[k].get('notes',source_ids(data[k]['source'])) if n in notes] for k in topic_nos}
+    backlinks={n:[k for k,p in clean_notes.items() if k!=n and n in source_ids(p['body'])] for n in clean_notes}
+    placements={}
+    for ch in chapters:
+        for t in ch['topics']:
+            candidates=[n for n in topic_notes[t['id']] if n in ch.get('pages',[])]
+            placements[t['id']]=candidates[-1] if candidates else None
+    exercises={k:b for k,b in data.items() if k not in topic_nos}
+    hwfiles=sorted(Path('数学复习/作业').glob('*.jpg'))
+    assert len(hwfiles)==15,len(hwfiles)
+    ext=Path('research/ap-extension.html');extension=''
+    if ext.exists():
+        src='data:text/html;base64,'+base64.b64encode(ext.read_bytes()).decode()
+        extension=f'<section id="research-cubic" class="extension"><h3>研究拓展 · 三次系统的代数极限环</h3><p>预印本补充资料，不是课堂原稿。{link("cycle","返回极限环方法")}</p><p><a href="https://arxiv.org/html/2612.40505v1" target="_blank" rel="noopener">查看论文原文</a></p><details><summary>打开拓展阅读与连续相轨图</summary><iframe title="专题拓展阅读" loading="lazy" sandbox="allow-scripts" src="{src}"></iframe></details></section>'
 
+    lab=Path('research/stability-lab.html')
+    lab_src='data:text/html;base64,'+base64.b64encode(lab.read_bytes()).decode() if lab.exists() else ''
+    lab_titles={'N35':'梯度与速度的点积','N36':'变号函数与 ε–δ','N37':'有阻尼单摆','N39':'双零特征值线性与非线性相轨'}
+    def source_links_lab(titles):
+        return '　'.join(link(n,n,'page-ref') for n in titles)
+    def record(b,kind,number):
+        records.append([b['id'],kind,number,QUESTION_TITLES.get(b['id'],b['title']),b['source'],b['body'],bool(b['figure'])])
     def exercise(b,kind):
-        key=b['id']
-        hw=kind=='作业'
-        tag='作业 '+key[1:] if hw else b['source']
+        key=b['id'];hw=kind=='作业';tag='作业 '+key[1:] if hw else b['source']
         record(b,kind,tag)
         statement,solution=b['body'].split('### 解答')
-        back=''.join(link(k,icon('back')+' '+('回到 ' if not i else '另见 ')+topic_nos[k]+' '+esc(data[k]['title']))
-                     for i,k in enumerate(b['related']))
-        return f'''<section class="problem {'hw' if hw else 'exam'}" id="{key}">
-          <div class="meta"><b>{'期末例题 · ' if not hw else ''}{tag}</b>
-          {esc(b['source']) if hw else ''}{jump(key)}</div>
-          <h3>{esc(b['title'])}</h3>{prose(statement,math)}
-          <details class="solution"{'' if hw else ' open'}><summary>查看解答{icon("down")}</summary>
-          <div>{prose(solution,math)}{graph(b)}</div></details>
-          <div class="return">{back}</div></section>'''
+        back=''.join(link(k,'方法 · '+esc(data[k]['title'])) for k in b['related'] if k in topic_nos)
+        hwrefs=[]
+        for m in re.finditer(r'H(\d\d)(?:\s*[-–—]\s*H?(\d\d))?', b['source']):
+            hwrefs.extend(f'H{i:02}' for i in range(int(m[1]),int(m[2] or m[1])+1))
+        originals=' '.join(f'<button class="hw-photo-link" data-hwphoto="{h}">核对作业原稿 {h}</button>' for h in dict.fromkeys(hwrefs))
 
+        return f"""<section class="problem {'hw' if hw else 'exam'}" id="{key}">
+          <div class="meta"><b>{esc(tag)}</b>{esc(b['source']) if hw else ''}{jump(key)}</div>
+          <h3>{esc(QUESTION_TITLES.get(key,b['title']))}</h3>{prose(statement,math)}
+          <div class="return"><b>所用方法</b>{back}</div>
+          <details class="solution"><summary>查看解答{icon('down')}</summary>
+          <div>{prose(solution,math)}{graph(b)}{('<p class="hw-photo-links">'+originals+'</p>') if originals else ''}</div></details></section>"""
+    def method(t):
+        tid=t['id']; number=topic_nos[tid]
+        record(t,'图解讲义',number)
+        questions=''.join(link(k,(('作业 '+k[1:]) if k.startswith('h') else esc(b['source']))+' · '+esc(QUESTION_TITLES.get(k,b['title']))) for k,b in exercises.items() if tid in b['related'])
+        refs=''.join(link(k,k) for k in topic_notes[tid])
+        return f"""<section id="{tid}" class="topic supplement">
+          <div class="meta"><b>补充讲解 · {number}</b>{jump(tid)}</div>
+          <h3>{esc(t["title"])}</h3>
+          {('<div class="related"><b>对应原稿</b><div>'+refs+'</div></div>') if refs else ''}
+          {graph(t)}{('<p>'+link('research-cubic','研究拓展 · 三次系统中的任意偶数次代数极限环')+'</p>') if tid=='cycle' and extension else ''}<details class="method-text"><summary>展开补充讲义{icon('down')}</summary>{method_prose(t.get('tex_body',t['body']),math,MATH)}</details>
+          {('<div class="related"><b>实际应用题</b><div>'+questions+'</div></div>') if questions else ''}
+          </section>"""+(extension if tid=='cycle' else '')
     for i,ch in enumerate(chapters,1):
-        key=ch['id']
-        title=esc(ch['title'])
-        hw=ch['homework']
-        topics=ch['topics']
-        exams=sum(len(t['examples']) for t in topics)
-        counts='　·　'.join(s for s in [f'{len(topics)} 节',f'{exams} 例期末题' if exams else '',f'{len(hw)} 道作业' if hw else ''] if s)
-        toc.append(link(key,f'<span class="num">{i:02}</span><span><b>{title}</b><small>{counts}</small></span><span class="mini" data-ch="{i}"></span>'+icon("arrow"),'row'))
-        menu=''.join(link(t['id'],topic_nos[t['id']]+'　'+esc(t['title'])) for t in topics)
-        if hw:
-            menu+=link(key+'-hw','章末作业 · '+str(len(hw)))
+        key=ch['id'];title=esc(ch['title']);hw=ch['homework'];topics=ch['topics'];cp=ch.get('pages',[])
+        exams=[b for t in topics for b in t['examples']]
+        counts='　·　'.join(s for s in [f'{sum(n in TOPIC_STARTS for n in cp)} 节课堂笔记' if cp else '期末补充',f'{len(exams)} 道期末题' if exams else '',f'{len(hw)} 道作业' if hw else ''] if s)
+        toc.append(link(key,f'<span class="num">{i:02}</span><span><b>{title}</b><small>{counts}</small></span>'+icon("arrow"),'row'))
+        menu=''.join(link(n,esc(TOPIC_STARTS[n])) for n in cp if n in TOPIC_STARTS)
+        menu+=''.join(link(t['id'],'图解　'+esc(t['title'])) for t in topics)
+        if hw: menu+=link(key+'-hw','章末作业 · '+str(len(hw)))
+        if exams: menu+=''.join(link(b['id'],esc(b['source'])) for b in exams)
         side.append(f'<details><summary><strong>{i:02}</strong>{title}{icon("down")}</summary>{menu}</details>')
         pages.append(f'<article id="{key}"><div class="chapter"><small>第 {i} 章</small><h2>{title}</h2></div>')
+        current_topic=ch['title']
+        for n in cp:
+            if n in TOPIC_STARTS: current_topic=TOPIC_STARTS[n]
+            note=notes[n];note['title']=current_topic;record({**clean_notes[n],'title':current_topic},'课堂笔记',n)
+            src,size=source_image(note['file'])
+            alias='<span id="N02" class="alias"></span>' if n=='N34' else '<span id="N03" class="alias"></span>' if n=='N35' else ''
+            related=''.join(link(k,esc(data[k]['title'])) for k in topic_notes if n in topic_notes[k])
+            lab_link=f'<p><a class="lab-link" href="#stability-lab" data-lab-target="{n}">交互图解 · {lab_titles[n]}</a></p>' if n in lab_titles and lab_src else ''
+            reverse=''.join(link(k,k) for k in backlinks[n])
+            transcription=semantic_prose(n,note['body'],math,MATH) if note['body'] else '<p class="unread">本页暂未完成转录，请直接查看原稿照片。</p>'
+            header=('<h3>'+esc(TOPIC_STARTS[n])+'</h3>') if n in TOPIC_STARTS else ''
+            pages.append(f"""{alias}<section class="source-page" id="{n}"{(' data-topic' if n in TOPIC_STARTS else '')}>
+              {header}
+              <div class="transcript">{transcription}</div>
+              <div class="source-tools"><span class="source-tag">{n}</span>
+                <details class="source-evidence"><summary>核对手稿 {n}</summary>
+                  <figure class="original-photo"><button class="photo-view" data-photo aria-label="放大 {n} 手稿"><img loading="lazy" src="{src}" width="{size[0]}" height="{size[1]}" alt="{n} 课堂手写原稿"></button>
+                  <figcaption>点击放大，或在放大图上右键保存。</figcaption></figure></details>
+                {jump(n)}</div>
+              {('<div class="related"><b>对应图解 / 方法</b><div>'+related+'</div></div>') if related else ''}
+              {('<div class="related"><b>明确引用本页的原稿</b><div>'+reverse+'</div></div>') if reverse else ''}
+              {lab_link}
+              </section>""")
+            if n=='N39' and lab_src:
+                pages.append(f'<section id="stability-lab" class="extension"><h3>原稿 N35–N39 · 稳定性图解</h3><p>依据原稿的系统与例题，分别查看真实相轨、向量点积与能量。返回原稿： {source_links_lab(lab_titles)}</p><details><summary>展开稳定性交互实验</summary><iframe data-lab title="稳定性交互实验" loading="lazy" sandbox="allow-scripts" src="{lab_src}#N39"></iframe></details></section>')
+            for t in topics:
+                if placements[t['id']]==n:
+                    pages.append(method(t))
+                    pages.extend(exercise(b,'期末') for b in t['examples'])
         for t in topics:
-            tid=t['id']
-            number=topic_nos[tid]
-            record(t,'讲义',number)
-            related=''.join(link(k,topic_nos[k]+' '+esc(data[k]['title'])) for k in t['related'])
-            practice=[b for b in hw if tid==b['related'][0]]
-            questions=''.join(link(b['id'],'作业 '+b['id'][1:]+' · '+esc(b['title'])) for b in practice)
-            exams=''.join(link(b['id'],esc(b['source'])+' · '+esc(b['title'])) for b in t['examples'])
-            source=esc(t['source'])
-            pages.append(f'''<section id="{tid}" class="topic">
-              <div class="meta"><b>§ {number}</b><span>{source}</span>{jump(tid)}</div>
-              <h3>{esc(t["title"])}</h3>{prose(t["body"],math)}
-              {graph(t)}<div class="related"><b>关联阅读</b><div>{related}</div></div>''')
-            if questions or exams:
-                pages.append(f'<div class="related"><b>对应题目</b><div>{exams}{questions}</div></div>')
-            if t['applications']:
-                apps=''.join(link(k,('作业 '+k[1:] if k.startswith('h') else esc(data[k]['source']))+' · '+esc(data[k]['title'])) for k in t['applications'])
-                pages.append(f'<div class="related"><b>跨节应用</b><div>{apps}</div></div>')
-            pages.append('</section>')
-            pages.extend(exercise(b,'期末') for b in t['examples'])
+            if placements[t['id']] is None:
+                pages.append(method(t))
+                pages.extend(exercise(b,'期末') for b in t['examples'])
         if hw:
             pages.append(f'<div id="{key}-hw" class="hwtitle"><h3>第 {i} 章 · 章末作业</h3><button data-solutions>展开本章解答</button></div>')
             pages.extend(exercise(b,'作业') for b in hw)
-        pages.append(f'<div class="end">{link("index","↑ 章节目录")}')
+
+        pages.append(f'<div class="end">{link("index","↑ 课程目录")}')
         if i<len(chapters):
-            pages.append(link(f'ch{i+1}','下一章　'+esc(chapters[i]['title'])+' '+icon('arrow')))
+            pages.append(link(chapters[i]['id'],'下一章　'+esc(chapters[i]['title'])+' '+icon('arrow')))
         pages.append('</div></article>')
+    # Each H photo occurs once in the document. All problem-specific controls refer
+    # to these inert templates, so opening an image doesn't navigate away.
+    for i,f in enumerate(hwfiles,1):
+        h=f'H{i:02}';src,size=source_image(f)
+        pages.append(f'<template id="raw-{h}"><img src="{src}" width="{size[0]}" height="{size[1]}" alt="{h} 作业原手迹"></template>')
     meta=json.dumps(records,ensure_ascii=False).replace('</','<\\/')
     license_txt=(KATEX/'LICENSE').read_text()
     template=(TOOLS/'reader.html').read_text()
     template=re.sub(r'@icon\((\w+)\)',lambda m:icon(m[1]),template)
     context={'license':license_txt,'css':offline_css(),'toc':'\n'.join(toc),'side':'\n'.join(side),
-             'pages':'\n'.join(pages),'records':meta,'graphs':graph_js,'js':(TOOLS/'reader.js').read_text()}
+             'pages':'\n'.join(pages),'records':meta,'graphs':graph_js,'js':(TOOLS/'reader.js').read_text(),
+             'count':f'{len(chapters)} 章 / {len(TOPIC_STARTS)} 节课堂笔记','extension':'','formulas':json.dumps(formulas,ensure_ascii=False).replace('</','<\\/'),
+             'katex_js':(KATEX/'dist/katex.min.js').read_text().replace('</script','<\\/script')}
     result=re.sub(r'@@(\w+)@@',lambda m:context[m[1]],template)
-    Path('index.html').write_text(result)
-
+    Path('index.html').write_text('\n'.join(line.rstrip() for line in result.split('\n')))
