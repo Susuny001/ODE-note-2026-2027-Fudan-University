@@ -12,15 +12,20 @@
 
 ### 补充例题 双零根
 
-比较 $A=0$ 与 $B=\begin{pmatrix}0&2\\0&0\end{pmatrix}$ 的零解稳定性。
+分别判断 $d\vec x/dt=A\vec x$、$d\vec x/dt=B\vec x$ 零解在 Lyapunov 意义下的稳定性，其中 $A=0$，$B=\begin{pmatrix}0&2\\0&0\end{pmatrix}$。
 <!-- proof -->
-$A$ 的所有解恒定，稳定但非渐近稳定。$B$ 的解为 $(x_0+2ty_0,y_0)^T$，任意小的非零 $y_0$ 都使第一坐标无界，故不稳定。二者虽同为双零根，Jordan 块阶数不同。
+对 $A=0$，方程组为 $\dot x=\dot y=0$，所以 $\vec x(t)=\vec x_0$。任给 $\varepsilon>0$，取 $\delta=\varepsilon$，则 $\|\vec x_0\|<\delta$ 时 $\|\vec x(t)\|=\|\vec x_0\|<\varepsilon$，由 [[N36|稳定性定义]]，零解稳定。但任一非零初值的解为非零常值，不能趋于零，故不是渐近稳定。
+对 $B$，解 $\dot x=2y,\dot y=0$：
+$$y(t)=y_0,\quad x(t)=x_0+2y_0(t-t_0).$$
+取 $\varepsilon=1$，任给 $\delta>0$，取 $x_0=0,0<y_0<\delta$。当 $t=t_0+1/(2y_0)$ 时，$x(t)=1$，所以 $\|\vec x(t)\|\ge1$，零解不稳定。由 [[N44|常系数系统解的有界性判据]] 亦可判断：两系统特征值都为零，但 $A$ 是两个一阶块，而 $B$ 是二阶 Jordan 块。
 <!-- end -->
 
 ### 补充例题 Hurwitz 判别
 判定特征多项式 $\lambda^3+3\lambda^2+2\lambda+1$ 的全部根是否实部为负。
 <!-- proof -->
-$D_1=3>0,D_2=3\cdot2-1=5>0,D_3=1\cdot5>0$。由 Hurwitz 判据，全部实部严格为负。对应线性系统零解渐近稳定。
+按 [[N31|Hurwitz 判据]]，$p_1=3,p_2=2,p_3=1$，Hurwitz 矩阵及顺序主子式为
+$$H=\begin{pmatrix}3&1&0\\1&2&0\\0&3&1\end{pmatrix},\qquad \Delta_1=3,\quad\Delta_2=\begin{vmatrix}3&1\\1&2\end{vmatrix}=5,\quad\Delta_3=1\cdot\Delta_2=5.$$
+三个顺序主子式均大于 0，故全部特征根实部严格为负。由 [[N44|常系数系统的稳定性判据]]，对应系统的零解渐近稳定。
 <!-- end -->
 
 ## energy|pendulum,predator,dulac,lyapunov|首次积分与单调量|N25–N26 N28 N37
@@ -36,7 +41,11 @@ $D_1=3>0,D_2=3\cdot2-1=5>0,D_3=1\cdot5>0$。由 Hurwitz 判据，全部实部严
 ### 补充例题 二次型首次积分
 考察 $\dot x=-2y,\dot y=3x$。
 <!-- proof -->
-取 $U=3x^2+2y^2$，则 $\dot U=6x(-2y)+4y(3x)=0$。任一正等值线均为椭圆且没有奇点，构成一族闭轨，原点为中心。任意椭圆附近均有另一闭轨，故不是极限圈。
+在 $y\ne0$ 时，$\dfrac{dy}{dx}=\dfrac{3x}{-2y}$。分离变量后积分得
+$$2y\,dy=-3x\,dx\Rightarrow y^2=-\frac32x^2+C_1\Rightarrow 3x^2+2y^2=C.$$
+按 [[N34|沿系统求导]] 验证通积分 $U=3x^2+2y^2$：
+$$\dot U=6x\dot x+4y\dot y=6x(-2y)+4y(3x)=0.$$
+$C>0$ 时等值线为椭圆，且 $(\dot x,\dot y)=\vec0$ 仅在原点成立；$C=0$ 对应奇点。计算 $\dot\theta=(3x^2+2y^2)/(x^2+y^2)>0$，所以轨线逆时针绕行。由相图分类（见 [[N21|平面线性系统奇点分类]]），原点是中心；每个正椭圆都是闭轨线但不孤立，所以不是极限圈。
 <!-- end -->
 
 ## lyapunov|stability,energy,linearize,neural|Lyapunov 直接法与 Krasovskii–Barbashin 判别法|N02–N03 N33–N39
@@ -45,7 +54,9 @@ $D_1=3>0,D_2=3\cdot2-1=5>0,D_3=1\cdot5>0$。由 Hurwitz 判据，全部实部严
 设自治系统零解存在，取 $V\in C^1$ 正定。若 $\dot V=\nabla V\cdot f\le0$，则零解稳定；若 $\dot V$ 负定则渐近稳定。
 <!-- end -->
 <!-- proof -->
-若 $\dot V\le0$，在半径 $\varepsilon$ 的球面上取 $m=\min V>0$，由连续性选 $\delta<\varepsilon$ 使小球内 $V<m$。解不可能首次碰到外球面，故稳定。比如 $V=x^2+4y^2$，可取 $\delta=\varepsilon/2$。
+证明见 [[N36|Lyapunov 定理一的完整证明]]。在二维例 $V=x^2+4y^2$ 中，外圆 $\|\vec x\|=\varepsilon$ 上有 $V\ge\varepsilon^2$。取 $\delta=\varepsilon/2$，则 $\|\vec x_0\|<\delta$ 时
+$$V(\vec x_0)=x_0^2+4y_0^2\le4(x_0^2+y_0^2)<4\delta^2=\varepsilon^2.$$
+若 $\dot V\le0$，则 $V(\vec x(t))\le V(\vec x_0)<\varepsilon^2$，解不可能到达外圆。所以 $\|\vec x(t)\|<\varepsilon$ 对所有 $t\ge t_0$ 成立。定理二、定理三的证明亦见 [[N36|上述判别法的证明]]。
 <!-- end -->
 
 <!-- theorem 不变集原理与渐近稳定 -->
@@ -59,5 +70,9 @@ $D_1=3>0,D_2=3\cdot2-1=5>0,D_3=1\cdot5>0$。由 Hurwitz 判据，全部实部严
 ### 补充例题 负半定导数
 证明 $\dot x=y,\dot y=-2x-3y-y^3$ 的零解渐近稳定。
 <!-- proof -->
-取 $V=x^2+y^2/2$，则 $\dot V=2xy+y(-2x-3y-y^3)=-3y^2-y^4\le0$。等号集合为 $y=0$。其中若 $x\ne0$，$\dot y=-2x\ne0$，故不可能整条轨线都位于 $y=0$；只有原点如此。因此零解渐近稳定。这里不能把半负定直接当作负定。
+取 $V=x^2+\frac12y^2$，则 $V(0,0)=0$，$(x,y)\ne(0,0)$ 时 $V>0$，所以 $V$ 定正。由 [[N34|导数定义]]，
+$$\begin{aligned}\left.\frac{dV}{dt}\right|_{(*)}&=2x\dot x+y\dot y\\&=2xy+y(-2x-3y-y^3)\\&=-3y^2-y^4\le0.\end{aligned}$$
+由 [[N34|定理一]]，零解稳定。由于 $\dot V$ 仅常负，使用 [[N37|Krasovskii–Barbashin 判别法]]。令
+$$S=\{(x,y)\in C_H:-3y^2-y^4=0\}=\{(x,0)\in C_H\}.$$
+若一条完整轨线在 $S$ 中，则 $y(t)\equiv0$，故 $\dot y(t)\equiv0$。从原方程的第二式得 $0=-2x(t)$，即 $x(t)\equiv0$。因此 $S$ 内只含零解，零解渐近稳定。
 <!-- end -->

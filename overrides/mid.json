@@ -1,23 +1,41 @@
 {
   "N21": {
     "38": "在 $y_1,y_2$ 平面中，轨线为同心圆；通过可逆变换 $\\vec x=P\\vec y$ 还原，在 $x_1,x_2$ 平面中成为一簇同心椭圆。",
-    "48": "奇点 $O$ 称为焦点；旋转方向由角速度 $-\\beta$ 决定。"
+    "48": "奇点 $O$ 称为焦点；旋转方向由角速度 $-\\beta$ 决定。",
+    "1": "考虑 $\\dfrac{d\\vec x}{dt}=A\\vec x$，$\\vec x=(x_1,x_2)^T\\in\\mathbb R^2$，$A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$，$|A|\\ne0$。",
+    "3": "奇点满足 $A\\vec x^*=\\vec 0$。因 $|A|\\ne0$，所以 $\\vec x^*=(0,0)^T$ 是上述系统唯一奇点。",
+    "9": "① $\\lambda_{1,2}=\\alpha\\pm i\\beta\\ (\\beta\\ne0)$。设 $\\vec u+i\\vec v$ 是 $\\alpha+i\\beta$ 对应的复特征向量。由 $A(\\vec u+i\\vec v)=(\\alpha+i\\beta)(\\vec u+i\\vec v)$，比较实部与虚部，\n$$A\\vec u=\\alpha\\vec u-\\beta\\vec v,\\qquad A\\vec v=\\beta\\vec u+\\alpha\\vec v.$$\n若 $\\vec u,\\vec v$ 线性相关，则复特征向量是某个非零实向量的复数倍，这将迫使实矩阵 $A$ 有对应同一非实特征值的实特征向量，矛盾。因此 $\\vec u,\\vec v$ 线性无关，取 $P=(\\vec u,\\vec v)$，则 $P$ 可逆，且",
+    "20": "① $r^2=y_1^2+y_2^2$，② $\\tan\\theta=\\dfrac{y_2}{y_1}$（在 $y_1\\ne0$ 处）。在非零轨线上可连续选取极角，并由后面的求导公式延拓到 $y_1=0$ 处。",
+    "30": "②求导：$\\sec^2\\theta\\,\\dot\\theta=(y_1\\dot y_2-y_2\\dot y_1)/y_1^2$，而 $\\sec^2\\theta=(y_1^2+y_2^2)/y_1^2$。于是",
+    "34": "a. 若 $\\alpha=0$，由上面的两个方程直接积分得 $\\begin{cases}r(t)\\equiv r_0\\\\\\theta(t)=-\\beta t+\\theta_0\\end{cases}$。$r_0>0$ 时周期为 $2\\pi/|\\beta|$。",
+    "40": "b. 若 $\\alpha\\ne0$，$\\begin{cases}\\dot r=\\alpha r\\\\\\dot\\theta=-\\beta\\end{cases}$，径向运动和角向运动解耦。",
+    "46": "因此每条非零轨线均无限旋转，但半径随时间趋向或远离原点。由于 $P$ 可逆，存在常数 $m,M>0$ 使 $m\\|\\vec y\\|\\le\\|P\\vec y\\|\\le M\\|\\vec y\\|$，所以回到原相平面仍保持这一稳定性。$\\alpha<0$ 时为稳定焦点，$\\alpha>0$ 时为不稳定焦点。"
   },
   "N22": {
     "9": "两对特殊轨线分别沿两个特征方向的正、负半直线远离原点。",
-    "11": "对 $c_1c_2\\ne0$ 的一般轨线，$$\\frac{\\vec x'(t)}{\\|\\vec x'(t)\\|}=",
-    "33": "当 $\\lambda<0$ 时，所有半直线上的轨线都指向原点；$\\lambda>0$ 时反之。称 $O$ 为临界结点。"
+    "11": "对 $c_1c_2\\ne0$ 的一般轨线，先对通解求导，再将分子、分母同除以正数 $e^{\\lambda_1t}$：\n$$\\frac{\\vec x'(t)}{\\|\\vec x'(t)\\|}=",
+    "33": "当 $\\lambda<0$ 时，所有半直线上的轨线都指向原点；$\\lambda>0$ 时反之。称 $O$ 为临界结点。",
+    "1": "② $\\lambda_1>\\lambda_2>0$，$\\lambda_1\\ne\\lambda_2$。两根各有特征向量 $\\vec h_1,\\vec h_2$，它们线性无关。由 [[exponential|特征向量法求线性系统通解]]，",
+    "7": "特殊轨线：$\\vec x_1(t)=c_1e^{\\lambda_1t}\\vec h_1$，$\\vec x_2(t)=c_2e^{\\lambda_2t}\\vec h_2$。分别令另一个系数为零，得到两个特征方向的四条有向半直线。",
+    "19": "令 $t\\to-\\infty$ 时，改为将分子、分母同除以 $e^{\\lambda_2t}$。此时 $e^{(\\lambda_1-\\lambda_2)t}\\to0$，故 $\\dfrac{\\vec x'(t)}{\\|\\vec x'(t)\\|}\\to\\dfrac{c_2\\lambda_2\\vec h_2}{\\|c_2\\lambda_2\\vec h_2\\|}=\\pm\\dfrac{\\vec h_2}{\\|\\vec h_2\\|}$。",
+    "23": "$\\lambda_1>\\lambda_2>0$ 时，非零解在 $t\\to+\\infty$ 时无界，在 $t\\to-\\infty$ 时趋于原点，为不稳定结点；$0>\\lambda_2>\\lambda_1$ 时，指数项随正时间衰减，所有非零解趋于原点，为稳定结点。",
+    "27": "1° $A$ 可对角化，有 $\\vec h_1,\\vec h_2$。此时 $P^{-1}AP=\\lambda I$，所以 $A=\\lambda I$，由通解可得",
+    "31": "向量 $c_1\\vec h_1+c_2\\vec h_2$ 是固定向量，且可遍取平面上所有向量。故任一通过原点的半直线都是一条轨线。"
   },
   "N23": {
     "13": "在 $c_2\\ne0$ 时，一般轨线在两个时间方向上的切向方向分别趋于特征向量的两个相反方向。",
     "17": "当 $\\lambda>0$ 时，特殊半直线和弯曲轨线均远离原点；$\\lambda<0$ 时，时间方向反转。",
     "29": "沿 $\\lambda_1$ 对应的两条半直线趋向奇点，沿 $\\lambda_2$ 对应的两条半直线远离奇点；其余轨线在四个区域内分别趋向这两个特征方向。",
-    "31": ""
+    "31": "",
+    "3": "特征向量 $\\vec a_0$、广义特征向量 $\\vec a_1$ 满足 $(A-\\lambda I)\\vec a_0=0$，$(A-\\lambda I)\\vec a_1=\\vec a_0$。由 [[jordan|广义特征向量与 Jordan 块]]，",
+    "11": "对 $c_2\\ne0$ 的解，\n$$\\begin{aligned}\n\\vec x'(t)&=e^{\\lambda t}\\big[c_1\\lambda\\vec a_0+c_2\\lambda t\\vec a_0+c_2\\lambda\\vec a_1+c_2\\vec a_0\\big]\\\\\n&=e^{\\lambda t}\\big[c_2\\lambda t\\vec a_0+O(1)\\big].\n\\end{aligned}$$\n因此 $\\vec x'(t)/\\|\\vec x'(t)\\|\\to\\pm\\vec a_0/\\|\\vec a_0\\|$（$t\\to\\pm\\infty$），其中 $\\lambda\\ne0$。",
+    "21": "由两根相异的通解，\n$$\\vec x(t)=c_1e^{\\lambda_1t}\\vec h_1+c_2e^{\\lambda_2t}\\vec h_2,\\qquad\n\\vec x_i(t)=c_ie^{\\lambda_it}\\vec h_i\\quad(i=1,2).$$",
+    "25": "若两个系数均不为零，则\n$$\\begin{aligned}\n\\|\\vec x(t)-\\vec x_1(t)\\|&=|c_2|e^{\\lambda_2t}\\|\\vec h_2\\|\\to0 &&(t\\to-\\infty),\\\\\n\\|\\vec x(t)-\\vec x_2(t)\\|&=|c_1|e^{\\lambda_1t}\\|\\vec h_1\\|\\to0 &&(t\\to+\\infty).\n\\end{aligned}$$\n即一般轨线在过去沿着 $\\vec h_1$ 特征方向来，在未来沿着 $\\vec h_2$ 特征方向远离；只有稳定特征方向上的解在正时间趋于原点。"
   },
   "N24": {
     "14": "",
     "26": "在平移坐标的第四象限，$\\xi>0,\\eta<0$，故 $\\dot\\eta=\\xi-\\eta>0$。",
-    "28": "将相图平移回原坐标，鞍点为 $(1,1)$。",
+    "28": "斜率 $-1-\\sqrt2$ 对应的特征根为 $1+k_1=-\\sqrt2$，轨线指向原点；斜率 $-1+\\sqrt2$ 对应特征根 $\\sqrt2$，轨线远离原点。将相图平移回原坐标，鞍点为 $(1,1)$，两条特殊直线方程为 $y-1=(-1\\pm\\sqrt2)(x-1)$。",
     "32": "$$(\\widetilde N)\\ \\frac{d\\vec x}{dt}=\\vec f(\\vec x),$$",
     "33": "$$(N)\\ \\frac{d\\vec x}{dt}=A\\vec x+\\vec g(\\vec x),\\qquad \\vec g(\\vec x)=o(\\|\\vec x\\|^{1+\\varepsilon}),\\quad \\vec g(\\vec 0)=0,\\quad\\varepsilon>0.$$",
     "35": "",
@@ -25,33 +43,67 @@
     "45": "更一般，设 $\\vec f$ 具有相应的光滑性，$\\vec x^*$ 是 $(\\widetilde N)$ 的奇点，$\\vec f(\\vec x^*)=\\vec0$，作 $\\vec y=\\vec x-\\vec x^*$，",
     "47": "$$\\frac{d\\vec y}{dt}=\\frac{d\\vec x}{dt}=\\vec f(\\vec x)=\\underbrace{\\vec f(\\vec x^*)}_{0}+D\\vec f(\\vec x^*)(\\vec x-\\vec x^*)+o(\\|\\vec x-\\vec x^*\\|).$$",
     "51": "$$D\\vec f(\\vec x^*)=\\left.\\begin{pmatrix}\\frac{\\partial f_1}{\\partial x_1}&\\frac{\\partial f_1}{\\partial x_2}\\\\\\frac{\\partial f_2}{\\partial x_1}&\\frac{\\partial f_2}{\\partial x_2}\\end{pmatrix}\\right|_{\\vec x^*},\\qquad\\frac{d\\vec y}{dt}=A\\vec y+o(\\|\\vec y\\|).$$",
-    "53": "若 $\\vec f$ 具有更高阶的局部光滑性，余项可以进一步控制为 $o(\\|\\vec y\\|^{1+\\varepsilon})$，从而落入上述扰动系统的形式。"
+    "53": "若 $\\vec f$ 具有更高阶的局部光滑性，余项可以进一步控制为 $o(\\|\\vec y\\|^{1+\\varepsilon})$，从而落入上述扰动系统的形式。",
+    "1": "例，确定系统 $\\begin{cases}\\dot x=y\\\\\\dot y=-2x-3y\\end{cases}$ 的奇点类型及相轨线方向。",
+    "3": "令两式右端为零，得 $y=0$，继而 $x=0$。其系数矩阵为 $A=\\begin{pmatrix}0&1\\\\-2&-3\\end{pmatrix}$，故\n$$|\\lambda I-A|=\\begin{vmatrix}\\lambda&-1\\\\2&\\lambda+3\\end{vmatrix}=\\lambda^2+3\\lambda+2=(\\lambda+1)(\\lambda+2).$$\n于是 $\\lambda_1=-2,\\lambda_2=-1$，由 [[N22|同号实特征根的结点分类]]，$(0,0)$ 为稳定结点。",
+    "10": "由 $k_1=-2,k_2=-1$ 可取对应特征向量 $\\vec h_1=(1,-2)^T,\\vec h_2=(1,-1)^T$。一般解为 $c_1e^{-2t}\\vec h_1+c_2e^{-t}\\vec h_2$。当 $t\\to-\\infty$ 时 $e^{-2t}$ 增长更快，轨线切向趋于 $\\vec h_1$；当 $t\\to+\\infty$ 时 $e^{-t}$ 衰减较慢，轨线向原点沿 $\\vec h_2$ 方向趋近（$c_1c_2\\ne0$）。",
+    "12": "在两条特征直线 $y=-2x,y=-x$ 上，令 $x>0$，则 $\\dot x=y<0$，故半直线指向原点；$x<0$ 时同理。其他轨线的水平运动方向也可直接由 $\\dot x=y$ 判断：上半平面向右，下半平面向左。",
+    "16": "例，求 $\\begin{cases}\\dot x=x+y-2\\\\\\dot y=x-y\\end{cases}$ 的奇点及相图。",
+    "18": "令 $\\dot x=\\dot y=0$，解 $x+y=2,\\ x-y=0$ 得 $(x^*,y^*)=(1,1)$。作平移 $\\xi=x-1,\\eta=y-1$，有 $\\begin{cases}\\dfrac{d\\xi}{dt}=\\xi+\\eta\\\\\\dfrac{d\\eta}{dt}=\\xi-\\eta\\end{cases}$。",
+    "20": "$A=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$，\n$$|\\lambda I-A|=(\\lambda-1)(\\lambda+1)-1=\\lambda^2-2.$$\n故 $\\lambda_{1,2}=\\pm\\sqrt2$，根据 [[N23|异号实特征根的鞍点分类]]，$(0,0)$ 是平移坐标系中的鞍点。"
   },
   "N25": {
-    "23": "$D\\vec f(\\pm b,0)=\\begin{pmatrix}0&1\\\\2b^2&-2a\\end{pmatrix}$，其行列式为 $-2b^2<0$，故两个特征值异号。由 Perron 定理（见 N24），两点均为鞍点。",
+    "23": "$D\\vec f(\\pm b,0)=\\begin{pmatrix}0&1\\\\2b^2&-2a\\end{pmatrix}$，其特征方程为 $\\lambda^2+2a\\lambda-2b^2=0$。两根 $-a\\pm\\sqrt{a^2+2b^2}$ 一正一负（也可由行列式 $-2b^2<0$ 直接判定）。由 [[N24|Perron 定理]]，两点均为鞍点。",
     "27": "化为一阶系统 $\\dot x=y,\\ \\dot y=-\\frac gl\\sin x$。求平衡位置令 $y=0$、$\\sin x=0$。",
     "51": "再在 (*) 式令 $t=0$，得 $\\frac12y_0^2-\\frac gl\\cos x_0=-\\frac gl$。但在 $(0,0)$ 的充分小邻域内，若 $(x_0,y_0)\\ne(0,0)$，则左端严格大于 $-\\frac gl$，矛盾，所以该点为中心。",
     "53": "其余偶数倍 $\\pi$ 的平衡点由周期性得到同样的结论。",
-    "55": "相平面中，中心附近的内部闭轨对应振荡，外部轨线对应连续旋转，连接相邻鞍点的分界轨线为异宿轨。若把角度按 $2\\pi$ 取模，在圆柱相空间中它对应同宿轨。"
+    "55": "相平面中，中心附近的内部闭轨对应振荡，外部轨线对应连续旋转，连接相邻鞍点的分界轨线为异宿轨。若把角度按 $2\\pi$ 取模，在圆柱相空间中它对应同宿轨。",
+    "5": "解：由 $\\dot x=\\dot y=0$ 得 $y(1+y^2)=0$，以及 $-b^2x-2ay+x^3=0$。因为 $1+y^2>0$，所以 $y=0$。代入第二式，得 $x(x-b)(x+b)=0$，从而有三个奇点。",
+    "13": "原系统在 $(0,0)$ 附近作一次近似，得到 $\\dfrac{d\\vec u}{dt}=A\\vec u+o(\\|\\vec u\\|)$。计算\n$$|\\lambda I-A|=\\begin{vmatrix}\\lambda&-1\\\\b^2&\\lambda+2a\\end{vmatrix}=\\lambda^2+2a\\lambda+b^2,$$\n故 $\\lambda_{1,2}=-a\\pm\\sqrt{a^2-b^2}$。",
+    "15": "由 [[N24|Perron 定理]]，只要判断一次近似系统的奇点类型即可。1° 当 $a>0$ 时，若 $a^2-b^2\\ge0$，因 $b>0$，有 $\\sqrt{a^2-b^2}<a$，两根均负。否则两根为一对共轭复根，实部 $-a<0$。",
+    "19": "当 $a<0$ 时，若 $a^2-b^2\\ge0$，则 $\\sqrt{a^2-b^2}<-a$，故两根均正，为不稳定结点；若 $a^2-b^2<0$，实部 $-a>0$，为不稳定焦点。",
+    "21": "2° 对 $(b,0),(-b,0)$ 作同样的局部线性化。",
+    "35": "$$A=D\\vec f((2m+1)\\pi,0)=\\begin{pmatrix}0&1\\\\g/l&0\\end{pmatrix},\\qquad\n|\\lambda I-A|=\\lambda^2-\\frac gl=0\\Rightarrow\\lambda_{1,2}=\\pm\\sqrt{\\frac gl}.$$",
+    "37": "由 [[N24|Perron 定理]]，$((2m+1)\\pi,0)$ 均为鞍点。",
+    "41": "$$A=D\\vec f(2m\\pi,0)=\\begin{pmatrix}0&1\\\\-g/l&0\\end{pmatrix},\\qquad\n|\\lambda I-A|=\\lambda^2+\\frac gl=0\\Rightarrow\\lambda_{1,2}=\\pm i\\sqrt{\\frac gl}.$$",
+    "43": "一次近似系统为中心。原系统解析，由 [[N24|中心与焦点的局部分类命题]]，原奇点可能是中心或焦点，故仍需进一步判断。",
+    "45": "由 $\\dot x=y$、$\\dot y=-\\frac gl\\sin x$，消去 $t$：$\\dfrac{dy}{dx}=-\\dfrac{g\\sin x}{ly}$，分离变量，\n$$\\int y\\,dy=-\\frac gl\\int\\sin x\\,dx,\\qquad\n\\frac12y^2-\\frac gl\\cos x=C\\quad (*).$$\n此等式沿任意解成立；也可直接求导验证 $\\dfrac{d}{dt}(\\frac12y^2-\\frac gl\\cos x)=y\\dot y+\\frac gl\\sin x\\,\\dot x=0$。"
   },
   "N26": {
     "1": "设 $a,b,c,d>0$，考虑捕食者与被捕食者模型，$x$ 为被捕食者数量，$y$ 为捕食者数量。",
     "13": "讨论 $P(c/d,a/b)$ 附近的轨线。令首次积分 $H(x,y)=-c\\ln x+dx-a\\ln y+by=C$。若 $P$ 为焦点，则任意邻近的非平衡解在某一时间方向趋于 $P$，从而 $C=H(P)=-c\\ln(c/d)+c-a\\ln(a/b)+a$。",
-    "15": "但是 $H$ 在正象限严格凸，在 $P$ 处达到唯一极小值，所以任一其他邻近点满足 $H(x_0,y_0)>H(P)$，矛盾。故 $P$ 为中心。",
-    "17": "正象限内围绕 $P$ 的闭轨线满足 $\\bar y=a/b,\\bar x=c/d$。这里的横线表示一个周期内的平均值。事实上，将 $\\dot x/x=a-by$ 和 $\\dot y/y=-c+dx$ 分别在一周期上积分，两边的对数差为零，即得这两个平均值。",
+    "15": "但是\n$$\\nabla H=\\left(d-\\frac cx,\\ b-\\frac ay\\right),\\qquad\nD^2H=\\begin{pmatrix}c/x^2&0\\\\0&a/y^2\\end{pmatrix}.$$\n在正象限内 Hessian 矩阵定正，且仅在 $P$ 处 $\\nabla H=0$，故 $H$ 在 $P$ 处达到唯一极小值。任一其他邻近点均满足 $H(x_0,y_0)>H(P)$，与焦点假设矛盾。因此 $P$ 为中心。",
+    "17": "正象限内围绕 $P$ 的闭轨线对应正周期解，设周期为 $T$，记 $\\bar x=T^{-1}\\int_0^T x(t)\\,dt,\\bar y=T^{-1}\\int_0^Ty(t)\\,dt$。分别计算\n$$\\begin{aligned}\n0&=\\ln x(T)-\\ln x(0)=\\int_0^T(a-by(t))\\,dt=T(a-b\\bar y),\\\\\n0&=\\ln y(T)-\\ln y(0)=\\int_0^T(-c+dx(t))\\,dt=T(-c+d\\bar x).\n\\end{aligned}$$\n因此 $\\bar y=a/b,\\ \\bar x=c/d$。",
     "19": "希望人工干预。如果一种杀虫剂，对害虫和益鸟都有害，令 $x$ 表示害虫数量、$y$ 表示益鸟数量，$\\varepsilon<0$，并假设 $a+\\varepsilon>0$，则模型为",
-    "24": "因此，新模型的害虫平均数量增加，益鸟平均数量减少。",
+    "24": "新系统仍属于相同的捕食模型，只是 $a$ 变为 $a+\\varepsilon$、$c$ 变为 $c-\\varepsilon$。套用前面的周期平均公式，且 $\\varepsilon<0$，故新模型中害虫平均数量增加，益鸟平均数量减少。",
     "30": "非平凡的闭轨线对应非恒定周期解，即存在 $T>0$ 使 $x(t+T)=x(t),y(t+T)=y(t)$。",
     "34": "",
     "36": "能量 $E(t)=\\frac12m\\dot x^2+\\frac12kx^2$。",
     "46": "稳定极限圈：内侧轨线向外、外侧轨线向内，均盘旋着趋向该圈；不稳定极限圈：内侧轨线向内、外侧轨线向外，均盘旋着离开该圈；半稳定极限圈：一侧吸引、另一侧排斥。",
-    "48": ""
+    "48": "",
+    "3": "$$\\begin{cases}\\dot x=ax-bxy\\\\\\dot y=-cy+dxy\\end{cases}.$$\n讨论其奇点类型及正象限的周期运动。",
+    "5": "令 $x(a-by)=0,\\ y(-c+dx)=0$。若 $x=0$，则 $y=0$；若 $x,y$ 均非零，则 $y=a/b,x=c/d$。得奇点 $O(0,0)$、$P(c/d,a/b)$。\n$$D\\vec f(x,y)=\\begin{pmatrix}a-by&-bx\\\\dy&-c+dx\\end{pmatrix}.$$",
+    "7": "$$D\\vec f(0,0)=\\begin{pmatrix}a&0\\\\0&-c\\end{pmatrix},\\quad\\lambda_1=a>0,\\lambda_2=-c<0.$$\n由 [[N24|Perron 定理]]，$O(0,0)$ 为鞍点。",
+    "9": "$$D\\vec f(c/d,a/b)=\\begin{pmatrix}0&-bc/d\\\\ad/b&0\\end{pmatrix},\\quad\n|\\lambda I-D\\vec f(P)|=\\lambda^2+ac.$$\n故 $\\lambda_{1,2}=\\pm\\sqrt{ac}\\,i$。系统解析，由 [[N24|中心与焦点的局部分类命题]]，仅知 $P$ 是中心或焦点。",
+    "11": "在正象限内，消去时间 $t$ 并分离变量：\n$$\\begin{aligned}\n\\frac{dx}{dy}&=\\frac{x(a-by)}{y(-c+dx)},\\\\\n\\frac{-c+dx}{x}\\,dx&=\\frac{a-by}{y}\\,dy,\\\\\n-c\\ln x+dx&=a\\ln y-by+C.\n\\end{aligned}$$",
+    "38": "$$\\begin{aligned}\n\\frac{dE}{dt}&=m\\dot x\\ddot x+kx\\dot x\\\\\n&=\\dot x(m\\ddot x+kx)\\\\\n&=-c\\dot x^2.\n\\end{aligned}$$",
+    "42": "设计 $c=f(x,\\dot x)$ 使 $|x|,|\\dot x|$ 充分小时 $f(x,\\dot x)<0$，$|x|,|\\dot x|$ 充分大时 $f(x,\\dot x)>0$，使能量有输入也有耗散，从而有可能形成自激振荡。是否存在极限圈还须借助 [[N28|环域定理]] 或其他方法严格判断。"
   },
   "N27": {
     "20": "$C<0,r(t)>1$，越绕越小，$t\\uparrow,r\\to1$。故 $r=1$ 是孤立且两侧吸引的闭轨线，即稳定极限圈。 三次系统的另一族例子见 [[research-cubic|高次代数极限圈]]。",
     "38": "依此类推，$k$ 为偶数时极限圈稳定，$k$ 为奇数时极限圈不稳定。",
     "52": "分叉图中，$\\mu<0$ 一侧的 $r=0$ 为稳定支；$\\mu>0$ 一侧的 $r=0$ 为不稳定支，并产生稳定的闭轨线支 $r=\\sqrt\\mu$。",
-    "62": "分叉图中，$\\mu<0$ 一侧有稳定的 $r=0$ 支及不稳定的闭轨线支 $r=\\sqrt{-\\mu}$；$\\mu>0$ 一侧仅有不稳定的 $r=0$ 支。"
+    "62": "分叉图中，$\\mu<0$ 一侧有稳定的 $r=0$ 支及不稳定的闭轨线支 $r=\\sqrt{-\\mu}$；$\\mu>0$ 一侧仅有不稳定的 $r=0$ 支。",
+    "3": "$$\\begin{cases}\\dfrac{dx}{dt}=x+y-x(x^2+y^2)\\\\\\dfrac{dy}{dt}=-x+y-y(x^2+y^2)\\end{cases}.$$\n确定奇点并求极限圈。",
+    "5": "令 $r^2=x^2+y^2$。两式右端同时为零可写成 $\\begin{pmatrix}1-r^2&1\\\\-1&1-r^2\\end{pmatrix}\\binom xy=0$，其系数矩阵行列式 $(1-r^2)^2+1>0$，故唯一奇点为 $O(0,0)$。\n$$D\\vec f(0,0)=\\begin{pmatrix}1&1\\\\-1&1\\end{pmatrix},\\quad|\\lambda I-D\\vec f(0,0)|=(\\lambda-1)^2+1,\\quad\\lambda_{1,2}=1\\pm i.$$",
+    "7": "由 [[N24|Perron 定理]] 与 [[N21|焦点分类]]，奇点 $(0,0)$ 是不稳定焦点。",
+    "9": "采用 [[N21|极坐标变换]]：$\\begin{cases}x=r\\cos\\theta\\\\y=r\\sin\\theta\\end{cases}$，对 $r^2=x^2+y^2$ 和 $\\tan\\theta=y/x$ 求导，得\n$$\\begin{aligned}\nr\\dot r&=x\\dot x+y\\dot y=r^2(1-r^2),\\\\\nr^2\\dot\\theta&=x\\dot y-y\\dot x=-(x^2+y^2)=-r^2.\n\\end{aligned}$$\n在 $r>0$ 时，得到",
+    "10": "$$\\begin{cases}\\dfrac{dr}{dt}=r(1-r^2)\\\\\\dfrac{d\\theta}{dt}=-1\\end{cases}.$$",
+    "14": "对 $r>0$ 的非恒定解，用代换 $u=r^{-2}$，则\n$$\\dot u=-2r^{-3}\\dot r=-2r^{-2}+2=-2u+2.$$\n解得 $u=1+Ce^{-2t}$，于是\n$$r(t)=\\frac1{\\sqrt{1+Ce^{-2t}}},\\qquad \\theta(t)=-t+\\theta_0.$$\n另有恒定半径 $r=0$ 与 $r=1$。",
+    "26": "$r>0$ 时，$r^3\\sin(\\pi/r)=0\\Leftrightarrow\\pi/r=k\\pi$。故 $r_k=1/k$（$k=1,2,3,\\ldots$），均对应周期 $2\\pi$ 的圆形闭轨线，且各半径之间有间隔，所以每条圆都是孤立的极限圈。在 $r=0$ 处径向函数连续延拓为0。",
+    "42": "$$\\begin{cases}\\dot x=\\mu x-\\omega y+\\xi x(x^2+y^2)\\\\\\dot y=\\omega x+\\mu y+\\xi y(x^2+y^2)\\end{cases},\\qquad\\omega\\ne0,\\quad\\xi=\\pm1.$$\n分析 $\\mu$ 变化时的极限圈和分叉。",
+    "44": "由 $r\\dot r=x\\dot x+y\\dot y=\\mu r^2+\\xi r^4$，$r^2\\dot\\theta=x\\dot y-y\\dot x=\\omega r^2$，得到 $\\dot r=r(\\mu+\\xi r^2)$，$\\dot\\theta=\\omega$。\n\n1° $\\xi=-1$ 时，$\\dfrac{dr}{dt}=r(\\mu-r^2)$。当 $\\mu\\le0$ 时，对所有 $r>0$ 有 $\\dot r<0$；当 $\\mu>0$ 时，$0<r<\\sqrt\\mu$ 有 $\\dot r>0$，$r>\\sqrt\\mu$ 有 $\\dot r<0$，故",
+    "54": "2° $\\xi=1$ 时，$\\dfrac{dr}{dt}=r(\\mu+r^2)$。若 $\\mu\\ge0$，所有 $r>0$ 均有 $\\dot r>0$；若 $\\mu<0$，则 $0<r<\\sqrt{-\\mu}$ 时 $\\dot r<0$，$r>\\sqrt{-\\mu}$ 时 $\\dot r>0$。据此分类如下："
   },
   "N28": {
     "3": "环域 $D$ 中无奇点，且系统所有与 $D$ 边界相交的轨线在正时间方向均从 $D$ 的外部进入内部，或均从内部穿出到外部，则 $D$ 中至少存在一条闭轨线。",
@@ -64,19 +116,25 @@
     "42": "若 $\\frac{dF}{dt}>0$，沿系统轨线，函数 $F$ 严格增加。其几何条件为",
     "46": "$\\nabla F=(\\partial F/\\partial x,\\partial F/\\partial y)$ 是 $F$ 的等值曲线法向量，$\\vec s=(dx/dt,dy/dt)$ 是系统轨线的切向量。",
     "48": "当 $\\nabla F\\cdot\\vec s>0$ 时，真实轨线横穿等值曲线并进入较大的 $F$ 值一侧。若整条轨线是闭合的，经过一个周期回到起点时 $F$ 必须恢复初值，此时必有矛盾。",
-    "50": "若题目未给出 $F$，可尝试构造 $F=x^2+y^2$ 或 $F=x^2-y^2$，根据系统特点计算其沿轨线的导数。"
+    "50": "若题目未给出 $F$，可尝试构造 $F=x^2+y^2$ 或 $F=x^2-y^2$，根据系统特点计算其沿轨线的导数。",
+    "11": "系统的奇点与 [[N27|单位圆极限圈的极坐标例题]] 相同，只有原点。构造 $D=\\{(x,y)\\in\\mathbb R^2\\mid R_1^2\\le x^2+y^2\\le R_2^2\\}$，$0<R_1<1<R_2$，原点不在环域内。",
+    "15": "$$\\begin{aligned}\n\\vec n\\cdot\\vec f\n&=x[x+y-x(x^2+y^2)]+y[-x+y-y(x^2+y^2)]\\\\\n&=x^2+y^2+xy-xy-(x^2+y^2)^2\\\\\n&=(x^2+y^2)[1-(x^2+y^2)].\n\\end{aligned}$$",
+    "39": "证明：设 $\\vec x(t)=(x(t),y(t))$ 是区域 $S$ 中一条非恒定周期为 $T>0$ 的解。沿解有\n$$\\frac{d}{dt}F(\\vec x(t))=F_xP+F_yQ.$$\n若该式在 $S$ 中常正或常负，则由周期性，\n$$0=F(\\vec x(T))-F(\\vec x(0))=\\int_0^T(F_xP+F_yQ)\\,dt.$$\n被积函数连续并保持同一弱符号，因此它必须在整个周期上恒为零。这样整条非恒定周期轨线均落入题设中的零值集合，与该集合不包含任何非奇点整条轨线矛盾。所以 $S$ 中无闭轨线。"
   },
   "N29": {
     "9": "记闭轨 $\\Gamma$ 围成的区域为 $S$，由于 $D$ 单连通，所以 $S\\subset D$。",
     "17": "因此闭轨上的曲线积分等于零，与 Green 公式所得的不等式矛盾。",
     "25": "Bendixson-Dulac 判别法：在单连通区域 $D$ 中，若存在充分光滑的函数 $\\mu(x,y)$，满足",
-    "31": "对于上述例，取正函数 $\\mu=e^{-2\\delta x}$，则 $\\partial_x(P\\mu)+\\partial_y(Q\\mu)=-\\gamma e^{-2\\delta x}$。当 $\\gamma\\ne0$ 时处处不为零，故该例在平面内无闭轨线。",
+    "31": "先证明 Bendixson-Dulac 判别法：若存在闭轨 $\\Gamma$，由 Green 公式有\n$$0=\\oint_\\Gamma\\mu(P\\,dy-Q\\,dx)=\\iint_S\\left(\\partial_x(P\\mu)+\\partial_y(Q\\mu)\\right)dxdy,$$\n但题设保证右端保持非零同号，矛盾。\n\n对于上例，散度中含 $2\\delta y$，而 $P=y$，故可令乘子 $\\mu=\\mu(x)>0$，并令 $\\mu'(x)=-2\\delta\\mu(x)$ 以消去这一项。取 $\\mu=e^{-2\\delta x}$，计算\n$$\\begin{aligned}\n\\partial_x(P\\mu)&=-2\\delta ye^{-2\\delta x},\\\\\n\\partial_y(Q\\mu)&=(2\\delta y-\\gamma)e^{-2\\delta x},\\\\\n\\partial_x(P\\mu)+\\partial_y(Q\\mu)&=-\\gamma e^{-2\\delta x}.\n\\end{aligned}$$\n当 $\\gamma\\ne0$ 时，此式在 $\\mathbb R^2$ 内处处不为零，故系统没有闭轨线。当 $\\gamma=0$ 时，该判别式恒为零，不能单凭此次计算判定。",
     "41": "所研究的是扰动初值后得到的解 $\\vec x(t,t_0,\\vec x_0)$ 与零解 $\\vec x^*\\equiv0$ 之间的关系。",
     "51": "$\\delta$ 由 $\\varepsilon$ 选取，与以后时刻 $t$ 无关。",
     "53": "稳定性要求扰动后的解始终留在给定误差范围内；如果曾经离开该范围，再最终趋于零，仅能说明它受到渐近吸引。",
-    "55": "2° 零解不稳定：零解不满足上述稳定性定义。",
+    "55": "2° 零解不稳定：零解不满足上述稳定性定义，即存在 $\\varepsilon_0>0$，使得对任意 $\\delta>0$，都存在 $\\|\\vec x_0\\|<\\delta$ 及某一未来时刻 $t\\ge t_0$，使 $\\|\\vec x(t;t_0,\\vec x_0)\\|\\ge\\varepsilon_0$。",
     "61": "特别地，若吸引域为 $\\mathbb R^n$，称零解具有全局渐近吸引性。",
-    "63": "零解稳定与零解渐近吸引一般不能互相推出。若两者同时成立，则称零解渐近稳定。"
+    "63": "零解稳定与零解渐近吸引一般不能互相推出。若两者同时成立，则称零解渐近稳定。",
+    "11": "沿 $\\Gamma$ 取正向的边界曲线，利用 [[dulac|Green 公式]]，",
+    "15": "另一方面，沿系统的任意解 $dx=P\\,dt,\\ dy=Q\\,dt$，故 $P\\,dy-Q\\,dx=(PQ-QP)\\,dt=0$。这一推导不需要假设 $Q\\ne0$。于是 $\\oint_\\Gamma(P\\,dy-Q\\,dx)=0$。",
+    "23": "令 $y=dx/dt$，则\n$$\\begin{cases}\\dfrac{dx}{dt}=y\\\\\\dfrac{dy}{dt}=(\\beta x-\\alpha)x+(\\delta y-\\gamma)y\\end{cases}\n\\quad P=y,\\ Q=(\\beta x-\\alpha)x+(\\delta y-\\gamma)y.$$\n直接使用 Bendixson 判别法时 $\\partial_xP+\\partial_yQ=2\\delta y-\\gamma$，在整个平面一般会变号，故下面改用带乘子的判别法。"
   },
   "N30": {
     "3": "",
@@ -84,23 +142,33 @@
     "7": "闭轨线及其充分邻近的内外轨线具有相同的局部绕行方向。",
     "9": "稳定极限圈的内外轨线沿正时间方向同时趋向极限圈；不稳定极限圈的两侧轨线沿正时间方向同时离开极限圈；半稳定极限圈则一侧趋近、另一侧离开。",
     "11": "绘制连续螺旋相轨线时，保持轨线与极限圈的旋转方向一致，并按实际稳定性确定半径的演化趋势。",
-    "19": "若线性系统有非平凡周期解，则其系数矩阵 $A$ 必须有一对非零纯虚共轭特征值 $\\lambda_{1,2}=\\pm i\\beta$（$\\beta\\ne0$）：其余特征值情形的解由常数、实指数、指数乘多项式或带有非零实部的振荡项构成，不可能给出非恒定周期解。\n\n当 $\\lambda_{1,2}=\\pm i\\beta$ 时，经可逆实变换 $\\vec x=P\\vec y$，原方程化为\n$$\\dot y_1=\\beta y_2,\\qquad\\dot y_2=-\\beta y_1.$$\n沿轨线求导可得\n$$\\frac{d}{dt}(y_1^2+y_2^2)=0.$$\n所以系统具有通积分 $y_1^2+y_2^2=C$，变回原坐标即 $U(\\vec x)=\\|P^{-1}\\vec x\\|^2=C$。对于每个 $C>0$，得到一条闭合椭圆轨线；在其任意邻域中均存在其他 $C$ 值对应的闭轨线，故任一闭轨线都不孤立，不存在极限圈。若系统不存在非平凡周期解，自然也不存在极限圈。"
+    "19": "先证明只有非零纯虚根的情形可能存在非平凡闭轨。若 $A$ 有实特征根，则由 [[N22|同号及重实根分类]] 与 [[N23|退化结点及鞍点分类]] 可知，非零实根对应指数项，零根对应常数项或 Jordan 块产生的多项式项；令解具有周期性将迫使所有指数及非常数多项式项消失，只剩常数解。若两根为 $\\alpha\\pm i\\beta$（$\\beta\\ne0$），则由 [[N21|共轭复根的极坐标推导]] 得 $r(t)=r_0e^{\\alpha t}$，非零解要满足 $r(t+T)=r(t)$（$T>0$），必须 $\\alpha=0$。\n\n当 $\\lambda_{1,2}=\\pm i\\beta$ 时，经可逆实变换 $\\vec x=P\\vec y$，原方程化为\n$$\\dot y_1=\\beta y_2,\\qquad\\dot y_2=-\\beta y_1.$$\n沿轨线求导可得\n$$\\frac{d}{dt}(y_1^2+y_2^2)=2\\beta y_1y_2-2\\beta y_2y_1=0.$$\n所以系统具有通积分 $y_1^2+y_2^2=C$，变回原坐标即 $U(\\vec x)=\\|P^{-1}\\vec x\\|^2=C$。对于每个 $C>0$，得到一条闭合椭圆轨线；任取其邻域，均可选取不同而充分接近的 $C'$，得到另一闭轨线。根据 [[N26|极限圈须为孤立闭轨线的定义]]，这些闭轨都不是极限圈。若系统没有非平凡周期解，也自然不存在极限圈。"
   },
   "N31": {
     "27": "Hurwitz 矩阵。特征根全部具有负实部，当且仅当上述 Hurwitz 矩阵的所有顺序主子式都大于零。这就是 Hurwitz 判据。",
-    "31": "记 $\\Delta_k$ 为 Hurwitz 矩阵的前 $k$ 阶顺序主子式。\n\n$n=2$ 时，$\\Delta_1=p_1,\\Delta_2=p_1p_2$。全部特征根具有负实部的充要条件为 $p_1>0,p_2>0$。\n\n$n=3$ 时，$\\Delta_1=p_1,\\Delta_2=p_1p_2-p_3,\\Delta_3=p_3\\Delta_2$。充要条件为 $p_1>0,p_1p_2>p_3,p_3>0$。\n\n$n=4$ 时，$\\Delta_1=p_1,\\Delta_2=p_1p_2-p_3,\\Delta_3=p_1p_2p_3-p_3^2-p_1^2p_4,\\Delta_4=p_4\\Delta_3$。充要条件为 $\\Delta_1,\\Delta_2,\\Delta_3,\\Delta_4$ 均大于零。",
+    "31": "记 $\\Delta_k$ 为 Hurwitz 矩阵的前 $k$ 阶顺序主子式，使用 Hurwitz 判据。\n\n$n=2$ 时，\n$$\\Delta_1=p_1,\\qquad \\Delta_2=\\begin{vmatrix}p_1&1\\\\0&p_2\\end{vmatrix}=p_1p_2.$$\n故全部特征根具有负实部的充要条件为 $p_1>0,p_2>0$。\n\n$n=3$ 时，\n$$\\Delta_1=p_1,\\quad \\Delta_2=\\begin{vmatrix}p_1&1\\\\p_3&p_2\\end{vmatrix}=p_1p_2-p_3,$$\n$$\\Delta_3=\\begin{vmatrix}p_1&1&0\\\\p_3&p_2&p_1\\\\0&0&p_3\\end{vmatrix}=p_3\\Delta_2.$$\n所以充要条件为 $p_1>0,\\ p_1p_2>p_3,\\ p_3>0$。\n\n$n=4$ 时，\n$$\\Delta_1=p_1,\\quad\\Delta_2=p_1p_2-p_3,$$\n$$\\begin{aligned}\n\\Delta_3&=\\begin{vmatrix}p_1&1&0\\\\p_3&p_2&p_1\\\\0&p_4&p_3\\end{vmatrix}\\\\\n&=p_1(p_2p_3-p_1p_4)-p_3^2\\\\\n&=p_1p_2p_3-p_3^2-p_1^2p_4,\n\\end{aligned}$$\n$$\\Delta_4=\\begin{vmatrix}p_1&1&0&0\\\\p_3&p_2&p_1&1\\\\0&p_4&p_3&p_2\\\\0&0&0&p_4\\end{vmatrix}=p_4\\Delta_3.$$\n充要条件为 $p_1>0,\\ p_1p_2-p_3>0,\\ p_1p_2p_3-p_3^2-p_1^2p_4>0,\\ p_4>0$。",
     "33": "对常矩阵 $A$，Hurwitz 判据有效；对于非定常系统不能直接应用。例如 $A(t)=\\begin{pmatrix}-2&e^{2t}\\\\0&-2\\end{pmatrix}$ 的每个时刻的特征值均为 $-2$，但从 $t_0=0$ 出发，若 $x_2(0)=c_2\\ne0$，则 $x_2(t)=c_2e^{-2t}$ 且 $\\dot x_1=-2x_1+c_2$，所以 $x_1(t)\\to c_2/2\\ne0$，零解并不渐近稳定。",
-    "51": "② 不稳定：特解不满足上述稳定性定义。"
+    "51": "② 不稳定：特解不满足上述稳定性定义。",
+    "3": "考虑齐次线性系统 $\\dfrac{d\\vec x}{dt}=A(t)\\vec x$，设 $A(t)$ 在 $[t_0,+\\infty)$ 上连续。",
+    "8": "证明：设 $\\Phi(t)$ 是满足 $\\Phi(t_0)=I$ 的基解矩阵，任意解为 $\\vec x(t)=\\Phi(t)\\vec x_0$。若零解稳定，取 $\\varepsilon=1$，则存在 $\\delta>0$，使得初值为 $\\delta\\vec e_j/2$ 的解对所有 $t\\ge t_0$ 都有界。因此 $\\Phi(t)$ 的每一列均有界，进而存在 $M>0$ 使 $\\|\\Phi(t)\\|\\le M$。所以所有解都有界。反之，如果每一条解都在 $[t_0,+\\infty)$ 上有界，尤其每个基向量初值对应的解有界，因此 $\\|\\Phi(t)\\|\\le M$。取 $\\delta=\\varepsilon/(1+M)$，由 $\\|\\vec x(t)\\|\\le M\\|\\vec x_0\\|$ 得稳定。\n\n若所有解满足渐近吸引性，则各列 $\\Phi(t)\\vec e_j\\to0$，所以 $\\Phi(t)\\to0$，并且 $\\Phi(t)$ 连续且有界，从而零解又稳定，即渐近稳定。反之，若零解渐近稳定，局部吸引性结合齐次系统的线性性（将任意初值乘一个足够小的正数）可推出所有解都趋于零。",
+    "16": "证明：由 [[jordan|Jordan 标准形与广义特征向量]] 作分解 $A=PJP^{-1}$，$e^{At}=Pe^{Jt}P^{-1}$。若 $J_k=\\lambda_kI+N_k$ 是阶数为 $m_k$ 的 Jordan 块，则\n$$e^{J_kt}=e^{\\lambda_kt}\\left(I+tN_k+\\cdots+\\frac{t^{m_k-1}}{(m_k-1)!}N_k^{m_k-1}\\right).$$\n实部为负时，指数衰减压过有限次多项式，故该块趋于零；实部为正时，至少有一条解指数增长；实部为零时，只有 $m_k=1$ 的块有界，$m_k>1$ 时出现无界的多项式因子。再由上面线性系统稳定性等价条件，即得三条结论。"
   },
   "N32": {
     "5": "② 也可分离变量计算 $\\int\\frac{dx}{x-x^2}=\\int dt+C$，但本例直接分析导数的符号更简便。",
     "7": "③ 在 $x>1$ 时解曲线下降并趋向1，在 $0<x<1$ 时上升并趋向1，在 $x<0$ 时下降。",
     "17": "解：若直接求原系统初值问题，可写为 $\\vec x(t)=e^{-A(t-t_0)}\\vec x_0+\\int_{t_0}^te^{-A(t-s)}\\vec f(s)\\,ds$。判断特解的稳定性则可以先作变量代换。",
-    "23": "注意新系统的系数矩阵是 $-A$。",
-    "47": "直接求导得 $\\frac d{dt}(\\varphi^2+\\psi^2)=2\\varphi(-a^2(t)\\psi)+2\\psi a^2(t)\\varphi=0$，因此两解之间的距离恒等于其初始距离，即使 $a(t)=0$ 该结论仍然成立。",
+    "23": "注意新系统的系数矩阵是 $-A$，特征值恰为 $A$ 的特征值的相反数，而 Jordan 块阶数不变。由 [[N31|常系数线性系统的零解稳定性推论]]，得到：",
+    "47": "$$\\begin{aligned}\n\\frac d{dt}(\\varphi^2+\\psi^2)\n&=2\\varphi\\dot\\varphi+2\\psi\\dot\\psi\\\\\n&=-2a^2(t)\\varphi\\psi+2a^2(t)\\psi\\varphi=0.\n\\end{aligned}$$\n从而 $\\|\\vec y(t)\\|=\\|\\vec y(t_0)\\|$ 恒成立。给定 $\\varepsilon>0$，取 $\\delta=\\varepsilon$ 就能证明稳定。然而任一非零初始误差将保持恒定的模，不趋于0。由 [[N29|稳定、渐近吸引的定义]]，特解稳定而非渐近稳定。",
     "49": "轨道稳定性：若扰动初值到闭轨线的距离充分小，则以后的轨线到该闭轨线的距离始终充分小。",
     "51": "轨道渐近稳定性：在轨道稳定的基础上，足够小的初值扰动产生的轨线到闭轨线的距离随 $t\\to+\\infty$ 趋于零。",
-    "53": "注意，到闭轨线这一点集的最短距离，并不等于解与某个给定相位的周期解在同一时刻的距离。"
+    "53": "注意，到闭轨线这一点集的最短距离，并不等于解与某个给定相位的周期解在同一时刻的距离。",
+    "3": "解：① 令 $f(x)=x-x^2=x(1-x)=0$，解得两个平衡位置 $x_1=0,x_2=1$。",
+    "13": "零解不稳定：取 $\\varepsilon_0=1/2$。任取 $\\delta>0$，选择初值 $0<x_0<\\min(\\delta,1/2)$。解在 $(0,1)$ 中严格单调增且有上界1，所以有极限 $L$。若 $L<1$，则 $\\dot x\\to L(1-L)>0$，不可能收敛；故 $L=1$，最终越过 $\\varepsilon_0$。由 [[N29|零解不稳定的定义]]，$x=0$ 不稳定。\n\n平衡解 $x=1$：取 $0<\\delta<\\min(\\varepsilon,1)$，初值 $x_0\\in(1-\\delta,1+\\delta)$ 时，解单调趋于1，且始终位于 $x_0$ 与1之间，因而 $|x(t)-1|\\le |x_0-1|<\\varepsilon$。所以 $x=1$ 既稳定又渐近吸引，即渐近稳定。",
+    "19": "作变量代换 $\\vec y=\\vec x-\\vec\\varphi(t)$。由于 $\\vec\\varphi\\,'(t)+A\\vec\\varphi(t)=\\vec f(t)$，相减可得",
+    "21": "$$\\frac{d\\vec y}{dt}\n=\\big(-A\\vec x+\\vec f(t)\\big)-\\big(-A\\vec\\varphi+\\vec f(t)\\big)\n=-A(\\vec x-\\vec\\varphi)=-A\\vec y.$$\n且 $\\|\\vec y(t)\\|=\\|\\vec x(t)-\\vec\\varphi(t)\\|$，故 $\\vec y=0$ 的稳定性等价于特解 $\\vec x^*=\\vec\\varphi(t)$ 的稳定性。",
+    "35": "对于这个矩阵，特征根全为 $\\alpha$，其中存在一个二阶 Jordan 块。原例对应误差系统系数矩阵 $-A$。当 $\\alpha>0$ 时，$-A$ 的全部特征根实部为负，渐近稳定；当 $\\alpha<0$ 时，存在正实部特征根，不稳定；当 $\\alpha=0$ 时，零特征值对应二阶 Jordan 块，仍不稳定。",
+    "43": "作平移 $\\varphi=x-u(t),\\ \\psi=y-v(t)$。由于 $(u(t),v(t))$ 是原系统的解，相减消去非齐次项得\n$$\\begin{aligned}\n\\dot\\varphi&=\\dot x-\\dot u=-a^2(t)(y-v)=-a^2(t)\\psi,\\\\\n\\dot\\psi&=\\dot y-\\dot v=a^2(t)(x-u)=a^2(t)\\varphi.\n\\end{aligned}$$\n只需判断新系统零解的稳定性。",
+    "45": "若分离变量，在 $a(t)\\ne0$ 及 $\\varphi\\ne0$ 处有 $d\\varphi/d\\psi=-\\psi/\\varphi$，故 $\\varphi^2+\\psi^2=C$。但要避免对可能为零的系数作除法，下面直接求导验证。"
   },
   "N33": {
     "3": "",
@@ -109,6 +177,9 @@
     "15": "扰动初值不仅会改变初始半径，还可能改变初始相位和后续运动的角速度。",
     "17": "对于解的稳定性，需要当初值误差趋于零时，两解在所有未来时刻的距离一致趋于零。仅观察轨线集合彼此靠近，尚不能保证这一条件成立。",
     "19": "对于渐近吸引，轨线到极限圈的距离趋于零也不能保证相位差消失，因而不能保证同一时刻的两解之差趋于零。",
-    "21": "具体来说，取 $\\vec x(t)=\\vec\\varphi(t+\\tau)$，$\\tau\\ne0$ 足够小且不是该闭轨线最小正周期的整数倍。其初值可任意接近 $\\vec\\varphi(t_0)$，但两解之差是非零周期函数，不能趋于零。因此稳定极限圈的轨道吸引性不能直接推出某个固定相位周期解的渐近稳定性。"
+    "21": "具体来说，取 $\\vec x(t)=\\vec\\varphi(t+\\tau)$，$\\tau\\ne0$ 足够小且不是该闭轨线最小正周期的整数倍。其初值可任意接近 $\\vec\\varphi(t_0)$，但两解之差是非零周期函数，不能趋于零。因此稳定极限圈的轨道吸引性不能直接推出某个固定相位周期解的渐近稳定性。\n\n甚至轨道渐近稳定性也不足以保证固定相位解稳定。例如在 $r=1$ 附近考虑 $\\dot r=-(r-1)^3,\\ \\dot\\theta=1+(r-1)$，闭轨 $r=1$ 从内外都吸引邻近轨线。以同一初始相位、半径 $1+\\eta_0$（$\\eta_0>0$）出发，记 $\\eta=r-1$，由分离变量有\n$$\\eta(t)=\\frac{\\eta_0}{\\sqrt{1+2\\eta_0^2t}},\\quad\n\\theta(t)-(\\theta_0+t)=\\int_0^t\\eta(s)\\,ds\n=\\frac{\\sqrt{1+2\\eta_0^2t}-1}{\\eta_0}.$$\n虽然 $\\eta(t)\\to0$，但相位差随 $t$ 无界增长，最终达到 $\\pi$。此时两解分别在圆的相对两侧，距离接近2。$\\eta_0$ 可任意小，因此相位固定的周期解并不稳定。这说明 [[N32|轨道稳定性]] 与 [[N29|解的 Lyapunov 稳定性]] 必须区分。",
+    "35": "① 若 $\\forall\\vec x\\in C_H\\subset\\mathbb R^n$，$V(\\vec x)\\ge0$（$\\le0$），则称 $V$ 为常正（常负）函数。",
+    "45": "$V(x,y,z)=x^2+y^2$。虽然处处非负，但例如 $(0,0,z)$ 且 $z\\ne0$ 时 $V=0$，不满足除原点外严格大于零，故为常正函数而非定正函数。",
+    "51": "配方（$a\\ne0$）：\n$$V(x,y)=a\\left(x+\\frac{b}{2a}y\\right)^2+\\frac{4ac-b^2}{4a}y^2.$$\n若 $b^2-4ac<0$，两项系数与 $a$ 同号：$a>0$ 时定正，$a<0$ 时定负。若 $b^2-4ac>0$，当 $a\\ne0$ 时两项系数异号，所以为变号函数；若 $a=0$，此时 $b\\ne0$，固定小的非零 $y$ 后改变 $x$ 即可取两种符号。若 $b^2-4ac=0$ 且 $a\\ne0$，为单个平方项，依 $a$ 的符号常正或常负，而不定正或定负。若 $a=b=0$，则 $V=cy^2$，同理按 $c$ 的符号分类。"
   }
 }

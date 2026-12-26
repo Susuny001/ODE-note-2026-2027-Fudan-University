@@ -14,7 +14,7 @@ from pathlib import Path
 
 import fitz
 from book import check_pdf, generate, source_paragraphs, text as tex_text
-from semantics import ENVS, edited_lines
+from semantics import ENVS, edited_lines, source_segments
 from bisect import bisect_right
 from course_outline import TOPIC_STARTS, reading_title
 from build import assemble, prepare, GRAPH_JS
@@ -170,6 +170,22 @@ segments={m[1]:tex[m.start():next_m.start() if next_m else len(tex)] for m,next_
 
 def link_exists(segment,dest):
     return bool(re.search(r'\\(?:hyperlink|hyperref)\{'+re.escape(dest)+r'\}',segment))
+from xrefs import reference_graph, explicit_refs, SPECIAL
+xgraph=reference_graph(chapters)
+for target,origins in xgraph.items():
+    if target in SPECIAL:continue
+    for origin in origins:
+        if target not in segments or origin not in segments:continue
+        assert link_exists(segments[target],origin),(target,origin,'missing exact backlink')
+for q in questions+exercises:
+    raw=q['tex_body']
+    refs=explicit_refs(raw)
+    assert refs,(q['id'],'no precise reference in expanded answer')
+    for target in refs:assert link_exists(segments[q['id']],target),(q['id'],target,'missing inline citation')
+    assert len(q['body'].split('### 解答')[1].strip())>=150,(q['id'],'solution still abbreviated')
+    for tag in re.findall(r'^<!-- guide (.+?) -->$',raw,re.M):
+        assert r'\ProofGuide{'+tex_text(tag)+'}' in segments[q['id']] or '['+tex_text(tag)+']' in segments[q['id']],(q['id'],tag,'missing proof step label')
+print(f'Precise citations: {sum(map(len,xgraph.values()))} checked.')
 for i,ch in enumerate(chapters):
     start=positions[ch['id']]
     stop=positions[chapters[i+1]['id']] if i+1<len(chapters) else len(tex)
@@ -270,7 +286,7 @@ for n in sorted(note_ids):
         assert 1<=a<=b<=len(lines) and a>prev and e in ENVS,(n,r,prev)
         assert set(r)<={'start','end','env','label'},(n,r)
         raw='\n'.join(lines[a-1:b])
-        assert raw.strip() and raw.count('$$')%2==0,(n,r,'empty or split original display')
+        assert (raw.strip() or '\n'.join(edited[a-1:b]).strip()) and raw.count('$$')%2==0,(n,r,'empty or split display; blank original line must hold a completed proof')
         assert '\n'.join(lines[:a-1]).count('$$')%2==0,(n,r,'starts within original display')
         assert '\n'.join(lines[:b]).count('$$')%2==0,(n,r,'ends within original display')
         prev=b
@@ -282,8 +298,10 @@ for n in sorted(note_ids):
         if not cleaned.strip():
             skipped_clean_rows+=1
             continue
+    for e,cleaned in source_segments(n,original):
+        if e is None:continue
         printable=list(source_paragraphs(cleaned,n if e=='proof' else None))
-        assert printable and all(line.strip() for line in printable),(n,r)
+        assert printable and all(line.strip() for line in printable),(n,e)
         # Match every actual body line in order in its own source anchor, not
         # only the first phrase, and insist that it lies inside the right env.
         # A visual annotation may attach after a line without altering its text.
@@ -299,13 +317,13 @@ for n in sorted(note_ids):
                 width=len(payload)
             else:
                 width=len(line)
-            assert at>=0,(n,r,'edited source line missing in anchor',line[:120])
+            assert at>=0,(n,e,'edited source line missing in anchor',line[:120])
             absolute=positions[n]+at
             valid=[x for x in env_extents if x[0]==e and x[2]<=absolute and absolute+width<=x[3]]
-            assert valid,(n,r,'content outside its typed semantic environment',line[:120])
+            assert valid,(n,e,'content outside its typed semantic environment',line[:120])
             if extent is None:
                 extent=min(valid,key=lambda x:x[4]-x[1])
-            assert extent in valid,(n,r,'one source interval split into unrelated environments')
+            assert extent in valid,(n,e,'one typed segment split into unrelated environments')
             matchpos=at+width
         checked_rows+=1
         seen_extents.add(extent)

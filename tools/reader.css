@@ -249,3 +249,7 @@ header,aside,dialog,.actions,.wrap,.end,footer,.bar button,.hwtitle button,.slid
 .inline-extension .inline-comparison{margin:12px 0;padding:12px}
 .inline-comparison img{display:block;width:100%;height:auto}
 .inline-extension iframe{height:75vh}
+.problem .solution .math-env{padding-top:.3em;padding-bottom:.3em}
+.problem .solution .math-env>.env-label{font-size:15px}
+.question-backlinks{padding:8px 0;font-size:13px}
+.question-backlinks a{color:#526f83}

@@ -43,6 +43,83 @@ with sync_playwright() as p:
     assert page.evaluate("() => {let ids=[...document.querySelectorAll('[id]')].map(x=>x.id); return ids.length===new Set(ids).size}")
     assert page.evaluate("() => [...document.querySelectorAll('.source-page img')].every(img=>img.src.startsWith('data:image/'))")
     assert page.evaluate("""async()=>{let sources=[...document.querySelectorAll('.source-page img')].map(i=>i.src);sources.push(...[...document.querySelectorAll('template[id^=raw-H]')].map(t=>t.content.querySelector('img').src));for(let src of sources){let img=new Image();img.src=src;await img.decode();if(img.naturalWidth<1000||img.naturalHeight<1700)return false;}return sources.length===59}""")
+    # Exact cited methods/notes are rendered within the worked text, and every
+    # explicit question citation has one reciprocal link (not a duplicate of related).
+    from build import assemble
+    from source_reader import explicit_refs
+    chapters,content,_=assemble()
+    questions={q['id']:q for c in chapters for q in c['homework']}
+    questions.update({q['id']:q for c in chapters for t in c['topics'] for q in t['examples']})
+    pairs=[];guides=[]
+    for qid,q in questions.items():
+        raw=q.get('tex_body',q['body']);statement,solution=raw.split('### 解答')
+        for target,label in explicit_refs(raw):
+            pairs.append([qid,target,{'N02':'N34','N03':'N35'}.get(target,target),label])
+        for tag in __import__('re').findall(r'(?m)^\s*<!-- guide (.+?) -->\s*$',solution):
+            guides.append([qid,tag])
+    results=page.evaluate(r"""({pairs,guides})=>{
+       const failures=[];
+       for(const [q,raw,target,label] of pairs){
+          const section=document.getElementById(q);
+          const links=[...section.querySelectorAll('a.page-ref')].filter(a=>a.getAttribute('href')==='#'+raw && (label.includes('$')?(a.textContent.includes(label.split('$')[0])&&!!a.querySelector('.math-token')):a.textContent===label));
+          if(!links.length)failures.push(['missing inline reference',q,raw,label]);
+          const reverse=[...document.querySelectorAll('[data-questions-for="'+target+'"] a[href="#'+q+'"]')];
+          if(reverse.length!==1)failures.push(['reverse count',target,q,reverse.length]);
+       }
+       for(const [q,tag] of guides){
+          const labels=[...document.querySelectorAll('#'+q+' .solution .env-proof .step-guide')];
+          if(!labels.some(a=>a.textContent.includes(tag)))failures.push(['guide absent from proof',q,tag]);
+       }
+       return failures;
+    }""",{'pairs':pairs,'guides':guides})
+    assert not results,results
+    # In addition to exercise links, verify every author-written exact
+    # reference in notes and methods, including the two special figure sections.
+    from semantics import reading_text
+    from source_reader import REF_PATTERN
+    corpus={f'N{i:02}':reading_text(f'N{i:02}',Path('transcripts',f'N{i:02}.md').read_text()) for i in range(4,48)}
+    corpus.update({key:b.get('tex_body',b['body']) for key,b in content.items()})
+    all_pairs=[]
+    for origin,raw in corpus.items():
+        for m in REF_PATTERN.finditer(raw):
+            target,label=m[1],m[2]
+            all_pairs.append([origin,target,{'N02':'N34','N03':'N35'}.get(target,target),label])
+    all_pairs=list({tuple(pair):pair for pair in all_pairs}.values())
+    method_guides=[]
+    for key,b in content.items():
+        if key in questions:continue
+        for tag in __import__('re').findall(r'(?m)^\s*<!-- guide (.+?) -->\s*$',b.get('tex_body',b['body'])):
+            method_guides.append([key,tag])
+    failures=page.evaluate(r"""({pairs,methodGuides})=>{
+       const failures=[];
+       const supplemental=new Set(['annulus-counterexample','research-cubic','stability-lab']);
+       for(const [origin,raw,target,label] of pairs){
+          const section=document.getElementById(origin);
+          if(!section){failures.push(['origin missing',origin]);continue}
+          const links=[...section.querySelectorAll('a.page-ref')].filter(a=>a.getAttribute('href')==='#'+raw && (label.includes('$')?(a.textContent.includes(label.split('$')[0])&&!!a.querySelector('.math-token')):a.textContent===label));
+          if(!links.length)failures.push(['missing exact citation',origin,raw,label]);
+          if(origin===target)continue;
+          let containers=(supplemental.has(target)&&target!=='stability-lab')?[document.querySelector('[data-research="'+target+'"]')]:[document.getElementById(target)];
+          let reverse=containers.filter(Boolean).flatMap(el=>[...el.querySelectorAll('.related a,.return a')]).filter(a=>a.getAttribute('href')==='#'+origin);
+          // Several distinct explicit labels for one target should still
+          // share a single reciprocal target link.
+          if(reverse.length!==1)failures.push(['reciprocal count',target,origin,reverse.length]);
+       }
+       for(const [key,tag] of methodGuides){
+          const labels=[...document.querySelectorAll('#'+key+' .env-proof .step-guide')];
+          if(!labels.some(a=>a.textContent.includes(tag)))failures.push(['method guide absent from proof',key,tag]);
+       }
+       for(const label of document.querySelectorAll('.step-guide')){
+          const rgb=getComputedStyle(label).color.match(/\d+/g).map(Number);
+          if(!label.closest('.env-proof')||rgb[0]<=rgb[1]||rgb[0]<=rgb[2])failures.push(['guide not red/proof',label.textContent]);
+       }
+       return failures;
+    }""",{'pairs':all_pairs,'methodGuides':method_guides})
+    assert not failures,failures
+    print(f'{len(all_pairs)} distinct explicit citation labels across notes/methods/questions and {len(method_guides)} additional method proof annotations passed')
+    assert page.locator('.problem .solution .env-proof').count()>=len(questions)
+    assert '<!-- guide ' not in Path('index.html').read_text()
+    print(f'{len(pairs)} exact worked-solution citations with unique reverse links; {len(guides)} proof labels checked')
     print('59 embedded original photographs decoded; all formula placeholders contain MathML')
     boxes=page.locator('[data-diagram]')
     for box in boxes.all():
@@ -83,6 +160,7 @@ with sync_playwright() as p:
     pairs=page.locator('.source-page .transcript a.page-ref[href^="#N"]').evaluate_all("(links)=>links.map(a=>[a.closest('.source-page').id,a.getAttribute('href').slice(1)])")
     assert len(pairs)>=9
     for origin,dest in pairs:
+        if origin==dest:continue  # same-page theorem jump has no separate reciprocal destination
         assert page.locator('#'+dest+' .related a[href="#'+origin+'"]').count()==1,(origin,dest)
     page.locator('#N28 .transcript a[href="#annulus-counterexample"]').click()
     assert page.evaluate('location.hash')=='#annulus-counterexample'
@@ -124,6 +202,13 @@ with sync_playwright() as p:
     lab.locator('#nt').evaluate("(el)=>{el.value='10';el.dispatchEvent(new Event('input',{bubbles:true}))}")
     assert '4.1' in lab.locator('#lread').inner_text() and '已出视窗' in lab.locator('#lread').inner_text(),lab.locator('#lread').inner_text()
     assert lab.locator('#nonlin path').count()>2
+    if page.locator('#h01 .solution a.page-ref[href="#N05"]').count():
+        page.locator('#h01 .solution summary').click()
+        page.locator('#h01 .solution a.page-ref[href="#N05"]').first.click()
+        assert page.evaluate('location.hash')=='#N05'
+        page.locator('[data-questions-for="N05"] a[href="#h01"]').click()
+        assert page.evaluate('location.hash')=='#h01'
+        assert page.locator('#h01 .solution').get_attribute('open') is not None
     assert page.locator('template[id^="raw-H"]').count()==15
     page.locator('#h04 summary').click()
     for h in ('H03','H04'):

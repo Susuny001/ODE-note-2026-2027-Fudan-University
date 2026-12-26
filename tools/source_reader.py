@@ -49,6 +49,27 @@ def source_ids(s):
         out.extend(f'N{i:02}' for i in range(int(m[1]),int(m[2] or m[1])+1))
     return list(dict.fromkeys('N34' if k=='N02' else 'N35' if k=='N03' else k for k in out if k!='N01'))
 
+REF_PATTERN=re.compile(r'\[\[([A-Za-z][A-Za-z0-9-]*)\|([^\]\n]+)\]\]')
+
+def explicit_refs(body):
+    """Return explicit (anchor, display label) pairs, target-deduplicated in source order."""
+    found={}
+    for m in REF_PATTERN.finditer(body):found.setdefault(m[1],m[2])
+    return list(found.items())
+
+def inline_guides(raw):
+    """A guide comment immediately after a derivation is attached to that line, not printed."""
+    rows=[]
+    marker=re.compile(r'^\s*<!-- guide (.+?) -->\s*$')
+    for line in raw.splitlines():
+        m=marker.fullmatch(line)
+        if m:
+            idx=next((i for i in range(len(rows)-1,-1,-1) if rows[i][0].strip()),None)
+            if idx is None:raise ValueError('Guide before a derivation')
+            old,tag=rows[idx];rows[idx]=(old,(tag+'；' if tag else '')+m[1])
+        else:rows.append((line,''))
+    return '\n'.join(line for line,_ in rows),rows
+
 def source_prose(body,math,pattern,annotated=None):
     guides=[]
     block_tags=[]
@@ -71,21 +92,27 @@ def source_prose(body,math,pattern,annotated=None):
     def guide_html(tag):
         return '<span class="step-guide">'+esc(tag)+'</span>'
     def inline(s):
+        custom=[]
+        def save_link(m):
+            target,label=m[1],m[2]
+            parts=pattern.split(label)
+            assert not any(re.search(r'(?<!\\)\$',v) for v in parts[::2]),('Unpaired math delimiter in reference label',label)
+            rendered=''.join(math[v] if i%2 else esc(v) for i,v in enumerate(parts))
+            custom.append(f'<a class="page-ref" href="#{esc(target)}">{rendered}</a>')
+            return '@@CUSTOMLINK'+str(len(custom)-1)+'@@'
+        # Protect the whole citation before splitting formulas: its label may
+        # itself include inline mathematics.
+        s=REF_PATTERN.sub(save_link,s)
         spans=pattern.split(s)
+        assert not any(re.search(r'(?<!\\)\$',v) for v in spans[::2]),('Unpaired math delimiter',s)
         def plain(t):
-            custom=[]
-            def save_link(m):
-                target,label=m[1],m[2]
-                custom.append(f'<a class="page-ref" href="#{esc(target)}">{esc(label)}</a>')
-                return '@@CUSTOMLINK'+str(len(custom)-1)+'@@'
-            t=re.sub(r'\[\[([A-Za-z][A-Za-z0-9-]*)\|([^\]\n]+)\]\]',save_link,t)
             t=esc(t)
             t=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',t)
             t=re.sub(r'`([^`]+)`',r'<code>\1</code>',t)
             t=re.sub(r'(?<![A-Za-z0-9])N(?:0[2-9]|[1-3][0-9]|4[0-7])(?![A-Za-z0-9])',lambda m:f'<a class="page-ref" href="#{m[0]}">{m[0]}</a>',t)
             t=re.sub(r'@@GUIDE(\d+)@@',lambda m:guide_html(guides[int(m[1])]),t)
             return re.sub(r'@@CUSTOMLINK(\d+)@@',lambda m:custom[int(m[1])],t)
-        return ''.join(math.get(v,esc(v)) if i%2 else plain(v) for i,v in enumerate(spans))
+        return ''.join(math[v] if i%2 else plain(v) for i,v in enumerate(spans))
     out=[]; para=[]; table=[]
     def flush():
         if para: out.append('<p>'+'<br>'.join(map(inline,para))+'</p>'); para.clear()
@@ -108,7 +135,7 @@ def source_prose(body,math,pattern,annotated=None):
         if m:
             flush();i=int(m[1]);v=blocks[i]
             tags=block_tags[i] if i<len(block_tags) else []
-            out.append('<div class="equation'+(' guide-equation' if tags else '')+'">'+math.get(v,esc(v))+('<span class="equation-guides">'+''.join(map(guide_html,tags))+'</span>' if tags else '')+'</div>')
+            out.append('<div class="equation'+(' guide-equation' if tags else '')+'">'+math[v]+('<span class="equation-guides">'+''.join(map(guide_html,tags))+'</span>' if tags else '')+'</div>')
             continue
         if line.startswith('|'):
             if para: flush()
@@ -158,13 +185,15 @@ ENV_LABEL={
  'note':'注','property':'性质','exercise':'练习','problem':'题目','solution':'解答',
  'assumption':'假设','conclusion':'结论'
 }
-def wrap_semantic(env,raw,math,pattern,title=None,annotated=None,suppress_label=False):
+def wrap_semantic(env,raw,math,pattern,title=None,annotated=None,suppress_label=False,show_title=False):
     content=source_prose(raw,math,pattern,annotated)
     if not env:return content
     label=ENV_LABEL[env]
     first=next((line.strip() for line in raw.splitlines() if line.strip()),'')
     first=re.sub(r'^[#*\d.、：:()（）\s]+','',first)
-    label_html='' if suppress_label or first.startswith(label) or (env=='example' and first.startswith('例')) else f'<span class="env-label">{label}</span>'
+    already=first.startswith(label) or (env=='example' and first.startswith('例'))
+    subtitle=' · '+title if show_title and title and title not in first and title!=label else ''
+    label_html='' if suppress_label or (already and not subtitle) else f'<span class="env-label">{esc(label+subtitle)}</span>'
     return f'<section class="math-env env-{env}" data-env="{env}" aria-label="{label}">{label_html}{content}</section>'
 
 def semantic_prose(key,body,math,pattern):
@@ -175,11 +204,11 @@ def semantic_prose(key,body,math,pattern):
         suppress_label=(env=='proof' and key in ('N06','N07') and i==0))
         for i,(env,chunk) in enumerate(source_segments(key,body)))
 
-def method_prose(body, math, pattern, inserts=None, anchors=None):
+def method_prose(body, math, pattern, inserts=None, anchors=None, default_env=None, show_titles=False):
     # Supplemental method annotations already present in source content.
     # Dedicated figure markers are markup hooks, not prose or search text.
-    marker=re.compile(r'^<!-- (\w+)(?: ([^\n]*?))? -->[ \t]*$',re.M)
-    pos=0; env=None; parts=[]; used=set()
+    marker=re.compile(r'^<!-- ('+'|'.join(ENV_LABEL)+'|end)(?: ([^\n]*?))? -->[ \t]*$',re.M)
+    pos=0; env=default_env; parts=[]; used=set()
     title=''
     def render(raw):
         nonlocal title
@@ -201,7 +230,10 @@ def method_prose(body, math, pattern, inserts=None, anchors=None):
                     used.add(name)
                 rendered.append(html)
             else:
-                rendered.append(wrap_semantic(env,piece.strip(),math,pattern))
+                body,ann=inline_guides(piece.strip())
+                has_guides=any(tag for _,tag in ann)
+                if has_guides and env!='proof':raise ValueError('A guide comment must be in a proof environment')
+                rendered.append(wrap_semantic(env,body,math,pattern,title=title,annotated=ann if has_guides else None,show_title=show_titles))
         parts.append(anchor+'\n'.join(rendered))
     for m in marker.finditer(body):
         render(body[pos:m.start()])

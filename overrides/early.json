@@ -8,24 +8,35 @@
   "N05": {
     "1": "线性微分方程组初值问题解的存在唯一性",
     "5": "证明（逐次逼近法，Picard 迭代法）：",
-    "22": "上述估计需 $t_0\\in[a,b]$；若所考察的闭子区间不含 $t_0$，则先取同时包含它与 $t_0$ 的较大闭子区间。"
+    "22": "第一项可用 $|t-t_0|\\le b-a$。下一项须保留 $|t-t_0|$，以便逐次积分产生阶乘分母。参见 [[picard|Picard 逐次估计]]。",
+    "8": "事实上，如果 $\\vec x(t)$ 是方程组 (1) 的解，等式从 $t_0$ 到 $t$ 积分可得：",
+    "10": "再利用条件 (2) 得到 (3)。反之若 $\\vec x(t)$ 是 (3) 的连续解，令 $t=t_0$ 得 $\\vec x(t_0)=\\vec x_0$。由于 $A(t),\\vec f(t),\\vec x(t)$ 连续，积分上限函数可导，两边对 $t$ 求导即得 (1)。因此只需证明积分方程 (3) 的连续解存在且唯一。",
+    "19": "任取闭子区间 $[a,b]\\subset(\\alpha,\\beta)$。若不包含 $t_0$，先扩大至包含 $t_0$ 的闭区间。只需证明级数 $\\vec x_0(t)+[\\vec x_1(t)-\\vec x_0(t)]+[\\vec x_2(t)-\\vec x_1(t)]+\\cdots$ 在 $[a,b]$ 上一致收敛。",
+    "20": "逐次估计 $\\|\\vec x_1(t)-\\vec x_0(t)\\|,\\ldots,\\|\\vec x_{k+1}(t)-\\vec x_k(t)\\|$。令 $M=\\max_{a\\le t\\le b}\\|A(t)\\|$。采用向量范数和相容的矩阵范数（$\\|A(s)\\vec v\\|\\le\\|A(s)\\|\\|\\vec v\\|$）："
   },
   "N06": {
     "1": "继续估计相邻两次迭代之差。",
     "3": "保留 $|t-t_0|$ 而不以 $b-a$ 代替，才能在后续迭代中得到阶乘分母。",
-    "12": "由指数级数的收敛性与 Weierstrass 判别法，级数 $\\vec x_0(t)+\\{\\vec x_1(t)-\\vec x_0(t)\\}+\\{\\vec x_2(t)-\\vec x_1(t)\\}+\\cdots+\\{\\vec x_k(t)-\\vec x_{k-1}(t)\\}+\\cdots$ 在闭区间 $[a,b]$ 上一致收敛。",
-    "19": "在 $[a,b]$ 上成立。由闭子区间的任意性，上式对于 $\\alpha<t<\\beta$ 内的任意 $t$ 均成立，且 $\\vec x(t)$ 连续。从而证明了微分方程组 (1) 初值问题的解存在。"
+    "12": "令 $L=b-a$，则每项上界为 $M^{k-1}NL^{k-1}/(k-1)!$，其数项级数的和为 $Ne^{ML}$，故由 Weierstrass 判别法，向量值函数级数在闭区间 $[a,b]$ 上绝对一致收敛。",
+    "19": "在 $[a,b]$ 上成立。由闭子区间的任意性，上式对于 $\\alpha<t<\\beta$ 内的任意 $t$ 均成立，且 $\\vec x(t)$ 连续。从而证明了微分方程组 (1) 初值问题的解存在。",
+    "8": "$$\\begin{aligned}\\|\\vec x_{k+1}(t)-\\vec x_k(t)\\|&\\le\\left|\\int_{t_0}^t M\\|\\vec x_k(s)-\\vec x_{k-1}(s)\\|ds\\right|\\\\&\\le\\left|\\int_{t_0}^t M\\frac{M^{k-1}N}{(k-1)!}|s-t_0|^{k-1}ds\\right|\\\\&=\\frac{M^kN}{(k-1)!}\\left|\\int_{t_0}^t |s-t_0|^{k-1}ds\\right|\\\\&=\\frac{M^kN}{k!}|t-t_0|^k.\\end{aligned}$$",
+    "14": "第四步：证明级数和 $\\vec x(t)$ 满足 [[N05|积分方程 (3)]]。",
+    "17": "因为 $\\sup_{s\\in[a,b]}\\|\\vec x_k(s)-\\vec x(s)\\|\\to0$ 且 $A$ 有界，积分误差满足\n$$\\left\\|\\int_{t_0}^t A(s)[\\vec x_k(s)-\\vec x(s)]ds\\right\\|\\le ML\\sup_{s\\in[a,b]}\\|\\vec x_k(s)-\\vec x(s)\\|\\to0.$$"
   },
   "N07": {
     "7": "记 $N=\\max_{a\\le t\\le b}\\|\\vec x(t)-\\vec x^*(t)\\|$，代入 (*) 式，则有",
-    "12": "令 $k\\to+\\infty$，上式右端趋于 0，所以 $\\|\\vec x(t)-\\vec x^*(t)\\|=0$。",
+    "12": "对固定 $t$，右端相邻两项的比值为 $M|t-t_0|/(k+1)\\to0$，故令 $k\\to+\\infty$ 得 $\\|\\vec x(t)-\\vec x^*(t)\\|=0$。",
     "14": "",
     "20": "",
     "15": "",
     "16": "",
     "17": "",
     "18": "",
-    "19": ""
+    "19": "",
+    "2": "设 $\\vec x(t),\\vec x^*(t)$ 在 $(\\alpha,\\beta)$ 上都是方程组 (1) 的解且满足相同初值。由 [[N05|第一步的等价关系]]，两解均满足 (3)。",
+    "5": "取包含 $t_0$ 的闭子区间 $[a,b]$，令 $M=\\max_{a\\le t\\le b}\\|A(t)\\|$。当 $a\\le t\\le b$ 时，",
+    "10": "$$\\begin{aligned}\\|\\vec x(t)-\\vec x^*(t)\\|&\\le M\\left|\\int_{t_0}^t MN|s-t_0|ds\\right|\\\\&=\\frac{M^2N}{2!}|t-t_0|^2.\\end{aligned}$$",
+    "11": "仿照 [[N06|逐次积分的归纳步骤]]，若 $\\|\\vec x(s)-\\vec x^*(s)\\|\\le NM^{k-1}|s-t_0|^{k-1}/(k-1)!$，代入 (*) 并积分即可增加一阶。\n$$\\|\\vec x(t)-\\vec x^*(t)\\|\\le N\\frac{M^k|t-t_0|^k}{k!},\\quad k=0,1,2,\\ldots.$$"
   },
   "N08": {
     "1": "",
@@ -35,11 +46,14 @@
     "5": "令\n$$\\theta(t)=\\alpha+\\int_{t_0}^t[\\psi(s)\\varphi(s)+\\beta(s)]ds,$$\n由假设，$\\varphi(t)\\le\\theta(t)$。",
     "11": "记 $\\varphi(t;t_0,x_0)$ 为齐次线性方程初值问题的解，$S_0$ 为齐次方程的解空间。",
     "12": "映射 $x_0\\mapsto\\varphi(\\cdot;t_0,x_0)$ 是 $\\mathbb R^n$ 与 $S_0$ 之间的线性同构。",
-    "16": "由解的存在唯一性（见 N05），$\\vec u(t)\\equiv\\vec v(t)$，所以映射 $x_0\\mapsto\\varphi(\\cdot;t_0,x_0)$ 是线性的。",
-    "17": "初值决定唯一的解；每个解也有唯一的 $t=t_0$ 时的值，因此这个线性映射是双射，构成同构。",
+    "16": "由 [[N05|线性初值问题存在唯一性定理]]，$\\vec u(t)\\equiv\\vec v(t)$，故初值到解的映射是线性的。",
+    "17": "初值决定唯一的解；任给 $S_0$ 中的解，在 $t_0$ 处取值又得到唯一初值。因此该映射既单又满，构成 $\\mathbb R^n$ 与 $S_0$ 的线性同构。由此可用 $n$ 个初值向量构造 [[N09|基本解方阵]]。",
     "18": "",
-    "9": "由于 $\\varphi(t)\\le\\theta(t)$，结论成立。",
-    "10": ""
+    "9": "由于 $\\varphi(t)\\le\\theta(t)$，结论成立。以后可用该不等式估计 [[N17|解对初值的连续依赖]]。",
+    "10": "",
+    "7": "移项得 $\\dot\\theta-\\psi\\theta\\le\\beta$。设 $P(t)=\\int_{t_0}^t\\psi(r)dr$，则 $P'(t)=\\psi(t)$。同乘正积分因子 $e^{-P(t)}$。",
+    "8": "$$\\begin{aligned}[\\theta(t)e^{-P(t)}]'&=[\\dot\\theta(t)-\\psi(t)\\theta(t)]e^{-P(t)}\\\\&\\le \\beta(t)e^{-P(t)},\\\\\\theta(t)e^{-P(t)}-\\alpha&\\le\\int_{t_0}^t\\beta(s)e^{-P(s)}ds,\\\\\\theta(t)&\\le \\alpha e^{P(t)}+\\int_{t_0}^t\\beta(s)e^{P(t)-P(s)}ds\\\\&=\\alpha e^{\\int_{t_0}^t\\psi(r)dr}+\\int_{t_0}^t e^{\\int_s^t\\psi(r)dr}\\beta(s)ds.\\end{aligned}$$",
+    "15": "$\\vec u(t),\\vec v(t)\\in S_0$，由齐次线性方程的叠加性得到。令 $t=t_0$，$\\vec u(t_0)=c_1y_0+c_2x_0=\\vec v(t_0)$。"
   },
   "N09": {
     "2": "$\\varphi_1(t),\\varphi_2(t),\\ldots,\\varphi_k(t)$ 均是齐次线性方程组 $dx/dt=A(t)x$ 的解。",
@@ -54,72 +68,97 @@
     "11": "命题三：$dx/dt=A(t)x$ 的全部解为 $x=\\phi(t)\\vec C$，其中 $\\vec C\\in\\mathbb R^n$ 为常向量，$\\phi(t)$ 是基本解方阵。",
     "12": "证：设 $x(t)$ 是任意一解，$\\phi(t)=(\\varphi_1(t),\\varphi_2(t),\\ldots,\\varphi_n(t))$ 是基本解方阵。只需证明 $x(t)$ 能表示成这些列解的线性组合。",
     "13": "在 $t=t_0$ 时，$x(t_0)\\in\\mathbb R^n$ 且 $\\det(\\varphi_1(t_0),\\ldots,\\varphi_n(t_0))\\ne0$。",
-    "14": "所以存在唯一的常数 $c_i$，使初值 $x(t_0)$ 可由这 $n$ 个线性无关的向量线性表示。",
-    "17": "$x(t),y(t)\\in S_0$ 且初值相同，由初值问题的唯一性（见 N05），$x(t)\\equiv y(t)=\\sum c_i\\varphi_i(t)$。",
-    "18": "命题一、二的证明：对 $n$ 个标准基初值 $e_i$ 分别解初值问题，得到解矩阵 $\\phi(t)$ 满足 $\\phi(t_0)=I$。若存在时刻 $t_1$ 和非零向量 $c$ 使 $\\phi(t_1)c=0$，则 $\\phi(t)c$ 与零解在 $t_1$ 具有相同初值，由唯一性得 $\\phi(t)c\\equiv0$。令 $t=t_0$ 即得 $c=0$，矛盾。因此 $\\phi(t)$ 每时刻非奇异，构成基本解方阵。对于任意基本解方阵，其列函数线性无关，同理不可能在任一时刻奇异。"
+    "14": "因为 $\\phi(t_0)$ 可逆，存在唯一的常向量 $\\vec C=\\phi^{-1}(t_0)x(t_0)$，使 $x(t_0)=\\phi(t_0)\\vec C=\\sum_{i=1}^n c_i\\varphi_i(t_0)$。",
+    "17": "$x(t),y(t)\\in S_0$ 且初值相同，由 [[N05|存在唯一性定理]]，$x(t)\\equiv y(t)=\\sum c_i\\varphi_i(t)$。",
+    "18": "命题一、二的证明：对 $n$ 个标准基初值 $e_i$ 分别解初值问题，由 [[N05|存在唯一性定理]] 得 $\\varphi_i(t_0)=e_i$，所以 $\\phi(t_0)=I$。若存在时刻 $t_1$ 使 $\\det\\phi(t_1)=0$，则存在非零向量 $c$ 使 $\\phi(t_1)c=0$。令 $z(t)=\\phi(t)c$，则\n$$\\dot z(t)=A(t)\\phi(t)c=A(t)z(t),\\qquad z(t_1)=0.$$\n而 $z(t)\\equiv0$ 也是同一初值问题的解，唯一性得 $\\phi(t)c\\equiv0$。令 $t=t_0$ 即得 $c=0$，矛盾。因此 $\\phi(t)$ 每时刻非奇异，其列函数线性无关。对任意基本解方阵，若某时刻奇异，同样推出非零常向量 $c$ 使 $\\phi(t)c\\equiv0$，与列函数线性无关矛盾。",
+    "15": "构造 $y(t)=\\sum c_i\\varphi_i(t)\\in S_0$，则\n$$\\dot y(t)=\\sum c_i\\dot\\varphi_i(t)=A(t)\\sum c_i\\varphi_i(t)=A(t)y(t).$$"
   },
   "N10": {
     "1": "命题四：Wronski 行列式与刘维尔公式",
     "3": "$\\vec\\varphi_i(t)=(\\varphi_{1i}(t),\\varphi_{2i}(t),\\ldots,\\varphi_{ni}(t))^T$ 是一列解向量，各列之间线性无关。",
     "5": "证：只需证明 $\\dot W(t)=\\operatorname{tr}(A(t))W(t)$，再积分得到公式。",
     "10": "由此得到行列式求导公式。",
-    "12": "对每项行列式作初等行变换。",
+    "12": "记 $R_i=(\\varphi_{i1},\\ldots,\\varphi_{in})$ 为 $\\phi(t)$ 的第 $i$ 行。把第 $i$ 项的 $\\sum_{j=1}^n a_{ij}R_j$ 按行列式多重线性展开；若 $j\\ne i$，便有两行相同，该项为零。只留下 $a_{ii}W(t)$。",
     "13": "其中 $\\varphi_{ij}'(t)$ 的计算来自列解满足的方程 $\\frac d{dt}\\varphi_j(t)=A(t)\\varphi_j(t)$：",
-    "16": ""
+    "16": "",
+    "8": "沿第 $i$ 行作 Laplace 展开。令 $A_{ij}(t)$ 为 $a_{ij}(t)$ 的代数余子式，则 $|A(t)|=\\sum_j a_{ij}(t)A_{ij}(t)$，且 $A_{ij}$ 不含第 $i$ 行元素，因此 $\\partial|A(t)|/\\partial a_{ij}=A_{ij}(t)$。"
   },
   "N11": {
     "1": "",
-    "2": "原行列式第 $i$ 行经初等行变换后为 $a_{ii}(t)\\varphi_{i1}(t),a_{ii}(t)\\varphi_{i2}(t),\\ldots,a_{ii}(t)\\varphi_{in}(t)$，其他行不变。故",
+    "2": "继续 [[N10|行列式求导公式]]，第 $i$ 项经初等行变换只留下第 $i$ 行 $a_{ii}R_i$，其值为 $a_{ii}W(t)$。故",
     "4": "对非基本解方阵的解矩阵，若其行列式在某时刻为零，则由此标量微分方程的唯一性可知行列式恒为零，刘维尔公式仍成立。",
     "5": "",
     "6": "命题五：常数变易公式。考虑\n$$\\frac{d\\vec x}{dt}=A(t)\\vec x+\\vec f(t)\\quad(*).$$",
     "8": "设 $\\vec x(t)=\\phi(t)\\vec C(t)$，即将齐次解中的常向量改为待定向量函数。",
     "17": "其中 $\\phi(t)\\phi^{-1}(s)$ 是核函数。解的结构是齐次方程通解加上非齐次方程特解。",
-    "22": "两种公式均含有 $\\phi(t)\\phi^{-1}(s)$，由此引入状态转移矩阵。"
+    "22": "两种公式均含有 $\\phi(t)\\phi^{-1}(s)$，由此引入状态转移矩阵。",
+    "3": "$$\\begin{aligned}\\frac{dW}{dt}&=\\sum_{i=1}^n a_{ii}(t)W(t)=\\operatorname{tr}(A(t))W(t),\\\\\\frac{W(t)}{W(t_0)}&=\\exp\\left(\\int_{t_0}^t\\operatorname{tr}(A(s))ds\\right).\\end{aligned}$$\n第二行由 $W(t_0)\\ne0$（见 [[N09|基本解方阵非奇异性]]）后分离变量得到。于是 $W(t)=W(t_0)e^{\\int_{t_0}^t\\operatorname{tr}(A(s))ds}$。",
+    "13": "$$\\begin{aligned}\\frac d{dt}\\vec C(t)&=\\phi^{-1}(t)\\vec f(t),\\\\\\vec C(t)-\\vec C(t_0)&=\\int_{t_0}^t\\phi^{-1}(s)\\vec f(s)ds.\\end{aligned}$$",
+    "18": "初始值 $x(t_0)=x_0$ 时，积分项为零：$\\vec x_0=\\phi(t_0)\\vec C$。由 [[N09|命题二]] 得 $\\vec C=\\phi^{-1}(t_0)\\vec x_0$。",
+    "20": "再当 $A(t)\\equiv A$ 时，取基本解方阵 $\\phi(t)=e^{At}$，由 [[N43|矩阵指数]] 有 $\\phi(t)\\phi^{-1}(s)=e^{At}e^{-As}=e^{A(t-s)}$。"
   },
   "N12": {
-    "7": "4° $\\frac{dU(t,s)}{dt}=A(t)U(t,s)$，因为对 $t$ 求导时 $s$ 固定，故它是相应矩阵微分方程组的解。",
+    "7": "4° 对 $t$ 求导时 $s$ 固定，因此\n$$\\frac{dU(t,s)}{dt}=\\dot\\phi(t)\\phi^{-1}(s)=A(t)\\phi(t)\\phi^{-1}(s)=A(t)U(t,s).$$",
     "8": "基本解方阵并不唯一；需要证明由其定义的状态转移矩阵是否依赖于基本解方阵的选取。",
-    "13": "由逆矩阵求导公式 $\\frac{d\\psi^{-1}(t)}{dt}=-\\psi^{-1}(t)\\frac{d\\psi(t)}{dt}\\psi^{-1}(t)$，可知",
-    "15": "其中 $\\frac{d\\psi(t)}{dt}=A(t)\\psi(t)$。故 $H=\\psi^{-1}(t_0)\\phi(t_0)$ 为常数非奇异矩阵，$t_0$ 是区间内任一点。",
-    "17": "因此该矩阵与基本解方阵的选取无关。"
+    "13": "由 $\\psi(t)\\psi^{-1}(t)=I$ 两边求导，$\\dot\\psi\\psi^{-1}+\\psi(\\psi^{-1})'=0$。左乘 $\\psi^{-1}$ 得\n$$\\frac{d\\psi^{-1}(t)}{dt}=-\\psi^{-1}(t)\\frac{d\\psi(t)}{dt}\\psi^{-1}(t).$$\n代回待证等式：",
+    "15": "其中 $\\frac{d\\psi(t)}{dt}=A(t)\\psi(t)$。故 $\\psi^{-1}(t)\\phi(t)$ 的导数恒为零，所以它等于常数矩阵 $H=\\psi^{-1}(t_0)\\phi(t_0)$，$t_0$ 是区间内任一点且两个因子均非奇异。",
+    "17": "因此该矩阵与基本解方阵的选取无关。",
+    "3": "1° $U(t,t)=\\phi(t)\\phi^{-1}(t)=I\\ (\\forall t\\in(\\alpha,\\beta))$。",
+    "6": "3° $[U(t,s)]^{-1}=[\\phi(t)\\phi^{-1}(s)]^{-1}=\\phi(s)\\phi^{-1}(t)=U(s,t)$。",
+    "9": "根据 [[N09|基本解方阵的性质]]，$\\phi(t)$ 与 $\\psi(t)$ 都可表示全部齐次解。下面研究两个基本解方阵的关系。",
+    "19": "将 $U(t,s)$ 定义代入 [[N11|常数变易公式]]，得到\n$$\\vec x(t)=U(t,t_0)\\vec x_0+\\int_{t_0}^t U(t,s)\\vec f(s)ds.$$"
   },
   "N13": {
     "1": "状态转移矩阵例题",
     "2": "设 $\\phi(t)=\\begin{pmatrix}e^t&\\sin t\\\\0&1\\end{pmatrix}$ 是 $\\dot x=A(t)x$ 的基本解方阵。",
-    "10": "由矩阵乘积得到 $U(t,s)=\\begin{pmatrix}e^{t-s}&\\sin t-e^{t-s}\\sin s\\\\0&1\\end{pmatrix}$。代入初值与积分：$$\\vec x(t)=\\binom{e^t+\\sin t+\\tfrac12t^2e^t}{1}.$$",
+    "10": "$$\\begin{aligned}\\vec x(t)&=\\begin{pmatrix}e^t&\\sin t\\\\0&1\\end{pmatrix}\\binom11+\\int_0^t\\binom{se^{t-s}e^s}{0}ds\\\\&=\\binom{e^t+\\sin t}{1}+\\binom{e^t\\int_0^t s\\,ds}{0}\\\\&=\\binom{e^t+\\sin t+\\frac12t^2e^t}{1}.\\end{aligned}$$\n当 $t=0$ 时得到 $(1,1)^T$；第一分量的导数为 $e^t+\\cos t+\\tfrac12t^2e^t+te^t$，正好等于 $x_1+(\\cos t-\\sin t)x_2+te^t$，第二分量导数为零。",
     "11": "例：考虑常系数齐次系统 $d\\vec x/dt=A\\vec x$，$A(t)\\equiv A$，比较矩阵指数与基本解方阵。",
     "15": "可见 $e^{At}$ 本身也是基本解方阵，满足 $e^{A0}=I$。若先由解组得到任一基本解方阵 $\\phi(t)$，再求 $\\phi(t)\\phi^{-1}(0)$，同样得到矩阵指数。",
-    "16": "刘维尔公式：",
+    "16": "应用 [[N10|刘维尔公式]]：",
     "19": "这是刘维尔公式在常系数系统下的形式。",
-    "21": "先求共轭复特征值和相应的复值解。若复特征向量为 $\\vec u_{1,2}=\\vec p_1\\pm i\\vec p_2$，则相应的复解实部与虚部为实解。",
-    "23": "取复解的实部和虚部，并验证它们线性无关，即可构成基本解方阵。",
-    "24": "这里可直接取 $\\phi(t)=e^{\\alpha t}\\begin{pmatrix}\\cos\\beta t&-\\sin\\beta t\\\\\\sin\\beta t&\\cos\\beta t\\end{pmatrix}$，且 $\\det\\phi(t)=e^{2\\alpha t}\\ne0$。",
-    "20": "例：$\\begin{cases}dx/dt=\\alpha x-\\beta y\\\\dy/dt=\\beta x+\\alpha y\\end{cases}$，$A=\\begin{pmatrix}\\alpha&-\\beta\\\\\\beta&\\alpha\\end{pmatrix}$。"
+    "21": "由共轭复特征值求实通解。\n$$\\det(A-\\lambda I)=\\begin{vmatrix}\\alpha-\\lambda&-\\beta\\\\\\beta&\\alpha-\\lambda\\end{vmatrix}=(\\alpha-\\lambda)^2+\\beta^2=0,$$\n得 $\\lambda_{1,2}=\\alpha\\pm i\\beta$。当 $\\beta\\ne0$ 时，对 $\\lambda_1=\\alpha+i\\beta$，设特征向量 $u=(a,b)^T$，则\n$$-i\\beta a-\\beta b=0\\Rightarrow b=-ia,$$\n取 $u_1=(1,-i)^T$，另一特征向量 $u_2=\\overline{u_1}$。",
+    "23": "因原方程实系数，上式实部和负虚部均为实值解。取 $\\vec\\varphi_1(t)=e^{\\alpha t}(\\cos\\beta t,\\sin\\beta t)^T$，$\\vec\\varphi_2(t)=e^{\\alpha t}(-\\sin\\beta t,\\cos\\beta t)^T$。",
+    "24": "$$\\phi(t)=e^{\\alpha t}\\begin{pmatrix}\\cos\\beta t&-\\sin\\beta t\\\\\\sin\\beta t&\\cos\\beta t\\end{pmatrix},\\qquad\\det\\phi(t)=e^{2\\alpha t}\\ne0.$$\n由 [[N09|命题三]]，$\\vec x(t)=\\phi(t)(c_1,c_2)^T$。若 $\\beta=0$，$A=\\alpha I$，同一公式退化为 $\\phi(t)=e^{\\alpha t}I$。由于 $\\phi(0)=I$，$\\phi(t)=e^{At}$。",
+    "20": "例：$\\begin{cases}dx/dt=\\alpha x-\\beta y\\\\dy/dt=\\beta x+\\alpha y\\end{cases}$，$A=\\begin{pmatrix}\\alpha&-\\beta\\\\\\beta&\\alpha\\end{pmatrix}$。",
+    "5": "(1) 由 [[N09|基本解方阵的定义]]，$\\dot\\phi(t)=A(t)\\phi(t)$；$\\det\\phi(t)=e^t\\ne0$，故 $A(t)=\\dot\\phi(t)\\phi^{-1}(t)$。",
+    "7": "(2) 由 [[N12|状态转移矩阵定义]]，\n$$\\begin{aligned}U(t,s)&=\\phi(t)\\phi^{-1}(s)\\\\&=\\begin{pmatrix}e^t&\\sin t\\\\0&1\\end{pmatrix}\\begin{pmatrix}e^{-s}&-e^{-s}\\sin s\\\\0&1\\end{pmatrix}\\\\&=\\begin{pmatrix}e^{t-s}&\\sin t-e^{t-s}\\sin s\\\\0&1\\end{pmatrix}.\\end{aligned}$$",
+    "8": "(3) 由 [[N11|常数变易公式]]，代入 $t_0=0,\\vec x_0=(1,1)^T,\\vec f(s)=(se^s,0)^T$：",
+    "13": "$$\\vec x(t)=\\phi(t)\\vec C=\\phi(t)\\phi^{-1}(t_0)\\vec x_0.$$\n两式对每一个 $\\vec x_0$ 均成立，因此 $e^{A(t-t_0)}=\\phi(t)\\phi^{-1}(t_0)$。",
+    "18": "$$\\begin{aligned}\\det[e^{At}]&=\\det[e^{A0}]\\exp\\left(\\int_0^t\\operatorname{tr}(A)ds\\right)\\\\&=\\det(I)\\,e^{t\\operatorname{tr}(A)}=e^{t\\operatorname{tr}(A)}.\\end{aligned}$$",
+    "22": "$$\\begin{aligned}e^{(\\alpha+i\\beta)t}\\binom{1}{-i}&=e^{\\alpha t}\\binom{\\cos\\beta t+i\\sin\\beta t}{\\sin\\beta t-i\\cos\\beta t}\\\\&=e^{\\alpha t}\\binom{\\cos\\beta t}{\\sin\\beta t}-ie^{\\alpha t}\\binom{-\\sin\\beta t}{\\cos\\beta t}.\\end{aligned}$$"
   },
   "N14": {
     "1": "二阶线性方程",
     "2": "例：将二阶线性方程化为一阶系统。",
     "8": "取向量等式的第一分量：",
-    "14": "其中 $W(s)\\triangleq\\det(\\phi(s))$。",
+    "14": "注意首一化：$x''-2x/t^2=1/t$，所以核积分中的右端 $f(s)=1/s$（不是原式的 $s$）。",
     "18": "$$x_1(t)\\dot x_2(t)-\\dot x_1(t)x_2(t)=W(t_0)e^{\\int_{t_0}^t-p(s)ds}.$$",
-    "20": "$$\\frac{\\dot x_2(t)}{x_1(t)}-\\frac{x_2(t)}{x_1^2(t)}\\dot x_1(t)=\\frac{W(t_0)}{x_1^2(t)}e^{\\int_{t_0}^t-p(s)ds}.$$",
+    "20": "$$\\left(\\frac{x_2(t)}{x_1(t)}\\right)'=\\frac{\\dot x_2(t)}{x_1(t)}-\\frac{x_2(t)}{x_1^2(t)}\\dot x_1(t)=\\frac{W(t_0)}{x_1^2(t)}e^{\\int_{t_0}^t-p(s)ds}.$$",
     "22": "$$\\frac{x_2(t)}{x_1(t)}-\\frac{x_2(t_0)}{x_1(t_0)}=\\int_{t_0}^t\\frac{W(t_0)}{x_1^2(s)}e^{\\int_{t_0}^s-p(\\xi)d\\xi}ds,$$",
     "23": "$$x_2(t)=Cx_1(t)+x_1(t)\\int_{t_0}^t\\frac{W(t_0)}{x_1^2(s)}e^{\\int_{t_0}^s-p(\\xi)d\\xi}ds.$$",
-    "24": "因此已知一个非零解 $x_1(t)$，即可构造与它线性无关的第二解 $x_2(t)$，进而得到基本解方阵。",
-    "16": "由刘维尔公式（证明见 N10），"
+    "24": "已知一个非零解 $x_1(t)$，即可构造与它独立的第二解 $x_2(t)$。下面用 [[N15|降阶法的两个例题]] 计算。",
+    "16": "由 [[N10|刘维尔公式]] 及 $\\operatorname{tr}A(t)=-p(t)$，",
+    "5": "若 $x_1,x_2$ 是相应齐次二阶方程的一组线性无关解，且 $y=\\dot x$，则按 [[N09|基本解方阵定义]]，$\\phi(t)=\\begin{pmatrix}x_1(t)&x_2(t)\\\\\\dot x_1(t)&\\dot x_2(t)\\end{pmatrix}$。",
+    "6": "由 [[N11|常数变易公式]]，\n$$\\vec x(t)=\\phi(t)\\vec C+\\int_{t_0}^t\\phi(t)\\phi^{-1}(s)\\vec f(s)ds.$$",
+    "12": "先求齐次方程 $t^2x''-2x=0$ 的解。设 $x=t^m$，则 $x''=m(m-1)t^{m-2}$，代入得到 $[m(m-1)-2]t^m=0$，即 $(m-2)(m+1)=0$。因此取 $x_1=t^2,x_2=1/t$。",
+    "13": "$$\\begin{aligned}W(s)&=\\begin{vmatrix}s^2&1/s\\\\2s&-1/s^2\\end{vmatrix}=-3\\ne0,\\\\k(t,s)&=\\frac{\\begin{vmatrix}s^2&1/s\\\\t^2&1/t\\end{vmatrix}}{W(s)}=\\frac{s^2/t-t^2/s}{-3}=\\frac13\\left(\\frac{t^2}{s}-\\frac{s^2}{t}\\right).\\end{aligned}$$",
+    "15": "$$\\begin{aligned}x(t)&=c_1t^2+c_2/t+\\int_{t_0}^t\\frac13\\left(\\frac{t^2}{s}-\\frac{s^2}{t}\\right)\\frac1sds\\\\&=c_1t^2+c_2/t+\\frac13\\left[-\\frac{t^2}{s}-\\frac{s^2}{2t}\\right]_{s=t_0}^{s=t}\\\\&=\\left(c_1+\\frac1{3t_0}\\right)t^2+\\left(c_2+\\frac{t_0^2}{6}\\right)\\frac1t-\\frac{t}{2}\\\\&=C_1t^2+C_2/t-\\frac{t}{2}.\\end{aligned}$$\n在不跨越 $t=0$ 的区间上成立。验算特解 $-t/2$ 的二阶导数为零，代回原式得 $-2(-t/2)=t$。",
+    "19": "在 $x_1(t)\\ne0$ 的区间内，两边除以 $x_1^2(t)$："
   },
   "N15": {
     "1": "",
-    "3": "只需选取 $W(t_0)\\ne0$，故可令 $C=0,W(t_0)=1$。",
-    "6": "将方程首一化，得到 $p(t)=-\\frac{t}{t(t-1)}$。",
-    "7": "$$x_1(t)=t,\\quad x_2(t)=t\\int\\frac{e^{\\int\\frac1{t-1}dt}}{t^2}dt.$$",
-    "9": "在不含 $0,1$ 的区间内可忽略积分因子的固定常倍数，故 $x_2=t\\int(t-1)t^{-2}dt=t\\ln|t|+1$。",
+    "3": "要求 $x_2,x_1$ 线性无关，等价于 $W(t_0)\\ne0$。因只求一个独立解，可选 $C=0,W(t_0)=1$。",
+    "6": "首一化得 $x''-x'/(t-1)+x/[t(t-1)]=0$，故 $p(t)=-1/(t-1)$。代入 [[N14|刘维尔降阶公式]]：",
+    "7": "$$\\begin{aligned}x_2(t)&=t\\int\\frac{\\exp(\\int dt/(t-1))}{t^2}dt\\\\&=t\\int\\frac{t-1}{t^2}dt\\\\&=t\\left(\\ln|t|+\\frac1t\\right)=t\\ln|t|+1.\\end{aligned}$$",
+    "9": "检验：$x_2'=\\ln|t|+1$，$x_2''=1/t$，代回得 $(t-1)-t(\\ln|t|+1)+t\\ln|t|+1=0$。且 $W(t)=t(\\ln|t|+1)-(t\\ln|t|+1)=t-1\\ne0$，故在不含 $0,1$ 的区间两解线性无关。",
     "14": "",
-    "16": "$$x_2(t)=t\\int\\frac{e^{\\int\\frac{t}{t-1}dt}}{t^2}dt=t\\int\\frac{e^t(t-1)}{t^2}dt=e^t,$$\n其中选取非零常倍数和积分常数。",
-    "18": "首一化后一阶导数的系数为 $-t/(t-1)$，右端为 $f(s)=\\left.\\frac{e^t(t-1)^2}{t-1}\\right|_{t=s}=e^s(s-1)$。",
+    "16": "首一化后的一阶导数系数为 $-t/(t-1)$，由 [[N14|降阶公式]]，\n$$\\begin{aligned}x_2(t)&=t\\int\\frac{\\exp(\\int\\frac{t}{t-1}dt)}{t^2}dt\\\\&=t\\int\\frac{e^t(t-1)}{t^2}dt=t\\cdot\\frac{e^t}{t}=e^t.\\end{aligned}$$\n其中 $\\int t/(t-1)dt=t+\\ln|t-1|$，忽略非零常倍数即可。降阶计算先取 $t\\ne0,1$，结果 $e^t$ 直接代入可验证在 $t=0$ 亦满足齐次方程。",
+    "18": "首一化右端 $f(s)=e^s(s-1)$，故积分中两个因子相消。由 $x(0)=0$ 得 $c_2=0$；对上式求导时积分的上限项 $k(t,t)=0$，在 $t=0$ 时其余积分为零，故 $\\dot x(0)=c_1+c_2=0$，即 $c_1=0$。",
     "19": "",
-    "20": "可直接验证 $x_2=e^t$ 满足齐次式，$W(t)=e^t(t-1)$，在含 $0$ 而不含 $1$ 的区间非零。由零初值，$c_1=c_2=0$，于是\n$$x(t)=\\int_0^t[se^t-te^s]ds=\\frac12t^2e^t-t(e^t-1).$$"
+    "20": "$$\\begin{aligned}x(t)&=\\int_0^t(se^t-te^s)ds=e^t\\int_0^t s\\,ds-t\\int_0^t e^sds\\\\&=\\frac12t^2e^t-t(e^t-1).\\end{aligned}$$\n验算：$\\dot x=\\tfrac12t^2e^t-e^t+1$，$\\ddot x=(\\tfrac12t^2+t-1)e^t$，所以\n$$(t-1)\\ddot x-t\\dot x+x=e^t(t-1)^2,\\quad x(0)=\\dot x(0)=0.$$",
+    "8": "因是齐次方程，通解为 $x(t)=c_1t+c_2(t\\ln|t|+1)$。",
+    "15": "(1) 将 $x_1(t)=t$ 代入齐次方程：$(t-1)\\cdot0-t\\cdot1+p(t)t=0$，所以 $p(t)=1$（若区间含 $t=0$，由连续性此点亦成立）。",
+    "17": "(2) $x_1=t,x_2=e^t$，所以 $W(s)=\\begin{vmatrix}s&e^s\\\\1&e^s\\end{vmatrix}=(s-1)e^s$。在含 $0$ 且不含 $1$ 的区间内 $W(s)\\ne0$，由 [[N14|二阶方程的核函数公式]]：\n$$x(t)=c_1t+c_2e^t+\\int_0^t\\frac{\\begin{vmatrix}s&e^s\\\\t&e^t\\end{vmatrix}}{(s-1)e^s}f(s)ds.$$"
   },
   "N16": {
     "1": "第五章 常微分方程的基本理论",
@@ -132,55 +171,67 @@
     "12": "从初值点出发，斜率绝对值不超过 $M$，故经过时间 $h\\le b/M$ 时纵向位移至多 $b$；再取 $h\\le a$，所得区间不会超出矩形区域。若 $M=0$，可直接取 $h=a$。",
     "13": "在开区域 $D$ 内，可在每一点附近选取闭矩形应用该定理；只需 $f$ 连续且满足局部 Lipschitz 条件，不必存在全局 Lipschitz 常数。",
     "14": "该结论可推广到 $n$ 维一阶微分方程组，取 $\\vec x=(x_1,x_2,\\ldots,x_n)^T$，将绝对值替换为范数。",
-    "19": "所以 $|\\partial f(t,x)/\\partial x|\\le L$ 是 Lipschitz 条件的充分条件。",
-    "20": "反过来，若在某固定 $t$ 附近 $\\left|\\partial f/\\partial x\\right|$ 无界，则不可能在包含 $(t,x_0)$ 的邻域内存在统一的 Lipschitz 常数。"
+    "19": "所以若整个区域上 $|\\partial f(t,x)/\\partial x|\\le L$，则 $f$ 关于 $x$ 满足 Lipschitz 条件。这是充分条件，不要求函数必须可导。",
+    "20": "反过来，若函数满足 Lipschitz 条件且在某点可导，固定 $t$ 并令 $y\\to x$，由差商极限得 $|\\partial f(t,x)/\\partial x|\\le L$。若偏导绝对值在任一点附近无界，则该邻域内不存在统一的 Lipschitz 常数。下一页 [[N17|反例]] 用这个判断。",
+    "15": "Lipschitz 条件可用中值定理检验：固定 $t$，若函数关于 $x$ 可导，则对 $x\\ne y$ 存在位于 $x,y$ 之间的 $x^*$，使"
   },
   "N17": {
     "1": "",
     "2": "例：求 $\\begin{cases}dy/dx=y^{2/3}\\\\y(0)=0\\end{cases}$ 的解，判断唯一性。",
-    "3": "$f(x,y)=y^{2/3}$，且 $\\lim_{y\\to0^+}\\frac{\\partial f}{\\partial y}=\\lim_{y\\to0^+}\\frac23y^{-1/3}=+\\infty$，故 $f$ 在 $y=0$ 邻域不满足 Lipschitz 条件。",
-    "4": "在非零部分分离变量得到 $y=(x-C)^3/27$，零函数也是解。还可拼接任意等待段，例如 $y(x)=0$（$x\\le a$），$y(x)=(x-a)^3/27$（$x>a$），其中 $a\\ge0$。拼接处函数及导数连续，满足初值 $y(0)=0$，故解不唯一。",
-    "9": "若取 $b=1$ 且 $a\\ge1/2$，定理保证解 $x(t)=\\tan t$ 在 $[-1/2,1/2]$ 上存在，而实际最大存在区间为 $(-\\pi/2,\\pi/2)$。",
+    "3": "由 [[N16|Lipschitz 条件的导数判别]]，$f(x,y)=y^{2/3}$，且 $\\lim_{y\\to0^+}\\partial f/\\partial y=\\lim_{y\\to0^+}\\tfrac23y^{-1/3}=+\\infty$，故在 $y=0$ 邻域不存在统一的 Lipschitz 常数。但定理条件不满足，并不自动表明解不存在或不唯一，还需直接求解。",
+    "4": "在 $y\\ne0$ 的区间分离变量：\n$$\\int y^{-2/3}dy=\\int dx\\Rightarrow3y^{1/3}=x-C\\Rightarrow y=\\frac{(x-C)^3}{27}.$$\n令 $C=0$ 得 $y_1=x^3/27$，而 $y_0\\equiv0$ 也直接满足方程及 $y(0)=0$。这两个不同的解已构成唯一性的反例。更一般地，任取 $a\\ge0$，\n$$y_a(x)=\\begin{cases}0,&x\\le a,\\\\(x-a)^3/27,&x>a,\\end{cases}$$\n拼接处左右导数均为零，且 $y_a'(x)=y_a(x)^{2/3}$，所以也满足初值问题。",
+    "9": "若取 $b=1$ 且 $a\\ge1/2$，定理保证解在 $[-1/2,1/2]$ 上存在；实际解 $\\tan t$ 在 $t\\to\\pm\\pi/2$ 时无界，故最大存在区间为 $(-\\pi/2,\\pi/2)$，不能再延展。",
     "10": "用局部存在唯一性定理得到的区间一般不是解的最大存在区间。",
     "11": "不能再延展的解称为饱和解，其定义区间为最大存在区间，区间可以有限也可以无限。",
     "12": "若解在有限端点处仍有位于定义域内部的有限极限，则可取该极限为新的初值并继续延展。",
     "13": "",
-    "20": "初值发生足够小的变化时，解在共同存在区间上也只发生小的变化；同理可推广至向量值解。",
-    "23": ""
+    "20": "以同一初始时刻 $t_0$ 为例，设两个解在共同区间上满足 Lipschitz 常数 $L$。由 [[N05|积分形式]]，对 $t\\ge t_0$，\n$$|x(t;t_0,x_0)-\\psi(t)|\\le |x_0-\\psi(t_0)|+L\\int_{t_0}^t|x(s;t_0,x_0)-\\psi(s)|ds.$$\n用 [[N08|Gronwall 不等式]] 得 $|x(t;t_0,x_0)-\\psi(t)|\\le|x_0-\\psi(t_0)|e^{L(t-t_0)}$；反向时间同理。这个估计说明，只要共同区间有限，足够小的初值偏差必产生足够小的解偏差。",
+    "23": "",
+    "6": "例：求 $dx/dt=1+x^2,\\ x(0)=0$ 的最大存在区间。",
+    "7": "分离变量，\n$$\\frac{dx}{1+x^2}=dt\\Rightarrow\\arctan x=t+C,\\quad x(0)=0\\Rightarrow C=0,\\quad x=\\tan t.$$\n根据 [[N16|局部存在唯一性定理]]，在 $\\overline D=\\{(t,x)\\in\\mathbb R^2\\mid |t|\\le a,|x|\\le b\\}$ 上，$1+x^2$ 连续，且 $|\\partial(1+x^2)/\\partial x|=|2x|\\le2b$，故满足 Lipschitz 条件。",
+    "8": "由 $M=1+b^2$ 得 $h=\\min\\{a,b/(1+b^2)\\}$。因为 $(b-1)^2\\ge0\\Rightarrow1+b^2\\ge2b$，所以 $h\\le1/2$。",
+    "21": "参数问题可化为增加初值维数的问题。把参数 $\\mu$ 视为时间不变的状态变量，则"
   },
   "N18": {
     "1": "第六章 定性理论初步",
     "2": "定性理论研究系统随时间演化的规律，例如解是否趋于零、是否在正时间内有界，以及是否振荡等。",
     "12": "积分曲线：$\\{(t,\\vec x(t))\\mid\\vec x(t)\\text{是系统的解}\\}$。",
     "14": "",
-    "17": "这是二维自治系统。其奇点满足 $\\vec f(x_1^*,x_2^*)=\\binom{x_2^*}{-x_1^*}=\\vec0\\Rightarrow\\begin{cases}x_1^*=0\\\\x_2^*=0\\end{cases}$。",
+    "17": "这是二维自治系统。其奇点满足\n$$\\vec f(x_1^*,x_2^*)=\\binom{x_2^*}{-x_1^*}=\\vec0\\Rightarrow x_1^*=x_2^*=0.$$\n由两式得到 $\\ddot x_1=-x_1$。解为 $x_1(t)=c_1\\cos t+c_2\\sin t$，$x_2=\\dot x_1=-c_1\\sin t+c_2\\cos t$。代入初值 $x_1(0)=0,x_2(0)=1$ 得 $c_1=0,c_2=1$。",
     "19": "对给定初始条件的解，积分曲线和相轨线分别表示如下。",
-    "20": "积分曲线在 $(t,x_1,x_2)$ 空间为螺旋线；在 $(x_1,x_2)$ 相平面投影为单位圆，箭头顺时针。原点对应的积分曲线沿时间轴，是常值解。",
-    "21": "$x_2>0$ 时 $dx_1/dt=x_2>0$，故相轨线在上半平面由左向右运动；下半平面方向相反。",
-    "23": "这一首次积分给出了整族圆形相轨线。"
+    "20": "所得积分曲线是 $(t,x_1(t),x_2(t))=(t,\\sin t,\\cos t)$；在相平面投影为单位圆。原点作为常值解的积分曲线沿时间轴。",
+    "21": "上半平面 $x_2>0$ 时 $dx_1/dt>0$；下半平面 $x_2<0$ 时 $dx_1/dt<0$。在初值点 $(0,1)$，速度为 $(1,0)$，故时间箭头沿圆顺时针。参见 [[polar|径向和角向速度的判别]]。",
+    "23": "由此得到 [[energy|首次积分]] $x_1^2+x_2^2=C$。给定初值选出一条相轨线，而旋向必须由原系统的速度方向判断。",
+    "22": "在 $x_1\\ne0$ 时，还可消去 $t$，\n$$\\frac{dx_1}{dx_2}=\\frac{dx_1/dt}{dx_2/dt}=-\\frac{x_2}{x_1}\\Rightarrow x_1dx_1+x_2dx_2=0.$$\n积分得 $x_1^2+x_2^2=C$；或者直接沿解求导 $2x_1\\dot x_1+2x_2\\dot x_2=0$，在坐标轴上也成立。",
+    "16": "$$\\begin{cases}dx_1/dt=x_2\\\\dx_2/dt=-x_1\\end{cases}\\qquad\\begin{cases}x_1(0)=0\\\\x_2(0)=1\\end{cases}.$$\n求奇点、积分曲线、相轨线及其方向。"
   },
   "N19": {
     "1": "",
     "2": "例：考虑线性自治系统 $d\\vec x/dt=A\\vec x$，与离散系统 $\\vec x_{n+1}=A\\vec x_n$ 相区分。",
     "3": "原点 $\\vec x^*=\\vec0$ 总是奇点；其他奇点由 $A\\vec x^*=0$ 决定。",
-    "9": "奇点中偶数 $k$ 表示下垂平衡，奇数 $k$ 表示倒立平衡，二者稳定性质不同。",
+    "9": "若 $k$ 为偶数，$\\lambda_{1,2}=\\pm i\\sqrt{g/l}$，仅凭一次近似不能下结论。取机械能 $V=y^2/2+(g/l)(1-\\cos x)$，在该平衡点附近正定，且 $\\dot V=y(-g\\sin x/l)+(g/l)\\sin x\\,y=0$，由 [[N34|Lyapunov 稳定判据]] 得稳定。其附近正能量等值线是无奇点闭曲线，故为中心（参见 [[N25|单摆相轨与能量首次积分]]）。",
     "11": "性质 1：设 $\\vec x=\\vec\\varphi(t)$ 是自治系统 $\\dot{\\vec x}=\\vec f(\\vec x)$ 的解，则在 $t+\\tau$ 属于原解定义域时，$\\vec\\varphi(t+\\tau)$ 也是该自治系统的解，这称为时间平移不变性。",
     "13": "$$\\vec\\varphi(t_1+t_2,\\vec x_0)=\\vec\\varphi(t_2,\\vec\\varphi(t_1,\\vec x_0)),$$ 其中各项均须有定义。",
     "14": "这意味着可以先运行时间 $t_1$，再将到达的位置作为新的初值运行时间 $t_2$。",
-    "17": "两者均是自治系统的解，第二个由时间平移不变性得到。",
+    "17": "两者均是自治系统的解，第二个由时间平移不变性得到；也可直接微分：$\\frac d{dt}\\vec\\varphi(t_1+t,\\vec x_0)=\\vec f(\\vec\\varphi(t_1+t,\\vec x_0))$。",
     "21": "",
-    "6": "例：求无阻尼单摆系统的奇点。"
+    "6": "例：求无阻尼单摆系统的奇点。",
+    "4": "1° $A$ 可逆，则 $A\\vec x^*=0\\Rightarrow\\vec x^*=A^{-1}\\vec0=\\vec0$，所以原点是唯一奇点。",
+    "5": "2° $A$ 奇异，由秩-零空间维数关系，$\\dim\\ker A=n-\\operatorname{rank}A\\ge1$。若 $\\vec v\\ne0$ 属于其核，则 $A(c\\vec v)=0$ 对任意 $c\\in\\mathbb R$ 成立，因此奇点有无穷多。",
+    "8": "令 $dx/dt=dy/dt=0$，得\n$$y=0,\\quad -\\frac gl\\sin x=0\\Rightarrow x=k\\pi,\\quad k\\in\\mathbb Z.$$\n故奇点为 $(k\\pi,0)$。其一次近似矩阵和特征方程为\n$$A_k=\\begin{pmatrix}0&1\\\\-\\frac gl\\cos(k\\pi)&0\\end{pmatrix},\\quad \\det(\\lambda I-A_k)=\\lambda^2+\\frac gl\\cos(k\\pi)=0.$$\n若 $k$ 为奇数，$\\lambda_{1,2}=\\pm\\sqrt{g/l}$，由 [[N39|一次近似不稳定性判据]]，该倒立平衡不稳定。",
+    "18": "令 $t=0$，$\\varphi_1(0)=\\varphi_2(0)=\\vec\\varphi(t_1,\\vec x_0)$。在解唯一的前提下（局部条件见 [[N16|初值问题存在唯一性定理]]），$\\varphi_1\\equiv\\varphi_2$。"
   },
   "N20": {
     "1": "",
     "2": "性质 3：在解唯一的自治系统中，相空间（相平面）中任意两条轨线不能在有限时间内相交；若相交即属于同一轨线。",
-    "3": "解的存在唯一性首先保证同一时刻通过同一初值点的两条积分曲线重合。",
+    "3": "由初值唯一性，同一时刻通过同一点的两条积分曲线重合。不过相轨交点可能对应不同的时间，所以先利用 [[N19|自治系统的时间平移性质]] 将两时刻对齐。",
     "9": "① 如果非恒定解 $\\vec x(t,\\vec x_0)$ 在端点 $\\beta$ 趋于系统奇点 $\\vec x^*$，则该端点必为 $+\\infty$ 或 $-\\infty$。",
-    "11": "一维自治系统没有非恒定周期解；通常的平面光滑自治系统也没有混沌轨道。可从相线上的方向及平面相轨线不相交的性质理解这些限制。",
+    "11": "一维自治系统没有非恒定周期解：设这样的周期解存在，其最大值处有 $\\dot x=0$，即达到奇点；由初值唯一性该解只能恒定，矛盾。对于平面光滑系统，若一条正向轨线留在定义域内的紧集上且其 $\\omega$ 极限集不含奇点，则由 Poincaré–Bendixson 定理，其极限集为周期轨道。其应用见 [[N28|环域定理]]。",
     "12": "",
     "13": "自治系统 $\\vec x'(t)=f(x(t))$ 在每个位置的速度确定。",
     "14": "证性质 4：先证①。设 $\\vec x^*$ 是奇点，则 $f(\\vec x^*)=0$。",
-    "19": "若非恒定解在有限端点 $\\beta$ 仅以极限趋于奇点，也可由连续性和局部存在性延拓到此点，再由上述唯一性得矛盾。再证②。若 $f(\\vec x^*)\\ne0$，则至少一分量 $f_i(\\vec x^*)\\ne0$；在极限附近，$f_i$ 保持同号且绝对值有正下界。沿充分长的时间积分，该分量不可能收敛到有限值，矛盾。因此 $f(\\vec x^*)=0$。",
-    "7": "由局部存在唯一性定理（见 N16），$\\vec x(t)\\equiv\\vec y(t-t_1+t_2)$，$\\vec x(t+t_1)\\equiv\\vec y(t+t_2)$，轨线一定重合。"
+    "19": "若非恒定解在有限端点 $\\beta$ 仅以极限趋于奇点，也可由连续性和 [[N17|解的延展性质]] 延拓到此点，再由上述唯一性得矛盾。再证②。若 $\\vec f(\\vec x^*)\\ne0$，则至少一个分量 $f_i(\\vec x^*)\\ne0$。不妨设其为正（为负时对 $-x_i$ 作相同估计）；由连续性存在常数 $m>0$，使在 $\\vec x^*$ 的充分小邻域内 $f_i(\\vec x)\\ge m$。若 $t\\to+\\infty$，对充分大的 $T$ 及任意 $t\\ge T$，\n$$x_i(t)-x_i(T)=\\int_T^t f_i(\\vec x(s))ds\\ge m(t-T)\\to+\\infty.$$\n若 $t\\to-\\infty$，对充分小的 $T$ 及任意 $t\\le T$，\n$$x_i(T)-x_i(t)=\\int_t^T f_i(\\vec x(s))ds\\ge m(T-t)\\to+\\infty.$$\n两种情形均与 $x_i(t)\\to x_i^*$ 矛盾。因此 $\\vec f(\\vec x^*)=0$。",
+    "7": "由 [[N16|解的唯一性]]，$\\vec x(t)\\equiv\\vec y(t-t_1+t_2)$，即 $\\vec x(t+t_1)\\equiv\\vec y(t+t_2)$。在最大存在区间内，这说明两相轨属于同一条轨线，而非仅在交点处相同。",
+    "18": "两解初值均为 $(\\beta,\\vec x^*)$，由初值唯一性 $\\vec y(t)\\equiv\\vec x(t)$，与 $\\vec x(t)$ 非恒定矛盾。"
   }
 }
